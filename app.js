@@ -69,6 +69,7 @@ const DEFAULT_FILTERS = {
   rating: "all",
   verifiedMsrpOnly: false,
   hasCommunityOnly: false,
+  giftableOnly: false,
   hideDownvoted: false,
   hideReported: false,
   showHidden: false,
@@ -831,7 +832,12 @@ function isStapleDeal(deal) {
   return deal && (deal.kind === "staple" || deal.match_type === "Recurring staple");
 }
 
+function isTrendingDeal(deal) {
+  return Boolean(deal && (deal.kind === "trending" || deal.is_trending === true));
+}
+
 function dealsForTab(tab) {
+  if (tab === "trending") return state.deals.filter(isTrendingDeal);
   if (tab === "staples") return state.deals.filter(isStapleDeal);
   if (tab === "picks") return state.deals.filter((d) => d.kind === "pick" || d.kind === "staple");
   return state.deals;
@@ -857,6 +863,7 @@ function countActivePopoverFilters() {
   if (f.rating && f.rating !== "all") n++;
   if (f.verifiedMsrpOnly) n++;
   if (f.hasCommunityOnly) n++;
+  if (f.giftableOnly) n++;
   if (f.hideDownvoted) n++;
   if (f.hideReported) n++;
   if (f.showHidden) n++;
@@ -870,6 +877,7 @@ function hasAnyActiveFilter() {
     f.dropsOnly ||
     f.unseenOnly ||
     f.savedOnly ||
+    f.giftableOnly ||
     countActivePopoverFilters() > 0
   );
 }
@@ -891,6 +899,7 @@ function applyFilters() {
     if (Number(f.maxPrice) > 0 && (d.price == null || d.price > Number(f.maxPrice))) return false;
     if (f.verifiedMsrpOnly && !d.msrp_verified) return false;
     if (f.hasCommunityOnly && !(d.community && (d.community.count > 0 || (d.community.top_quotes || []).length > 0))) return false;
+    if (f.giftableOnly && !d.giftable) return false;
     const voteDir = state.votes[d.id]?.vote || null;
     const reportRec = state.reports[d.id] || null;
     if (f.rating === "up" && voteDir !== "up") return false;
@@ -901,16 +910,21 @@ function applyFilters() {
     if (f.hideReported && f.rating !== "reported" && reportRec) return false;
 
     if (q) {
-      const hay = `${d.title || ""} ${d.brand || ""} ${d.store || ""} ${d.source || ""} ${d.category || ""} ${d.reason || ""}`.toLowerCase();
+      const hay = `${d.title || ""} ${d.brand || ""} ${d.store || ""} ${d.source || ""} ${d.category || ""} ${d.reason || ""} ${d.trending_reason || ""} ${d.gift_for || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
   // Sort
-  const kindRank = { staple: 0, pick: 1, catalog: 2 };
+  const kindRank = { staple: 0, pick: 1, trending: 2, catalog: 3 };
   list.sort((a, b) => {
-    if (f.sort === "discount") {
+    if (f.sort === "upvotes") {
+      const uvDiff = (b.upvotes || 0) - (a.upvotes || 0);
+      if (uvDiff !== 0) return uvDiff;
+      const tsDiff = (b.trending_score || b.score || 0) - (a.trending_score || a.score || 0);
+      if (tsDiff !== 0) return tsDiff;
+    } else if (f.sort === "discount") {
       const diff = (b.discount_pct || 0) - (a.discount_pct || 0);
       if (diff !== 0) return diff;
     } else if (f.sort === "price_asc") {
@@ -925,6 +939,14 @@ function applyFilters() {
       const at = a.posted_at ? Date.parse(a.posted_at) || 0 : (a.is_new ? 1 : 0);
       const bt = b.posted_at ? Date.parse(b.posted_at) || 0 : (b.is_new ? 1 : 0);
       if (bt !== at) return bt - at;
+    } else if (f.tab === "trending" && f.sort === "match") {
+      const tsDiff = (b.trending_score || b.score || 0) - (a.trending_score || a.score || 0);
+      if (tsDiff !== 0) return tsDiff;
+      const uvDiff = (b.upvotes || 0) - (a.upvotes || 0);
+      if (uvDiff !== 0) return uvDiff;
+      const imgDiff = (b.image_url ? 1 : 0) - (a.image_url ? 1 : 0);
+      if (imgDiff !== 0) return imgDiff;
+      return (b.discount_pct || 0) - (a.discount_pct || 0);
     }
 
     // Default / tie-breaker: higher score first -> photo cards first within same tier -> staples -> price drop -> discount
@@ -932,7 +954,9 @@ function applyFilters() {
     if (scoreDiff !== 0) return scoreDiff;
     const imgDiff = (b.image_url ? 1 : 0) - (a.image_url ? 1 : 0);
     if (imgDiff !== 0) return imgDiff;
-    if (kindRank[a.kind] !== kindRank[b.kind]) return kindRank[a.kind] - kindRank[b.kind];
+    const ra = kindRank[a.kind] ?? 9;
+    const rb = kindRank[b.kind] ?? 9;
+    if (ra !== rb) return ra - rb;
     const dropDiff = (b.price_drop_pct || 0) - (a.price_drop_pct || 0);
     if (dropDiff !== 0) return dropDiff;
     return (b.discount_pct || 0) - (a.discount_pct || 0);
@@ -950,10 +974,13 @@ function applyFilters() {
 function updateHeaderCounts() {
   const visiblePool = state.deals.filter((d) => !state.hidden.has(d.id));
   const picksCount = visiblePool.filter((d) => d.kind === "pick" || d.kind === "staple").length;
+  const trendingPool = visiblePool.filter(isTrendingDeal);
+  const trendingCount = trendingPool.length;
   const staplesCount = visiblePool.filter(isStapleDeal).length;
   const allCount = visiblePool.length;
 
   setText("tab-count-picks", picksCount > 0 ? String(picksCount) : "");
+  setText("tab-count-trending", trendingCount > 0 ? String(trendingCount) : "");
   setText("tab-count-staples", staplesCount > 0 ? String(staplesCount) : "");
   setText("tab-count-all", allCount > 0 ? String(allCount) : "");
 
@@ -1002,6 +1029,19 @@ function updateHeaderCounts() {
   document.querySelectorAll("#layout-toggle .seg-item").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.layout === state.filters.layout);
   });
+
+  // Gifts only inline toggle (Trending tab only)
+  const giftsBtn = document.getElementById("gifts-only-btn");
+  if (giftsBtn) {
+    const giftCount = trendingPool.filter((d) => Boolean(d.giftable)).length;
+    const showGiftsBtn = state.filters.tab === "trending" && !state.filters.savedOnly && giftCount > 0;
+    giftsBtn.classList.toggle("hidden", !showGiftsBtn);
+    if (showGiftsBtn) {
+      giftsBtn.textContent = `Gifts only (${giftCount})`;
+      giftsBtn.classList.toggle("is-active", Boolean(state.filters.giftableOnly));
+      giftsBtn.setAttribute("aria-pressed", String(Boolean(state.filters.giftableOnly)));
+    }
+  }
 
   // Copy saved links button
   const copySavedBtn = document.getElementById("copy-saved-btn");
@@ -1121,18 +1161,39 @@ function renderCurrentView() {
 }
 
 function formatScoreLabel(deal) {
+  if (state.filters.tab === "trending") {
+    const ts = deal.trending_score ?? deal.score;
+    if (ts != null) return `${ts}/10`;
+  }
   if (deal.kind === "staple" && deal.grade) {
     const g = String(deal.grade);
     return g.charAt(0).toUpperCase() + g.slice(1);
   }
   if (deal.score != null) return `${deal.score}/10`;
+  if (deal.trending_score != null) return `${deal.trending_score}/10`;
   return "";
+}
+
+function getDisplayReason(deal) {
+  if (!deal) return "";
+  if (state.filters.tab === "trending") {
+    return deal.trending_reason || deal.reason || "";
+  }
+  return deal.reason || deal.trending_reason || "";
 }
 
 function buildMetaLineHtml(deal) {
   const parts = [];
+  const onTrending = state.filters.tab === "trending";
   if (deal.store) parts.push(esc(deal.store));
-  if (deal.category) parts.push(esc(deal.category));
+  if (!onTrending && deal.category) parts.push(esc(deal.category));
+  if (deal.upvotes != null && deal.upvotes > 0) {
+    parts.push(`<span class="meta-votes">+${Number(deal.upvotes).toLocaleString()} votes</span>`);
+  }
+  if (deal.giftable) {
+    parts.push(esc(deal.gift_for ? `Gift · ${deal.gift_for}` : "Giftable"));
+  }
+  if (onTrending && deal.category) parts.push(esc(deal.category));
   if (deal.unit_price != null && deal.unit_label) {
     parts.push(esc(`${fmtUsd(deal.unit_price)}/${deal.unit_label}`));
   } else if (deal.pack_summary) {
@@ -1157,11 +1218,13 @@ function renderDealsFeed() {
   const count = state.filtered.length;
   const tabLabel = state.filters.savedOnly
     ? "saved deals"
-    : state.filters.tab === "staples"
-      ? "staple alerts"
-      : state.filters.tab === "picks"
-        ? "curated picks"
-        : "deals";
+    : state.filters.tab === "trending"
+      ? (state.filters.giftableOnly ? "giftable deals" : "trending deals")
+      : state.filters.tab === "staples"
+        ? "staple alerts"
+        : state.filters.tab === "picks"
+          ? "curated picks"
+          : "deals";
 
   summaryEl.textContent = `${count.toLocaleString()} ${count === 1 ? tabLabel.replace(/s$/, "") : tabLabel}`;
   if (state.dealsData && state.dealsData.date_pt) {
@@ -1179,7 +1242,9 @@ function renderDealsFeed() {
     if (emptyTitle) {
       emptyTitle.textContent = state.filters.tab === "staples" && !hasAnyActiveFilter()
         ? "No recurring staple alerts surfaced in today's scan."
-        : "No deals match these filters.";
+        : state.filters.tab === "trending" && !hasAnyActiveFilter()
+          ? "No trending deals surfaced in today's scan."
+          : "No deals match these filters.";
     }
     return;
   }
@@ -1238,7 +1303,8 @@ function renderGridView(container) {
       const scoreHtml = scoreStr ? `<span class="card-score">${esc(scoreStr)}</span>` : "";
       const sizesStr = formatInStockSizes(d.available_sizes, 4);
       const sizesHtml = sizesStr ? `<div class="card-sizes">${esc(sizesStr)}</div>` : "";
-      const reasonHtml = d.reason ? `<p class="card-reason">${esc(d.reason)}</p>` : "";
+      const reasonText = getDisplayReason(d);
+      const reasonHtml = reasonText ? `<p class="card-reason">${esc(reasonText)}</p>` : "";
 
       let voteMetaHtml = "";
       if (voteRec) {
@@ -1356,9 +1422,16 @@ function renderListView(container) {
       if (reportRec) {
         subParts.push(`<span class="list-report-status">Reported &middot; ${esc(reportRec.issue)}</span>`);
       }
+      if (d.upvotes != null && d.upvotes > 0) {
+        subParts.push(`<span class="meta-votes">+${Number(d.upvotes).toLocaleString()} votes</span>`);
+      }
+      if (d.giftable) {
+        subParts.push(esc(d.gift_for ? `Gift · ${d.gift_for}` : "Giftable"));
+      }
       const sizesStr = formatInStockSizes(d.available_sizes, 4);
       if (sizesStr) subParts.push(esc(sizesStr));
-      if (d.reason || d.category) subParts.push(esc(d.reason || d.category || ""));
+      const reasonText = getDisplayReason(d);
+      if (reasonText || d.category) subParts.push(esc(reasonText || d.category || ""));
 
       const reportPanelHtml = showReport
         ? `<div class="report-panel" data-report-panel="${esc(d.id)}">${buildReportPanelHtml(d.id, reportRec)}</div>`
@@ -1700,7 +1773,19 @@ function renderDrawer(deal) {
   // Match & details facts
   const detailFacts = [];
   if (deal.match_type) detailFacts.push({ k: "Signal", v: deal.match_type });
-  if (deal.score != null) detailFacts.push({ k: "Conviction", v: `${deal.score}/10` });
+  if (state.filters.tab === "trending" && deal.trending_score != null) {
+    detailFacts.push({ k: "Trending", v: `${deal.trending_score}/10` });
+  } else if (deal.score != null) {
+    detailFacts.push({ k: "Conviction", v: `${deal.score}/10` });
+  } else if (deal.trending_score != null) {
+    detailFacts.push({ k: "Trending", v: `${deal.trending_score}/10` });
+  }
+  if (deal.upvotes != null && deal.upvotes > 0) {
+    detailFacts.push({ k: "Upvotes", v: `+${Number(deal.upvotes).toLocaleString()}` });
+  }
+  if (deal.giftable) {
+    detailFacts.push({ k: "Gift idea", v: deal.gift_for || "Yes" });
+  }
   if (deal.category) detailFacts.push({ k: "Category", v: deal.category });
   if (deal.store) detailFacts.push({ k: "Store", v: deal.store });
   if (deal.source && deal.source !== deal.store) detailFacts.push({ k: "Source", v: deal.source });
@@ -1722,11 +1807,15 @@ function renderDrawer(deal) {
       .join("")}</ul>`;
 
   // Why it matched section
+  const drawerReason = getDisplayReason(deal);
+  const whyHeading = state.filters.tab === "trending" && deal.trending_reason
+    ? "Why it's trending"
+    : "Why it matched";
   const whyHtml = `
     <div class="drawer-section">
-      <h2>Why it matched</h2>
-      ${deal.reason ? `<p class="drawer-prose">${esc(deal.reason)}</p>` : ""}
-      ${detailFacts.length ? `<div style="margin-top:${deal.reason ? "14px" : "0"}">${renderFacts(detailFacts)}</div>` : ""}
+      <h2>${esc(whyHeading)}</h2>
+      ${drawerReason ? `<p class="drawer-prose">${esc(drawerReason)}</p>` : ""}
+      ${detailFacts.length ? `<div style="margin-top:${drawerReason ? "14px" : "0"}">${renderFacts(detailFacts)}</div>` : ""}
     </div>`;
 
   // Community section
@@ -2394,6 +2483,7 @@ function syncFilterControlsFromState() {
   setVal("rating-select", f.rating || "all");
   setCheck("filter-verified-msrp", f.verifiedMsrpOnly);
   setCheck("filter-community", f.hasCommunityOnly);
+  setCheck("filter-giftable", f.giftableOnly);
   setCheck("filter-hide-downvoted", f.hideDownvoted);
   setCheck("filter-hide-reported", f.hideReported);
   setCheck("filter-show-hidden", f.showHidden);
@@ -2437,19 +2527,27 @@ function resetFilters() {
   applyFilters();
 }
 
+const VALID_TABS = new Set(["picks", "trending", "staples", "all", "health"]);
+
 function setTab(tab) {
-  if (!["picks", "staples", "all", "health"].includes(tab)) return;
+  if (!VALID_TABS.has(tab)) return;
+  const prevTab = state.filters.tab;
   state.filters.tab = tab;
+  if (prevTab === "trending" && tab !== "trending" && state.filters.giftableOnly) {
+    state.filters.giftableOnly = false;
+  }
   if (tab === "health") {
     state.filters.savedOnly = false;
     closeDrawer();
     if (window.location.hash !== "#health") {
       history.replaceState(null, "", "#health");
     }
-  } else if (window.location.hash === "#health") {
-    history.replaceState(null, "", window.location.pathname + window.location.search);
+  } else if (window.location.hash === "#health" || /(?:^|[#&])tab=/i.test(window.location.hash)) {
+    const bucket = extractBucketFromHash(window.location.hash);
+    cleanVoteHash(bucket);
   }
   persistFilters();
+  syncFilterControlsFromState();
   applyFilters();
 }
 
@@ -2562,6 +2660,11 @@ function wireEvents() {
     persistFilters();
     applyFilters();
   });
+  document.getElementById("filter-giftable").addEventListener("change", (e) => {
+    state.filters.giftableOnly = e.target.checked;
+    persistFilters();
+    applyFilters();
+  });
   document.getElementById("filter-hide-downvoted").addEventListener("change", (e) => {
     state.filters.hideDownvoted = e.target.checked;
     persistFilters();
@@ -2577,6 +2680,17 @@ function wireEvents() {
     persistFilters();
     applyFilters();
   });
+
+  // Inline Gifts only toggle (Trending tab)
+  const giftsOnlyBtn = document.getElementById("gifts-only-btn");
+  if (giftsOnlyBtn) {
+    giftsOnlyBtn.addEventListener("click", () => {
+      state.filters.giftableOnly = !state.filters.giftableOnly;
+      persistFilters();
+      syncFilterControlsFromState();
+      applyFilters();
+    });
+  }
 
   // Compact feedback summary/status quick filter
   const fbStatusBtn = document.getElementById("feedback-status-btn");
@@ -2783,7 +2897,7 @@ function wireEvents() {
   });
   window.addEventListener("online", () => pullSharedState(false));
 
-  // Hash navigation (#health, #vote=up|down&id=..., and #report=1|oos&id=...)
+  // Hash navigation (#health, #tab=trending[&gifts=1], #vote=up|down&id=..., and #report=1|oos&id=...)
   window.addEventListener("hashchange", () => {
     const reportLink = parseHashReport(window.location.hash);
     if (reportLink) {
@@ -2795,15 +2909,41 @@ function wireEvents() {
       applyHashVoteDeepLink(voteLink);
       return;
     }
-    if (window.location.hash === "#health" && state.filters.tab !== "health") {
-      setTab("health");
+    const tabLink = parseHashTab(window.location.hash);
+    if (tabLink) {
+      state.filters.savedOnly = false;
+      if (tabLink.gifts !== null) {
+        state.filters.giftableOnly = tabLink.gifts;
+        syncFilterControlsFromState();
+      }
+      if (state.filters.tab !== tabLink.tab) {
+        state.filters.tab = tabLink.tab;
+        if (tabLink.tab === "health") closeDrawer();
+      }
+      persistFilters();
+      applyFilters();
     }
   });
 }
 
 // ---------------------------------------------------------------------------
-// Email deep-link vote & report handlers
+// Email deep-link tab, vote & report handlers
 // ---------------------------------------------------------------------------
+
+function parseHashTab(hashStr) {
+  const raw = String(hashStr || "").replace(/^#/, "").replace(/&amp;/gi, "&");
+  if (!raw) return null;
+  if (raw.toLowerCase() === "health") return { tab: "health", gifts: null };
+  if (!raw.toLowerCase().includes("tab=")) return null;
+  const params = new URLSearchParams(raw);
+  const tab = String(params.get("tab") || "").trim().toLowerCase();
+  if (!VALID_TABS.has(tab)) return null;
+  const giftsParam = params.get("gifts");
+  let gifts = null;
+  if (giftsParam === "1" || giftsParam === "true") gifts = true;
+  else if (giftsParam === "0" || giftsParam === "false") gifts = false;
+  return { tab, gifts };
+}
 
 function parseHashReport(hashStr) {
   const raw = String(hashStr || "").replace(/^#/, "").replace(/&amp;/gi, "&");
@@ -2834,7 +2974,7 @@ function applyHashReportDeepLink(reportLink) {
   const deal = state.dealById.get(reportLink.id);
   if (deal) {
     if (state.filters.tab === "health") {
-      state.filters.tab = deal.kind === "catalog" ? "all" : "picks";
+      state.filters.tab = deal.kind === "trending" ? "trending" : (deal.kind === "catalog" ? "all" : "picks");
       persistFilters();
     }
     state.expandedReportIds.add(deal.id);
@@ -2880,7 +3020,7 @@ function applyHashVoteDeepLink(voteLink) {
   const deal = state.dealById.get(voteLink.id);
   if (deal) {
     if (state.filters.tab === "health") {
-      state.filters.tab = deal.kind === "catalog" ? "all" : "picks";
+      state.filters.tab = deal.kind === "trending" ? "trending" : (deal.kind === "catalog" ? "all" : "picks");
       persistFilters();
     }
     const toastMsg = voteLink.vote === "up"
@@ -2901,9 +3041,17 @@ function applyHashVoteDeepLink(voteLink) {
 async function init() {
   const pendingHashVote = parseHashVote(window.location.hash);
   const pendingHashReport = parseHashReport(window.location.hash);
+  const pendingHashTab = parseHashTab(window.location.hash);
   wireEvents();
-  if (window.location.hash === "#health") {
-    state.filters.tab = "health";
+  if (!VALID_TABS.has(state.filters.tab)) {
+    state.filters.tab = "picks";
+  }
+  if (pendingHashTab) {
+    state.filters.tab = pendingHashTab.tab;
+    state.filters.savedOnly = false;
+    if (pendingHashTab.gifts !== null) {
+      state.filters.giftableOnly = pendingHashTab.gifts;
+    }
   }
 
   const ts = Date.now();

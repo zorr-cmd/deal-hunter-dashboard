@@ -63,13 +63,13 @@ button, input, select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   min-width: 0;
   flex: 1 1 auto;
 }
@@ -123,13 +123,13 @@ button, input, select {
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .control-btn {
   height: 36px;
-  padding: 0 12px;
+  padding: 0 11px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   background: var(--bg);
@@ -171,7 +171,7 @@ button, input, select {
 
 .seg-item {
   height: 28px;
-  padding: 0 10px;
+  padding: 0 9px;
   border: none;
   border-radius: 999px;
   background: transparent;
@@ -608,6 +608,12 @@ button, input, select {
 .meta-drop {
   color: var(--drop);
   font-weight: 600;
+}
+
+.meta-votes {
+  color: var(--accent);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .card-reason {
@@ -1887,7 +1893,7 @@ button, input, select {
 }
 
 /* Responsive */
-@media (max-width: 1180px) {
+@media (max-width: 1220px) {
   .header {
     height: auto;
     padding: 10px 16px;

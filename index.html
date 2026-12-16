@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="header">
@@ -27,6 +27,9 @@
       <div class="segmented" id="tab-control" role="tablist" aria-label="Workspace view">
         <button type="button" class="seg-item active" role="tab" aria-selected="true" data-tab="picks">
           For you<span id="tab-count-picks" class="count-inline"></span>
+        </button>
+        <button type="button" class="seg-item" role="tab" aria-selected="false" data-tab="trending">
+          Trending<span id="tab-count-trending" class="count-inline"></span>
         </button>
         <button type="button" class="seg-item" role="tab" aria-selected="false" data-tab="staples">
           Staples<span id="tab-count-staples" class="count-inline"></span>
@@ -87,6 +90,7 @@
             <label for="sort-select">Sort by</label>
             <select id="sort-select" class="pop-select">
               <option value="match">Best match</option>
+              <option value="upvotes">Most upvoted</option>
               <option value="discount">Biggest discount</option>
               <option value="price_asc">Lowest price</option>
               <option value="unit_asc">Best unit price</option>
@@ -111,6 +115,10 @@
           <label class="pop-check">
             <input type="checkbox" id="filter-community" />
             <span>Has community reviews</span>
+          </label>
+          <label class="pop-check">
+            <input type="checkbox" id="filter-giftable" />
+            <span>Giftable only</span>
           </label>
           <label class="pop-check">
             <input type="checkbox" id="filter-hide-downvoted" />
@@ -151,6 +159,7 @@
           <button type="button" id="inline-reset-btn" class="text-btn hidden">Reset filters</button>
         </div>
         <div class="feed-meta-right">
+          <button type="button" id="gifts-only-btn" class="feedback-status-btn hidden" aria-pressed="false" title="Show only giftable deals for family and friends"></button>
           <button type="button" id="feedback-status-btn" class="feedback-status-btn hidden" title="Filter rated deals"></button>
           <button type="button" id="copy-saved-btn" class="text-btn hidden">Copy saved links</button>
         </div>
@@ -259,6 +268,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
