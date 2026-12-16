@@ -1,783 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="robots" content="noindex,nofollow"/>
-<title>Deal Hunter Dashboard - Tue, Dec 15, 2026, 5:42 PM UTC</title>
-<style>
-  body { margin: 0; padding: 0; background: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
-  .dashboard-banner { background: #1e293b; color: #fff; padding: 14px 20px; text-align: center; font-size: 13px; }
-  .dashboard-banner b { color: #fbbf24; }
-  @media (max-width: 640px) {
-    .dashboard-banner { font-size: 12px; padding: 10px 12px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Deal Hunter</title>
+  <meta name="description" content="Curated product deals, staple restock alerts, price history, and scraper health." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
 </head>
 <body>
-<div class="dashboard-banner">
-  <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Deal Hunter Dashboard</div>
-  <div>Generated <b>Tue, Dec 15, 2026, 5:42 PM UTC</b> &middot; <b>105</b> taste matches &middot; <b>0</b> staple alerts</div>
-</div>
+  <header class="header">
+    <div class="header-left">
+      <h1 class="wordmark">Deal Hunter</h1>
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm4.5-1.5L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+        <input id="search-input" type="search" placeholder="Search brand, item, or store" autocomplete="off" aria-label="Search deals" />
+      </div>
+    </div>
 
-<div style="max-width:640px;margin:0 auto;padding:24px;">
-<div style="background:#fff;padding:8px 20px 20px;border-radius:12px;"><div style="margin:24px 0;">
-<div style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;padding:8px 16px;border-radius:8px 8px 0 0;font-size:16px;font-weight:700;">🎯 Deals You Might Like (105)</div>
-<div style="font-size:12px;color:#6b7280;padding:8px 16px;background:#fffbeb;border-left:4px solid #f59e0b;">Based on your purchase history, hobbies, and brand preferences</div><div style="margin:14px 16px 4px 16px;font-size:11px;font-weight:700;color:#dc2626;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid #dc262633;padding-bottom:3px;">9/10 - Great</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/tVUAAeSwBLFrH7JF/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">BANDAI NAMCO ELDEN RING NIGHTREIGN PS5 Amazon Exclusive Deluxe Edition - BLUE</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$102.70</span> &rarr; <b style="color:#059669;">$41.08</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(60% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★★☆ 9/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 2%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Huge 60% off for a PS5 deluxe edition from Bandai Namco, perfectly hitting your most frequent gaming category and favorite brand Ring.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/168888790536" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1372280/header.jpg?t=1795762576" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">MELTY BLOOD: TYPE LUMINA</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$7480.00</span> &rarr; <b style="color:#059669;">$748.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(90% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★★☆ 9/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A massive 90% off discount on a premium fighting game makes this an unbeatable deal in their most-shopped gaming category.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | Steam</div>
-<a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/1372280" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/bundles/78134/oxcj0ctncsm5bvfu/7acde182204b33b29051f21194aa338d3610ed9b/header_ratio.jpg?t=1782407249" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">MONSTER HUNTER SERIES PACK</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$11970.00</span> &rarr; <b style="color:#059669;">$3510.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(71% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★★☆ 9/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A massive 71% off bundle for a premier franchise makes this an incredible gaming deal, showcased with sharp official cover art.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | Steam</div>
-<a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/78134" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="margin:14px 16px 4px 16px;font-size:11px;font-weight:700;color:#059669;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid #05966933;padding-bottom:3px;">8/10 - Solid</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/2/8/9/1/1/300x300/22942182.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">ThermoMaven G2 Wireless 2-Probe Meat Thermometer $50 + Free S&amp;H</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$149.99</span> &rarr; <b style="color:#059669;">$50.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(67% off)</span><span style="white-space:nowrap;"> | 56 upvotes</span><span style="white-space:nowrap;"> | 1h ago</span></div>
-<div style="font-size:12px;color:#6b7280;margin:2px 0;"><span style="white-space:nowrap;">&#128172; 4 community comments</span> &middot; <span style="color:#6b7280;font-style:italic;">&ldquo;I tried like 8 times. What worked for you?&rdquo;</span></div><div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At $50 down from around $150 (approx. 67% off), this dual-probe wireless thermometer matches your cooking and grilling hobby, backed by active community discussion praising its functionality and high-res product imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">cooking and grilling | Slickdeals Frontpage @ amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20511294-thermomaven-g2-smart-bluetooth-wireless-meat-thermometer-w-2-probes-50-free-s-h?utm_source=rss&amp;utm_content=fp&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/3/6/9/5/2/8/300x300/22941354.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">WORKPRO 42-in-1 Mini Electric Precision Screwdriver Set w/ 36 S2 Steel Bits $19 + Free S&amp;H</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$29.99</span> &rarr; <b style="color:#059669;">$19.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(37% off)</span><span style="white-space:nowrap;"> | 161 upvotes</span><span style="white-space:nowrap;"> | 2h ago</span></div>
-<div style="font-size:12px;color:#6b7280;margin:2px 0;"><span style="white-space:nowrap;">&#128172; 4 community comments</span> &middot; <span style="color:#6b7280;font-style:italic;">&ldquo;I leave one of these next to my 3d printer. Comes in super handy when filamen...&rdquo;</span></div><div style="font-size:12px;margin:2px 0;"><span style="background:#fef3c7;padding:2px 6px;border-radius:3px;font-family:monospace;font-weight:600;">Code: PL7V3A1G</span></div><div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At $19 (roughly 37% off its regular $30 price), community members enthusiastically praise this precision screwdriver for 3D printer and electronics tinkering, accompanied by crisp, detailed product imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">PC building and electronics tinkering | Slickdeals Frontpage @ amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20505357-workpro-42-in-1-mini-electric-precision-screwdriver-set-w-36-s2-steel-bits-18-99-free-shipping-w-prime-or-on-35?utm_source=rss&amp;utm_content=fp&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/2/8/9/1/1/300x300/22941021.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">25000mAh Baseus 145W Laptop Power Bank w/ Built-In USB-C Cables &amp; Display $43.30 + Free S&amp;H</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$79.99</span> &rarr; <b style="color:#059669;">$43.30</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(46% off)</span><span style="white-space:nowrap;"> | 200 upvotes</span><span style="white-space:nowrap;"> | 2h ago</span></div>
-<div style="font-size:12px;color:#6b7280;margin:2px 0;"><span style="white-space:nowrap;">&#128172; 3 community comments</span> &middot; <span style="color:#6b7280;font-style:italic;">&ldquo;My carry-on has wheels. 18 oz doesn&#39;t make it useless&rdquo;</span></div><div style="font-size:12px;margin:2px 0;"><span style="background:#fef3c7;padding:2px 6px;border-radius:3px;font-family:monospace;font-weight:600;">Code: GPZVTM4L</span></div><div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Priced at $43.30 down from an estimated $79.99 (around 46% off), this high-output 145W power bank receives strong community validation for portable gaming laptops and electronics tinkering alongside clear product photos.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | Slickdeals Frontpage @ amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20501586-25000mah-baseus-145w-laptop-power-bank-w-built-in-dual-usb-c-cables-digital-display-black-43-29-free-shipping?utm_source=rss&amp;utm_content=fp&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/3/3/2/8/0/4/4/7/300x300/22939611.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">adidas men GRAND COURT 3.0 Shoes (Various) from $23.2</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$23.20</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(67% off)</span><span style="white-space:nowrap;"> | 7 upvotes</span><span style="white-space:nowrap;"> | 3h ago</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At over 65% off regular $70 MSRP, these classic men&#39;s adidas sneakers are a massive bargain matching their top categories, presented with clean official product photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Slickdeals Frontpage @ ebay</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20536170-adidas-men-grand-court-3-0-shoes-various-from-23-2?utm_source=rss&amp;utm_content=ht&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/1/4/8/5/3/3/0/300x300/22941342.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">[Micro Center] AMD Ryzen 7 9800X3D + ASUS TUF Gaming B850-E WiFi + G.Skill Flare X5 32GB DDR5-6000...</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$899.99</span> &rarr; <b style="color:#059669;">$750.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(17% off)</span><span style="white-space:nowrap;"> | 19 upvotes</span><span style="white-space:nowrap;"> | 2h ago</span></div>
-<div style="font-size:12px;color:#6b7280;margin:2px 0;"><span style="white-space:nowrap;">&#128172; 2 community comments</span> &middot; <span style="color:#6b7280;font-style:italic;">&ldquo;Good to see MicroCenter still being the last bastion for the common enthusiast&rdquo;</span></div><div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">This top-tier gaming CPU bundle saves around $150 compared to buying the parts separately, earning praise from the enthusiast community and shown with sharp promotional visuals.</div>
-<div style="font-size:11px;color:#9ca3af;">PC building and electronics tinkering | Slickdeals Frontpage @ micro-center</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20536629-micro-center-amd-ryzen-7-9800x3d-asus-tuf-gaming-b850-e-wifi-g-skill-flare-x5-32gb-ddr5-6000-bundle-750-free-store-pickup?utm_source=rss&amp;utm_content=ht&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://m.media-amazon.com/images/I/61u-OaDSfQL._AC_UL500_.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Beats Studio Pro Over-Ear Headphones - 40H Battery, ANC - Black</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$299.99</span> &rarr; <b style="color:#059669;">$149.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 1%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A 50% discount on Beats Studio Pro wireless ANC headphones offers substantial value from an Apple-owned brand with sharp, premium listing photography.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | Amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/dp/B0C8PR4W22" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/A~cAAOSw-a1l-3vk/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Sony WH-1000XM5/L Wireless Industry Noise Canceling Bluetooth Headphones blue</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$329.99</span> &rarr; <b style="color:#059669;">$148.50</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(55% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 55% off the flagship Sony WH-1000XM5 wireless noise-canceling headphones, this is an excellent price for a premium electronics item, shown complete with case and cable.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/386873285268" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/GN0AAeSw1JprIXKm/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Selkirk LUXX Control Air Pickleball Paddle - Black/Gray/Red</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$150.00</span> &rarr; <b style="color:#059669;">$75.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Top-tier Selkirk paddle at 50% off is a fantastic deal for a pickleball player, and the clear photo shows the paddle in great condition.</div>
-<div style="font-size:11px;color:#9ca3af;">tennis and pickleball | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/900172651639" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/QfAAAeSw0CNq~hFA/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Bolle Avenue Men&#39;s Polarized Gunmetl Rectangle Sunglasses w Rubber Temples 11142</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$180.00</span> &rarr; <b style="color:#059669;">$32.62</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(82% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 3%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">An outstanding 82% off on polarized Bolle sunglasses suited for tennis and outdoor sports, backed by crisp product imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/840142514826" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/ajkAAeSwkIlqw7Ha/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Bolle Bolt 2.0 S Polarized Volt+ Semi-Rimless Wrap Sunglasses BS004008 Taiwan</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$160.00</span> &rarr; <b style="color:#059669;">$42.19</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(74% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 3%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Huge 74% off semi-rimless performance wrap sunglasses tailored for active sports like tennis and pickleball.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/178557470597" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/jjoAAeSww7RrBjOD/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Patagonia Sweatshirt Mens Medium Blue Better Sweater 1/4 Zip Fleece 25617</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$80.00</span> &rarr; <b style="color:#059669;">$37.94</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(53% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A 53% off discount on a classic Better Sweater 1/4 zip in size Medium makes this an exceptional value from a quality outdoor brand.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/168885116789" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/y0YAAeSwvHVrIWor/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vuori Charcoal Ripstop Joggers</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$30.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(57% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A steep 57% off on popular Vuori Ripstop joggers, matching your preferred comfortable casual fit with crisp, clean product photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/227663376194" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/mlsAAeSwM0NqqG7m/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Lululemon Mens Evolution Short Sleeve Polo Shirt Dusty Rose Pink Size Medium</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$31.49</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(55% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Terrific 55% off deal on a popular Lululemon Evolution polo in size Medium with clear, well-lit product photos.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/820482046391" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://image.hm.com/assets/hm/86/53/8653f705a4e99b26bd935b2f0fcdc5df481b7716.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Regular-Fit Tennis T-Shirt with DryMove™</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$24.99</span> &rarr; <b style="color:#059669;">$9.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(60% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 60% off, this regular-fit tennis shirt perfectly aligns with your tennis hobby and preferred fit, presented with crisp, clean product photography.</div>
-<div style="font-size:11px;color:#9ca3af;">tennis and pickleball | H&amp;M Sale</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www2.hm.com/en_us/productpage.1334775002.html" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://c1.neweggimages.com/productimage/nb300/A79US2501130KLH0E58.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vantrue E360 5.2K Panoramic Dash Cam: STARVIS 2 Night Vision, WiFi GPS, Voice Control, 24H Parking...</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$349.99</span> &rarr; <b style="color:#059669;">$99.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(71% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (71% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 71% off, this high-end 5.2K STARVIS 2 dash cam is an incredible deal for automotive enthusiasts, supported by clean product graphics.</div>
-<div style="font-size:11px;color:#9ca3af;">automotive maintenance | Newegg Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.newegg.com/p/0PD-0072-00095?Item=9SIA79UKDM0785" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://apollo2.dl.playstation.net/cdn/UP0001/CUSA04459_00/qBxvfDJJ9dbavai6xsWOcWaxRDGRb7h0.png" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Watch Dogs 2</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$59.99</span> &rarr; <b style="color:#059669;">$8.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(85% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (85% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Massive 85% off on a major open-world hacking/action title that fits your top category of gaming, backed by official clean digital store art.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | PlayStation Store</div>
-<a target="_blank" rel="noopener noreferrer" href="https://store.playstation.com/en-us/product/UP0001-CUSA04459_00-WD2FULLGAME00000" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://apollo2.dl.playstation.net/cdn/UP0006/CUSA10483_00/7F2aA7ckAa0YROMt50NhDcwSaR31SE9a.png" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Unravel Two</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$29.99</span> &rarr; <b style="color:#059669;">$5.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(80% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (80% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 80% off, this critically acclaimed co-op puzzle platformer is an exceptional digital bargain matching your top-category gaming interest, accompanied by clean official promotional artwork.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | PlayStation Store</div>
-<a target="_blank" rel="noopener noreferrer" href="https://store.playstation.com/en-us/product/UP0006-CUSA10483_00-COLDWOODPIKE0000" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/11/21/6b01d3c4731a09b34944b678/m_6b01d77f946da23fc0ef6440.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vuori Strato Tech Polo Bundle Lot of 2 Men&#39;s Medium Navy &amp; Heather Gray</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$136.00</span> &rarr; <b style="color:#059669;">$53.97</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(60% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 10%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A strong 60% off bundle for two Vuori performance polos in size Medium, making it an excellent per-shirt value with decent condition photos.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Vuori-Strato-Tech-Polo-Bundle-Lot-of-2-Men-s-Medium-Navy-Heather-Gray-6b01d3c4731a09b34944b678" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/11/29/6b0c58e3b9dd7099fc51dbcd/m_6b0c5917fbb3bda2a4d12962.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">lululemon Metal Vent Tech Polo Shirt Men&#39;s Gray Polo Size Medium Like New</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$98.00</span> &rarr; <b style="color:#059669;">$31.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(68% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 17%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 68% off, this Lululemon Metal Vent Tech polo in men&#39;s medium is a standout deal for tennis or pickleball play, supported by a clean and sharp listing photo.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/lululemon-Metal-Vent-Tech-Polo-Shirt-Men-s-Gray-Polo-Size-Medium-Like-New-6b0c58e3b9dd7099fc51dbcd" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b202d8ae6776cf39ffaba9b/m_6b202d8b4fcf267eb9c0b17d.jpeg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">adidas Men&#39;s Parley x Superstar GX6970 Off White Shoes Size 10.5</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$199.00</span> &rarr; <b style="color:#059669;">$69.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(65% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Great 65% off discount on classic Parley Superstars in the user&#39;s size 10.5 with a very clean, crisp product photo.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/adidas-Men-s-Parley-x-Superstar-GX6970-Off-White-Shoes-Size-10-5-6b202d8ae6776cf39ffaba9b" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/15/6b216d3aadedd13c0b0d4755/m_6b216d6c83b26cfceae20758.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">TravisMathew Going Rogue Golf Polo Men&#39;s Pattern Polo Blue Size Medium Like New</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$94.95</span> &rarr; <b style="color:#059669;">$25.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(74% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 74% off, this TravisMathew golf polo in size Medium is a fantastic deal on a like-new shirt, and the clear mannequin photo highlights its excellent condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/TravisMathew-Going-Rogue-Golf-Polo-Men-s-Pattern-Polo-Blue-Size-Medium-Like-New-6b216d3aadedd13c0b0d4755" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20238124cc872c05d8ebee/m_6b20243388963f80b897926e.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Wilson Forrest green and cream fold over tennis backpack</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$149.00</span> &rarr; <b style="color:#059669;">$45.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(70% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Great 70% off on a high-end Wilson fold-over tennis backpack, perfectly matching their tennis and racket sports hobby with a clean product shot.</div>
-<div style="font-size:11px;color:#9ca3af;">tennis | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Wilson-Forrest-green-and-cream-fold-over-tennis-backpack-6b20238124cc872c05d8ebee" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://media.sweetwater.com/m/products/image/65a3e71fccMy3X5LCyo2DmBdL57fSDonn5LA3lBy.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Ernie Ball 2221 Regular Slinky Electric Guitar Strings - .010-.046 (2-pack)</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$39.98</span> &rarr; <b style="color:#059669;">$15.90</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(60% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 12%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 60% off for a 2-pack of industry-standard Ernie Ball Slinky electric guitar strings, this is a top-notch consumable staple for a guitar player, showcased with crisp retail packaging photography.</div>
-<div style="font-size:11px;color:#9ca3af;">guitar player | Sweetwater Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.sweetwater.com/store/detail/EB2221Pr--ernie-ball-2221-regular-slinky-electric-guitar-strings-2-pack-010-046" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://media.sweetwater.com/m/products/image/26fa742bcbf9HYldpTyWtRLu01YP7Ds7ZFWsK798.png" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Ernie Ball 2003 Earthwood 80/20 Bronze Acoustic Guitar Strings - .012-.054 Medium Light (2-pack)</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$35.98</span> &rarr; <b style="color:#059669;">$13.90</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(61% off)</span><span style="font-size:11px;color:#6b7280;white-space:nowrap;"> | 5★ (1 reviews)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 13%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A massive 61% off discount on essential acoustic guitar strings makes this a fantastic everyday stock-up deal for any guitarist.</div>
-<div style="font-size:11px;color:#9ca3af;">guitar player | Sweetwater Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.sweetwater.com/store/detail/EB2003-2pk--ernie-ball-2003-earthwood-80-20-bronze-acoustic-guitar-strings-2-pack-012-054-medium-light" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://media.sweetwater.com/m/products/image/5de98eaa3dLcvpF3gy27xtLQqAmDK1U4HE7zWxRS.png" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Ernie Ball 2004 Earthwood 80/20 Bronze Acoustic Guitar Strings - .011-.052 Light (2-pack)</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$35.98</span> &rarr; <b style="color:#059669;">$13.90</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(61% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 13%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Huge 61% off savings on Ernie Ball Light acoustic guitar strings offer unbeatable value on an essential guitar staple.</div>
-<div style="font-size:11px;color:#9ca3af;">guitar player | Sweetwater Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.sweetwater.com/store/detail/EB2004-2pk--ernie-ball-2004-earthwood-80-20-bronze-acoustic-guitar-strings-2-pack-011-052-light" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://media.sweetwater.com/m/products/image/e754133844b1UHFhb2LIuPEzdNwiGCqOvNGxoAOc.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">IK Multimedia AmpliTube 5 MAX v2 Guitar and Bass Gear Modeling Software</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$299.99</span> &rarr; <b style="color:#059669;">$99.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(67% off)</span><span style="font-size:11px;color:#6b7280;white-space:nowrap;"> | 4★ (60 reviews)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★★☆☆ 8/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A massive 67% off this flagship guitar modeling software suite makes it an exceptional deal for any home recording guitar player, supported by clean studio packaging imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">hobby | Sweetwater Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.sweetwater.com/store/detail/AmpliTube5Max--ik-multimedia-amplitube-5-max-software-suite" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="margin:14px 16px 4px 16px;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid #6b728033;padding-bottom:3px;">7/10 - Decent</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/1/6/7/9/8/1/2/300x300/22942071.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Lexivon Click-Style Torque Wrenches: 1/2&quot; $49.60, 3/8&quot; $44.25, 1/4&quot; $39.20 + Free S&amp;H</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$49.60</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(29% off)</span><span style="white-space:nowrap;"> | 96 upvotes</span><span style="white-space:nowrap;"> | 1h ago</span></div>
-<div style="font-size:12px;color:#6b7280;margin:2px 0;"><span style="white-space:nowrap;">&#128172; 0 community comments</span> &middot; <span style="color:#6b7280;font-style:italic;">&ldquo;This is a click type wrench, so it has the accuracy and repeatability issues ...&rdquo;</span></div><div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">This 1/2-inch click torque wrench is nicely priced at under $50 with strong upvotes and solid community approval for automotive maintenance and DIY jobs, presented with clear, detailed photography.</div>
-<div style="font-size:11px;color:#9ca3af;">automotive maintenance | Slickdeals Frontpage</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20516679-lexivon-click-style-torque-wrenches-1-2-49-60-3-8-44-25-1-4-39-20-free-s-h?utm_source=rss&amp;utm_content=fp&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/2/5/1/6/8/8/6/300x300/22941651.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Sasmung EPP/EDU: 27&quot; Odyssey G3 G30H FHD 200Hz 1ms FreeSync Premium IPS Monitor $117 + Free S&amp;H</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$179.99</span> &rarr; <b style="color:#059669;">$117.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(35% off)</span><span style="white-space:nowrap;"> | 37 upvotes</span><span style="white-space:nowrap;"> | 2h ago</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At $117, this 200Hz IPS gaming display offers a substantial discount off its typical $180 retail price, directly appealing to your PC building and gaming interests with clean manufacturer visuals.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | Slickdeals Frontpage @ samsung</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20531184-27-inch-odyssey-g3-g30h-117-with-samsung-edu-or-epp-discountips-fhd-200hz-gaming-monitor?utm_source=rss&amp;utm_content=fp&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/2/9/8/1/5/7/1/1/300x300/22936611.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">$10.89: [S&amp;S] Amazon Basics 24-Pack Rechargeable AAA NiMH Batteries, 800 mAh, 1.2V at Amazon</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$21.99</span> &rarr; <b style="color:#059669;">$10.89</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span><span style="white-space:nowrap;"> | 6 upvotes</span><span style="white-space:nowrap;"> | 7h ago</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Rechargeable AAA batteries from trusted brand Amazon Basics at roughly 50% off MSRP are perfect for DIY electronics and home gear stocking.</div>
-<div style="font-size:11px;color:#9ca3af;">household | Slickdeals Frontpage @ amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20535198-10-89-s-s-amazon-basics-24-pack-rechargeable-aaa-nimh-batteries-800-mah-1-2v-at-amazon?utm_source=rss&amp;utm_content=ht&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/3/1/5/8/8/9/6/3/300x300/22940751.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Alfani Men&#39;s Filled Chief Petty Officer Jacket $9.96 + Free Shipping on $39+ / Free Store Pickup @...</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$60.00</span> &rarr; <b style="color:#059669;">$9.96</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(83% off)</span><span style="white-space:nowrap;"> | 4 upvotes</span><span style="white-space:nowrap;"> | 2h ago</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At under $10, this men&#39;s overshirt jacket is over 80% off typical retail, making it an incredible budget clothing grab.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Slickdeals Frontpage @ macys</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20536443-alfani-men-s-filled-chief-petty-officer-jacket-9-96-free-shipping-on-39-free-store-pickup-macy-s?utm_source=rss&amp;utm_content=ht&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/3/0/6/6/3/5/5/9/300x300/22939641.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Anker SOLIX S2000 1500W 2010Wh LFP Portable Power Station $650 + Free Shipping</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$999.99</span> &rarr; <b style="color:#059669;">$650.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(35% off)</span><span style="white-space:nowrap;"> | 6 upvotes</span><span style="white-space:nowrap;"> | 3h ago</span></div>
-<div style="font-size:12px;color:#6b7280;margin:2px 0;"><span style="white-space:nowrap;">&#128172; 5 community comments</span> &middot; <span style="color:#6b7280;font-style:italic;">&ldquo;for example, the AC output has stunningly high efficiency, it was designed ar...&rdquo;</span></div><div style="font-size:12px;margin:2px 0;"><span style="background:#fef3c7;padding:2px 6px;border-radius:3px;font-family:monospace;font-weight:600;">Code: ANKERS220</span></div><div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Substantial 35% discount on a massive 2010Wh LFP power station from favorite brand Anker, great for DIY, ham radio setups, and tinkering.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | Slickdeals Frontpage @ amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20536224-anker-solix-s2000-1500w-2010wh-lfp-portable-power-station-650-free-shipping?utm_source=rss&amp;utm_content=ht&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/2/1/6/8/2/2/0/300x300/22941444.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Refurb: Logitech G309 LIGHTSPEED Wireless Gaming Mouse (Black) $26.39 + Free Shipping</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$79.99</span> &rarr; <b style="color:#059669;">$26.39</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(67% off)</span><span style="white-space:nowrap;"> | 4 upvotes</span><span style="white-space:nowrap;"> | 2h ago</span></div>
-<div style="font-size:12px;color:#6b7280;margin:2px 0;"><span style="white-space:nowrap;">&#128172; 3 community comments</span> &middot; <span style="color:#6b7280;font-style:italic;">&ldquo;I take these don&#39;t have warranty anymore through logi? Looks like the 1yr is ...&rdquo;</span></div><div style="font-size:12px;margin:2px 0;"><span style="background:#fef3c7;padding:2px 6px;border-radius:3px;font-family:monospace;font-weight:600;">Code: SHOPGIFTS20</span></div><div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At around 67% off its regular $79.99 MSRP, this Logitech Lightspeed wireless mouse is an exceptional value for gaming and PC setups, accompanied by clean official imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | Slickdeals Frontpage @ ebay</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20536659-refurb-logitech-g309-lightspeed-wireless-gaming-mouse-black-26-39-free-shipping?utm_source=rss&amp;utm_content=ht&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/1/3/0/6/8/2/0/7/300x300/22941750.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Certified Refurbished: Acer PM161Q 15.6&quot; 1920x1080 60Hz 250Nit 5ms FHD Portable Monitor IPS - $39.05</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$119.99</span> &rarr; <b style="color:#059669;">$39.05</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(67% off)</span><span style="white-space:nowrap;"> | 9 upvotes</span><span style="white-space:nowrap;"> | 2h ago</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At just $39.05, this portable 1080p IPS monitor is an incredible budget pickup (over 65% off typical $120 MSRP) for mobile tinkering or travel setups, backed by a crisp product render.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | Slickdeals Frontpage @ ebay</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20536737-certified-refurbished-acer-pm161q-15-6-1920x1080-60hz-250nit-5ms-fhd-portable-monitor-ips-39-05?utm_source=rss&amp;utm_content=ht&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://static.slickdealscdn.com/attachment/3/3/2/8/0/4/4/7/300x300/22938960.thumb" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">adidas men VL Court Base Shoes (3 Colors) $24</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$65.00</span> &rarr; <b style="color:#059669;">$24.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(63% off)</span><span style="white-space:nowrap;"> | 5 upvotes</span><span style="white-space:nowrap;"> | 4h ago</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At $24 (over 60% off typical $65 retail), these clean adidas court shoes are an excellent budget pickup for court sports and casual wear, supported by a crisp official product shot.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | Slickdeals Frontpage @ ebay</div>
-<a target="_blank" rel="noopener noreferrer" href="https://slickdeals.net/f/20535969-adidas-men-vl-court-base-shoes-3-colors-24?utm_source=rss&amp;utm_content=ht&amp;utm_medium=RSS2" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://m.media-amazon.com/images/I/41jHf7bjmXL._AC_UL500_.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Under Armour Men&#39;s Tech Golf Polo</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$45.00</span> &rarr; <b style="color:#059669;">$17.81</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(60% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A 60% off discount down to $17.81 on a classic Under Armour tech polo is a fantastic price for everyday wear and court sports, with clear stock photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/dp/B01GH5KNR6" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://m.media-amazon.com/images/I/518WCqhKbLL._AC_UY218_.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Under Armour Men&#39;s Tech 2.0 Short-Sleeve T-Shirt</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$28.00</span> &rarr; <b style="color:#059669;">$12.50</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(55% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 55% off, this classic Under Armour athletic tee is an excellent everyday workout basic for tennis and sports, presented with a clean official product image.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/dp/B077XNJPMS" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://m.media-amazon.com/images/I/810eLrgfrqL._AC_UL500_.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Sonic Racing: CrossWorlds Amazon Exclusive Edition - PlayStation 5</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$39.99</span> &rarr; <b style="color:#059669;">$19.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 50% off for a brand-new PlayStation 5 title, this aligns well with your frequent gaming purchases and features crisp retail packaging imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | Amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/dp/B0F8R7QS54" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://m.media-amazon.com/images/I/51aCbrU88ZL._AC_UL500_.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Beats Studio Buds+ Earbuds, 36H Battery, Noise Cancelling - Black/Gold</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$169.95</span> &rarr; <b style="color:#059669;">$89.95</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(47% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 31%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Offering 47% off on Apple-compatible Beats Studio Buds+ wireless earbuds with active noise cancelling fits your heavy electronics and audio background, supported by pristine official product photos.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | Amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/dp/B0C2W1KLSS" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://m.media-amazon.com/images/I/71qygJIcKnL._AC_UL500_.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Samsung SSD 9100 PRO 2TB, PCIe 5.0x4 M.2 2280, Up to 14,700MB/s</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$679.99</span> &rarr; <b style="color:#059669;">$372.17</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(45% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 2%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 45% off, this ultra-fast PCIe 5.0 2TB NVMe SSD offers high-end performance for PC building and gaming setups, supported by a crisp official product image.</div>
-<div style="font-size:11px;color:#9ca3af;">PC building and electronics tinkering | Amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/dp/B0DX2DPJZ5" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://m.media-amazon.com/images/I/81UKNDaQDkL._AC_UL500_.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Samsonite</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$219.99</span> &rarr; <b style="color:#059669;">$123.33</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(44% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 5%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 44% off, this durable Samsonite hardside spinner is a great deal for frequent travel, shown cleanly in crisp studio photography.</div>
-<div style="font-size:11px;color:#9ca3af;">travel | Amazon</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/dp/B01M0A3BKH" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/19e843c5-47c7-4fd8-b9da-4e8d61d5092c.jpg;maxHeight=302;maxWidth=504?format=webp" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">bObsweep - Bio Robot Vacuum &amp; Mop with Self-Empty Function, Bio-Based Plastic Build, and Advanced...</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$1179.99</span> &rarr; <b style="color:#059669;">$199.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(83% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (83% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 83% off, this smart mapping robot vacuum and mop is heavily discounted for automated home maintenance, supported by clear product photography.</div>
-<div style="font-size:11px;color:#9ca3af;">home | Best Buy Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.bestbuy.com/product/bobsweep-bio-robot-vacuum-mop-with-self-empty-function-bio-based-plastic-build-and-advanced-q-slam-mapping-rock/J3RVRQVYZ3/sku/6641481" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/8bf41549-33e8-478e-9624-d6988ffe8c45.jpg;maxHeight=302;maxWidth=504?format=webp" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">bObsweep - Maxim Robot Vacuum &amp; Mop, AutoWash &amp; Auto-Empty Dock, Privacy-First U.S. Software, Odor...</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$1379.99</span> &rarr; <b style="color:#059669;">$299.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(78% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (78% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Offering 78% off an advanced auto-wash and auto-empty robot vacuum and mop dock, this is an excellent value for household automation with great imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">home | Best Buy Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.bestbuy.com/product/bobsweep-maxim-robot-vacuum-mop-autowash-auto-empty-dock-privacy-first-u-s-software-odor-control-bags-22000-pa-imperial-red/J3RVRQVY5P/sku/6641476" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/e34d6506-808e-455a-8fea-fce0dd11efeb.jpg;maxHeight=302;maxWidth=504?format=webp" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">bObsweep - Dustin Robot Vacuum &amp; Mop, 1 Gal Capacity Auto-Empty Odor Control Dock, with Privacy...</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$629.99</span> &rarr; <b style="color:#059669;">$149.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(76% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (76% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A massive 76% off makes this auto-empty robot vacuum an attractive smart home upgrade, presented with crisp and clean listing photos.</div>
-<div style="font-size:11px;color:#9ca3af;">home | Best Buy Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.bestbuy.com/product/bobsweep-dustin-robot-vacuum-mop-1-gal-capacity-auto-empty-odor-control-dock-with-privacy-first-u-s-software-original-version-in-navy/J3RVRQVS76/sku/6551611" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<b style="font-size:14px;">Technics EAH-AZ100 Reference-Class True Wireless Earbuds (Black)</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$297.99</span> &rarr; <b style="color:#059669;">$147.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (50% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A great 50% off high-end reference wireless earbuds fits well into everyday audio and electronics use.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | B&amp;H Photo Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.bhphotovideo.com/c/product/1874880-REG/technics_eah_az100_k_reference_class_hi_fi_true.html" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<b style="font-size:14px;">Samsung 2TB 9100 PRO PCIe 5.0 M.2 Internal SSD</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$659.99</span> &rarr; <b style="color:#059669;">$379.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(42% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (42% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Solid 42% off cutting-edge PCIe 5.0 internal NVMe storage directly matches your passion for high-performance PC building and tinkering.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics tinkering | B&amp;H Photo Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.bhphotovideo.com/c/product/1878199-REG/samsung_mz_vap2t0b_am_2tb_9100_pro_pcie.html" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:b5935546-7616-4c88-9537-601f0aeecbb0/as/4201038052-847_black_1.avif" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Bose QuietComfort SC Noise-Cancelling Headphones (2nd Gen)</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$319.99</span> &rarr; <b style="color:#059669;">$179.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(44% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (44% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Premium Bose QuietComfort headphones at 44% off from Costco make for a strong electronics deal shown with pristine official images.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | Costco Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.costco.com/p/-/4201038052" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/DiwAAeSw7q1q8djx/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Apple AirPods Pro 2 White With USB-C Charging Case In Ear Headphones MTJV3AM/A -</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$249.00</span> &rarr; <b style="color:#059669;">$93.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(63% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">AirPods Pro 2 at 63% off from a trusted favorite brand (Apple) is an excellent deal, supported by a clean stock photo, though buyers should verify eBay authenticity.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/116396798118" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/4BsAAeSw41hrEGfI/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Adidas Gazelle Indoor Blue Bird Cloud White Mens JI2061 *NEW* Multi Sz</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$80.00</span> &rarr; <b style="color:#059669;">$49.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(38% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Solid 38% off on classic Blue Bird Gazelles with clear, sharp product photography and available sizes that fit your 10-11 range.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/840085364721" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/F2MAAeSwe0drHzDb/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Converse Chuck 70 Ox Mason Gray Suede Low Top Sneakers 162376C Mens 10.5</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$75.00</span> &rarr; <b style="color:#059669;">$49.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(35% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Classic Chuck 70 suede low tops in versatile grey are a solid 35% off in his exact size 10.5 with clear product photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/128249653402" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/S-cAAeSw9HxrIVqB/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Patagonia Nano Puff Vest Mens Medium Black Quilted PrimaLoft Full Zip</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$120.00</span> &rarr; <b style="color:#059669;">$69.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(42% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A versatile Patagonia Nano Puff Vest in Medium black for 42% off, supported by a clear, well-lit photo showing great condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/860236278340" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/bdsAAeSwmnxrIG9v/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Patagonia Nano Puff Vest Mens Medium Forge Grey PrimaLoft Puffer 84242</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$120.00</span> &rarr; <b style="color:#059669;">$70.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(42% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Classic Forge Grey Patagonia Nano Puff in size Medium at 42% off with solid product imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/840221335973" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/lsoAAeSw0j9rIFxg/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Levi&#39;s 514 Straight Fit Jeans Mens 31x32 Dark Rinse Stretch Blank Red Tab</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$35.00</span> &rarr; <b style="color:#059669;">$15.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(57% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Levi&#39;s 514 Straight Fit jeans in the user&#39;s exact 31x32 size offered at an exceptional 57% off ($15) with crisp photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/840221197360" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/49QAAeSwhgtrGFfS/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Patagonia Mens Rain Coat Jacket M Blue Nylon Hooded Lightweight Zip 83802</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$100.00</span> &rarr; <b style="color:#059669;">$59.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(41% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 41% off, this Patagonia rain jacket is a great deal in your exact size Medium, backed by clear photos showing the jacket in solid condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/840203732505" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/5PoAAeSwoB5rIW7M/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Wilson Pro Staff 97 Tennis Racquets Lot of 2 97 in² Grip 4 1/8&quot; Red/Black</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$175.00</span> &rarr; <b style="color:#059669;">$105.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(40% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 40% off, getting a matched pair of Wilson Pro Staff 97 racquets for $105 is a solid deal for your tennis interest, with good photos confirming their condition.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/307336925348" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/7pEAAeSwrxxrFR74/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Wilson Pro Staff 97LS Lite Spin Tennis Racquet 97 in² Head Grip 4 1/2” L4 CLEAN</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$175.00</span> &rarr; <b style="color:#059669;">$102.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(41% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 4%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 41% off, this clean Wilson Pro Staff racquet is a solid discount for tennis gear, and the photo shows a well-kept frame.</div>
-<div style="font-size:11px;color:#9ca3af;">tennis and pickleball | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/117565583542" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/gvAAAeSwt1drIPIu/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Horizon Zero Dawn Remastered -  PlayStation 5 - PS5 -  New and Sealed!</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$40.00</span> &rarr; <b style="color:#059669;">$24.98</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(38% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 38% off, this recently remastered PS5 hit is priced competitively for a brand new sealed copy, shown clearly in an authentic seller photo.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/840222367485" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/z~0AAeSwD-xrIXMz/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">NWT NO LOGO Nike Dri-FIT Men&#39;s Golf Polo Shirt Short Sleeve Solid Rust Size M</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$40.00</span> &rarr; <b style="color:#059669;">$20.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Great 50% off deal for a brand new with tags Nike polo in your size Medium, backed by a crisp photo.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/168929310337" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/VP8AAeSw-WhrEaTy/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Joola Ben Johns PERSEUS CFS 16mm Carbon Pickleball Paddle - Black New nice......</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$150.00</span> &rarr; <b style="color:#059669;">$54.98</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(63% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">An impressive 63% off Ben Johns&#39; signature Perseus carbon paddle is a steal for your pickleball interest, despite a casual warehouse photo.</div>
-<div style="font-size:11px;color:#9ca3af;">tennis and pickleball | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/820431320933" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/SiIAAeSwmONrIM1u/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Brooks Brothers Teal and White Stripe Polo Shirt Size M</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$40.00</span> &rarr; <b style="color:#059669;">$20.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A solid 50% off on a Brooks Brothers polo in size Medium makes this an attractive staple pickup despite the somewhat casual listing photo.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/287799229289" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/TjUAAeSwDTdq9KJO/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Bolle Bounce Men&#39;s Polarized Black Metal Rectangular Wrap Sunglasses 10139 Italy</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$90.00</span> &rarr; <b style="color:#059669;">$32.31</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(64% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 3%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A generous 64% off polarized Italian-made Bolle sport sunglasses that are great for outdoor pickleball and tennis.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/880106119183" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/mWIAAeSw9bZrIGBb/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Anker 25000mAh Laptop Power Bank 165W USB-C 3 Ports Built-In Retractable Cables</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$140.00</span> &rarr; <b style="color:#059669;">$89.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(36% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Strong 36% off discount on a high-output 165W Anker laptop power bank from a trusted favorite brand with clean official product photography.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics tinkering | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/237248573116" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/ySAAAeSwi9prHw0l/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Sennheiser Momentum 4 Wireless Over-Ear Bluetooth Headphones Black</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$220.00</span> &rarr; <b style="color:#059669;">$139.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(36% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 36% off, these high-end Sennheiser Momentum 4 wireless headphones match your top buying categories of electronics and travel, shown clearly in clean product photos on a stand.</div>
-<div style="font-size:11px;color:#9ca3af;">electronics | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/920251483647" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/Zb8AAeSwam1rIFGp/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Bonobos Monday Chino Pants Mens 30x32 Navy Blue Straight Leg Cotton Flat Front</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$50.00</span> &rarr; <b style="color:#059669;">$24.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A solid 50% off Bonobos Monday chinos in your exact preferred 30x32 size and straight fit, supported by a clean catalog product image.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/801042906358" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/z6MAAeSw56RrC3w3/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Hoka One One Clifton 9 Shoes Mens 10.5 Blue Road Running Athletic Gym Sneakers</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$100.00</span> &rarr; <b style="color:#059669;">$54.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(45% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 45% off, this well-maintained pair of Clifton 9s fits right in your 10.5 size range with a clean, clear photo of the actual shoes.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/860234410572" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/HGMAAeSwFnlrIHLO/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Patagonia Mens Quandary Pants Size 30 Tan Nylon Stretch Trail Hiking Gorpcore</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$38.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(46% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 46% off, these technical hiking pants in size 30 match the user&#39;s waist size perfectly, shown clearly in clean pre-owned condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/198869009774" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/mREAAeSwEXBrIGme/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vuori Kore Shorts Mens Medium Charcoal Grey Black Leaf Print Lined Athletic 5in</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$55.00</span> &rarr; <b style="color:#059669;">$28.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(47% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 47% off retail, these Vuori 5-inch lined athletic shorts hit your preferred medium size and short inseam sweet spot with a clean stock catalog photo.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/307335362059" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/CPMAAeSw-6xrGhIk/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vuori Ripstop Climber Pants Grey V412 Hiking Stretch Outdoor Men’s M Medium</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$30.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(57% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 57% off list price, these Men&#39;s M Vuori climber pants are a great deal for outdoor/casual wear, presented in acceptable seller condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/147722052793" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/e-MAAeSwXS5qpdot/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vuori Kore Pants Mens M Gray Green  Everyday Lined Athleisure Casual Straight</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$30.49</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(56% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Offering 56% off list price on Men&#39;s M straight-leg Vuori athleisure pants, shown clearly in good pre-owned condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/138003901439" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/QBEAAeSwBq9rHJPa/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vuori Ponto Half Zip Performance Pullover Mens Sz M Bluesteel Stretch V2039</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$38.98</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(44% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 44% off, this Vuori Ponto half-zip is a solid discount in their exact shirt size M, shown in clean pre-owned condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/336939002423" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/B~cAAeSwr-NrIEhB/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Men&#39;s Lululemon Evolution Long-Sleeve Polo Shirt in Heathered Black / Charcoal G</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$70.00</span> &rarr; <b style="color:#059669;">$34.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Solid 50% discount on a men&#39;s Medium Lululemon long-sleeve polo in versatile heathered grey with a sharp product image.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/840221037964" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/PaYAAeSwR7VrHugQ/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Lululemon Pace Breaker Mens M Purple 7 Inch Lined Running Shorts LM7B80S</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$60.00</span> &rarr; <b style="color:#059669;">$35.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(42% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 42% off, these Lululemon 7&quot; lined Pace Breaker shorts are in the ideal 5-7&quot; inseam and Medium size for tennis and workouts, shown in a clean and well-lit photo.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/168925160586" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://i.ebayimg.com/images/g/VN8AAeSwmnxrHt~-/s-l225.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Lululemon At Ease Hoodie Medium Blue Athleisure Pullover Minamlist Workout</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$100.00</span> &rarr; <b style="color:#059669;">$50.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Clean flat lay photo showcasing a classic Lululemon At Ease hoodie at 50% off in men&#39;s medium.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | eBay Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.ebay.com/itm/128253002480" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://media.guitarcenter.com/is/image/MMGS7/L47917000002001-00-600x600.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Fender Deluxe Series Straight to Angle Instrument Cable - 15 ft. Black Tweed</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$42.99</span> &rarr; <b style="color:#059669;">$27.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(35% off)</span><span style="font-size:11px;color:#6b7280;white-space:nowrap;"> | 5★ (46 reviews)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 28%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 35% off, this quality 15-foot Fender instrument cable directly matches your guitar hobby, with clean studio photography showcasing the braided tweed build.</div>
-<div style="font-size:11px;color:#9ca3af;">guitar player | Guitar Center Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.guitarcenter.com/Fender/Deluxe-Series-Straight-to-Angle-Instrument-Cable-15-ft-Black-Tweed-1500000261763.gc" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://image.hm.com/assets/hm/c0/84/c084006c3f13567c8348e3ec9d380de23e9ffb46.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Oversized Short-Sleeved Shirt</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$29.99</span> &rarr; <b style="color:#059669;">$11.49</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(62% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">This oversized short-sleeved button-up shirt is a solid 62% off from a favorite brand, matching your relaxed silhouette preferences with sharp catalog imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | H&amp;M Sale</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www2.hm.com/en_us/productpage.1277325002.html" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://image.hm.com/assets/hm/51/24/512429388d93f3920571dc530d92c6e06f469f4f.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Loose Fit Printed T-shirt</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$12.99</span> &rarr; <b style="color:#059669;">$3.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(69% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Great budget deal at 69% off for a loose-fit tee from a trusted brand, showcased in clean, well-lit studio photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | H&amp;M Sale</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www2.hm.com/en_us/productpage.1227157031.html" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://c1.neweggimages.com/productimage/nb300/B41TS2401210RS1TR0B.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">SAMA SM360 Black 360mm Liquid Water AIO CPU Cooler For Gaming PC Computer with Screen LCD Display,...</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$129.99</span> &rarr; <b style="color:#059669;">$49.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(62% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (62% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Offering 62% off on a 360mm AIO cooler with an LCD screen is a solid bargain for PC building, backed by a clear promotional image.</div>
-<div style="font-size:11px;color:#9ca3af;">PC building and electronics tinkering | Newegg Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.newegg.com/sama-liquid-cooling-system-sm-series/p/2YM-0095-00021?Item=9SIB41TJUX3984" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://apollo2.dl.playstation.net/cdn/UP4064/CUSA06267_00/sbxeXta6bWm6HIE86nxiAs3Yu1XJDjvY.png" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">The Escapists 2</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$26.99</span> &rarr; <b style="color:#059669;">$5.39</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(80% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span> <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="This is a previously-seen item, still on sale. URL was validated but exact price/stock may have shifted.">still on sale (80% off)</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Great 80% off discount on a highly rated strategy/puzzle game in your most frequented category, complete with high-res official store artwork.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | PlayStation Store</div>
-<a target="_blank" rel="noopener noreferrer" href="https://store.playstation.com/en-us/product/UP4064-CUSA06267_00-THEESCAPISTS2000" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20835d3fce2b8b1762dab3/m_6b20835e31f0f68a5ce2a7bd.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vuori Ponto Performance Pant Men&#39;s M Green Athleisure DreamKnit Joggers</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$98.00</span> &rarr; <b style="color:#059669;">$44.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(55% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 55% off Vuori&#39;s popular DreamKnit joggers in size Medium, this is a solid discount on high-demand athleisure with a clean stock product image.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Vuori-Ponto-Performance-Pant-Men-s-M-Green-Athleisure-DreamKnit-Joggers-6b20835d3fce2b8b1762dab3" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20930e373853726006486a/m_6b209315f00c55381e5be673.jpeg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Lululemon Men&#39;s ABC Classic-Fit 5 Pocket Warpstreme Size 30&quot;</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$155.00</span> &rarr; <b style="color:#059669;">$45.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(71% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 71% off, this classic-fit Lululemon ABC pant in size 30 is a substantial discount, backed by clean catalog imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Lululemon-Men-s-ABC-Classic-Fit-5-Pocket-Warpstreme-Size-30-6b20930e373853726006486a" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b2048d1ad242a734054b3ef/m_6b2048ed1fbf77e0f8b42aa9.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Lululemon Evolution Long Sleeve Polo Shirt Mens Medium Heather Grey LM3EQJS</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$98.00</span> &rarr; <b style="color:#059669;">$40.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(59% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 59% off retail, this Lululemon long-sleeve performance polo in your exact size medium provides solid value with clear seller photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Lululemon-Evolution-Long-Sleeve-Polo-Shirt-Mens-Medium-Heather-Grey-LM3EQJS-6b2048d1ad242a734054b3ef" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/10/6b1b11e8221dcbad4bbb1063/m_6b1b120305ce57ca9dc7b5e9.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">patagonia better sweater men’s size m</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$169.00</span> &rarr; <b style="color:#059669;">$67.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(60% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 10%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Great 60% off discount on a Patagonia fleece hoodie in men&#39;s size Medium, shown in decent condition across clear seller photos.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/patagonia-better-sweater-men-s-size-m-6b1b11e8221dcbad4bbb1063" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20a14e7625b14c6f30da77/m_6b20a2667c554ab89492e465.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Levi’s Men’s Light Wash Denim Trucker Jacket Distressed Jean Coat Size M</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$89.50</span> &rarr; <b style="color:#059669;">$32.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(64% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 64% off retail, this classic Levi&#39;s trucker jacket is a solid staple in men&#39;s medium with clear, well-lit photos showing good condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Levi-s-Men-s-Light-Wash-Denim-Trucker-Jacket-Distressed-Jean-Coat-Size-M-6b20a14e7625b14c6f30da77" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20361a72e6243b414a5c35/m_6b20361a72e6243b414a5c36.jpeg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Levi&#39;s Mens Medium Blue Denim Trucker Jacket in Spire 723340139 Americana Casual</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$90.00</span> &rarr; <b style="color:#059669;">$36.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(60% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A strong 60% off on a standard Levi&#39;s trucker jacket in men&#39;s medium with clean, clear seller photography showing genuine condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Levi-s-Mens-Medium-Blue-Denim-Trucker-Jacket-in-Spire-723340139-Americana-Casual-6b20361a72e6243b414a5c35" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/15/6b213d3d352b3a39fe434393/m_6b213d497625b14c6f35b2ac.jpeg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Theory Anemone Henley Long Sleeve Medium Burgundy Navy Contrast</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$135.00</span> &rarr; <b style="color:#059669;">$35.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(74% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 74% off, this Theory henley is a substantial discount in their exact size Medium, shown clearly in a crisp studio photo.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Theory-Anemone-Henley-Long-Sleeve-Medium-Burgundy-Navy-Contrast-6b213d3d352b3a39fe434393" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/11/24/6b05ee1517a3c4ec05681c34/m_6b05ee1b70333f44ee577843.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Adidas Gazelle Indoor Shoes</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$120.00</span> &rarr; <b style="color:#059669;">$35.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(71% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 7%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 71% off retail, these Adidas Gazelle Indoor shoes are heavily discounted and fit your sneaker rotation, supported by clear, well-lit photos showing good condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Adidas-Gazelle-Indoor-Shoes-6b05ee1517a3c4ec05681c34" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20d021946da26911a55493/m_6b20d021946da26911a55494.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Vans Old Skool Mens Size 10.5 Black White Low Top Skate Sneakers</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$89.00</span> &rarr; <b style="color:#059669;">$39.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(56% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 56% off for classic black and white Vans in your exact shoe size 10.5, this is a solid pickup with clean product photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Vans-Old-Skool-Mens-Size-10-5-Black-White-Low-Top-Skate-Sneakers-6b20d021946da26911a55493" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b204d92e6776cea6a0d2fd6/m_6b20572451d13a98fa0534eb.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Travis Mathew Mens Golf In A Meeting White Polo NWT</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$100.00</span> &rarr; <b style="color:#059669;">$40.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(60% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 60% off original retail for a brand-new TravisMathew golf polo in size Medium, this is a strong deal shown in a clean, clear photo.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Travis-Mathew-Mens-Golf-In-A-Meeting-White-Polo-NWT-6b204d92e6776cea6a0d2fd6" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b204188c9ddec232c8c7dbf/m_6b2041bb47c14ef2fdf59083.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Peter Millar Summer Comfort Polo Shirt Mens Medium Coral Blue Green Striped Golf</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$115.00</span> &rarr; <b style="color:#059669;">$32.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(72% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 72% off, this Peter Millar Summer Comfort golf polo is a great deal in men&#39;s medium, and the photo clearly shows clean condition on a hanger.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Peter-Millar-Summer-Comfort-Polo-Shirt-Mens-Medium-Coral-Blue-Green-Striped-Golf-6b204188c9ddec232c8c7dbf" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b205dc970333f0019ea3d2b/m_6b205dd241ae660b1cbc9cc0.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Rhoback The Pup Performance Golf Polo Shirt Mens M, White-Blue/Green Paw Prints</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$105.00</span> &rarr; <b style="color:#059669;">$40.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(62% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 62% off retail, this popular Rhoback performance polo in size medium is a strong deal with a crisp, brand-new looking product photo.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Rhoback-The-Pup-Performance-Golf-Polo-Shirt-Mens-M-White-Blue-Green-Paw-Prints-6b205dc970333f0019ea3d2b" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/15/6b217316f00c553f9763ee34/m_6b217316f00c553f9763ee35.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Oakley Men’s Sutro Lite Sweep 09463 Matte Grey Smoke Frame</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$244.00</span> &rarr; <b style="color:#059669;">$116.97</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(52% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 52% off, these Oakley Sutro Lite Sweep sunglasses are great high-performance eye protection for outdoor tennis and pickleball, presented with clear actual product photography.</div>
-<div style="font-size:11px;color:#9ca3af;">sports | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Oakley-Men-s-Sutro-Lite-Sweep-09463-Matte-Grey-Smoke-Frame-6b217316f00c553f9763ee34" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20363e946da2f4f982ccb8/m_6b20365383b26c4080340cf3.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Persol 3019-S Men&#39;s Square Sunglasses Acetate Caffe Brown Tinted Lens</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$320.00</span> &rarr; <b style="color:#059669;">$97.97</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(69% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 69% off original retail, these classic Persol square sunglasses are an excellent deal, presented with clean stock photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Persol-3019-S-Men-s-Square-Sunglasses-Acetate-Caffe-Brown-Tinted-Lens-6b20363e946da2f4f982ccb8" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20a32224cc87d0603ea6a3/m_6b20a66d728253083bac7331.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Oakley Holbrook OO9102 Matte Black Polarized Sunglasses</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$190.00</span> &rarr; <b style="color:#059669;">$107.97</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(43% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Great 43% off deal on authentic Oakley Holbrook polarized sunglasses, and the image confirms clear, well-maintained lenses and frames.</div>
-<div style="font-size:11px;color:#9ca3af;">accessories | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Oakley-Holbrook-OO9102-Matte-Black-Polarized-Sunglasses-6b20a32224cc87d0603ea6a3" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/15/6b215a9a1b53fe4703b4d0af/m_6b215aa11921250cc322581b.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Ray-Ban New Wayfarer RB2132 Black Frame Sunglasses</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$185.00</span> &rarr; <b style="color:#059669;">$92.97</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Classic Ray-Ban New Wayfarers at 50% off with clear photos showing the sunglasses and original case in solid condition.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Ray-Ban-New-Wayfarer-RB2132-Black-Frame-Sunglasses-6b215a9a1b53fe4703b4d0af" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/15/6b2109378f9d3efe7ab0ffcf/m_6b2109386c358332ed649809.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Ray-Ban Black wayfarer Frame Sunglasses with Dark Lenses</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$255.00</span> &rarr; <b style="color:#059669;">$107.97</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(58% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Popular black Wayfarers marked down 58% off, supported by decent photos of the frames.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Ray-Ban-Black-wayfarer-Frame-Sunglasses-with-Dark-Lenses-6b2109378f9d3efe7ab0ffcf" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/14/6b20b08f7049a18b8f928ea4/m_6b20b08f7049a18b8f928ea5.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">HEAD Pro Tennis Green Athletic Dufflebag</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$129.00</span> &rarr; <b style="color:#059669;">$65.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 50% off, this HEAD Pro tennis duffle bag aligns well with your tennis and pickleball interest, and the listing photo clearly shows it in great condition.</div>
-<div style="font-size:11px;color:#9ca3af;">tennis and pickleball | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/HEAD-Pro-Tennis-Green-Athletic-Dufflebag-6b20b08f7049a18b8f928ea4" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://di2ponv0v5otw.cloudfront.net/posts/2026/12/12/6b1e20f4c9ddec7c3d763af4/m_6b1e20f4c9ddec7c3d763af5.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Selkirk Labs Project Boomstik Elongated Pickleball Paddle Black &amp; Red</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$333.00</span> &rarr; <b style="color:#059669;">$207.97</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(38% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span> <span style="font-size:10px;background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;" title="Price dropped since last scan">price drop 11%</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Solid 38% off on an advanced Selkirk Labs Project Boomstik pickleball paddle that appears brand new in packaging, directly aligning with their pickleball hobby.</div>
-<div style="font-size:11px;color:#9ca3af;">pickleball | Poshmark Watchlist</div>
-<a target="_blank" rel="noopener noreferrer" href="https://poshmark.com/listing/Selkirk-Labs-Project-Boomstik-Elongated-Pickleball-Paddle-Black-Red-6b1e20f4c9ddec7c3d763af4" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://www.rei.com/media/dfe3fce6-8cc5-4845-b8aa-ebd58ff1d8d5" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Osprey Transporter Panel Loader Pack - RED MOUNTAIN</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$165.00</span> &rarr; <b style="color:#059669;">$89.73</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(46% off)</span><span style="font-size:11px;color:#6b7280;white-space:nowrap;"> | 4.4★ (10 reviews)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A solid 46% off on an Osprey daypack offers excellent value for everyday travel and commuting.</div>
-<div style="font-size:11px;color:#9ca3af;">travel | REI Outlet</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.rei.com/product/250225/osprey-transporter-panel-loader-pack?color=2502250004" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/602520/header.jpg?t=1656892343" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">NEKOPARA Vol. 3</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$1200.00</span> &rarr; <b style="color:#059669;">$360.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(70% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Huge 70% off discount on Steam fitting their top-purchased gaming category, backed by clean official artwork.</div>
-<div style="font-size:11px;color:#9ca3af;">gaming | Steam</div>
-<a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/602520" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://media.sweetwater.com/m/products/image/27dddcd60634hXhKBN2sSDHEl08uN5ey54d77An4.jpg" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Gator Ibanez TOD and FHR Guitar Case</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$207.99</span> &rarr; <b style="color:#059669;">$115.95</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(44% off)</span><span style="font-size:11px;color:#6b7280;white-space:nowrap;"> | 4.5★ (3 reviews)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 44% off, this premium Gator hard guitar case fits directly into your guitar gear interests, and the listing photo is crisp and pristine.</div>
-<div style="font-size:11px;color:#9ca3af;">guitar player | Sweetwater Deals</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.sweetwater.com/store/detail/GWETODFHRN--gator-ibanez-tod-and-fhr-guitar-case" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://cdn.shopify.com/s/files/1/0887/5599/4939/files/3A0F25C529-2050F25copy.webp?v=1769456829" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Men&#39;s SFX 4 All Court Tennis Shoes Black and Dark Blue</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$109.00</span> &rarr; <b style="color:#059669;">$66.99</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(39% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 8/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">Great 39% off discount on Babolat SFX 4 tennis shoes, perfectly matching your tennis and court sports interest with clean product imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">tennis and pickleball | Tennis Express Sale</div>
-<a target="_blank" rel="noopener noreferrer" href="https://www.tennisexpress.com/products/men-s-sfx-4-all-court-tennis-shoes-black-and-dark-blue?variant=49818730398011" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://cdn.shopify.com/s/files/1/0022/4008/6074/files/V302BGR_FA25_M_BOTTOMS_FRONT_2.jpg?v=1754411665" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Kore Short Lined 7&quot; | Bluegrass</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$68.00</span> &rarr; <b style="color:#059669;">$34.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">At 50% off, these premium Vuori active shorts feature a preferred 7-inch inseam perfect for tennis and workouts, backed by high-quality studio photography.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Vuori Sale</div>
-<a target="_blank" rel="noopener noreferrer" href="https://vuoriclothing.com/products/kore-short-lined-7-bluegrass" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div><div style="background:#f9fafb;border-left:4px solid #f59e0b;padding:12px 16px;margin:8px 0;overflow:hidden;">
-<img src="https://cdn.shopify.com/s/files/1/0022/4008/6074/files/V399GRV_SP24_M_ECOMM_SHORTS_FRONT_2.jpg?v=1743124889" style="width:60px;height:60px;object-fit:contain;float:right;margin:0 0 8px 8px;border-radius:4px;" /><b style="font-size:14px;">Pebble Short | Gravel</b>
-<div style="font-size:14px;margin:4px 0;"><span style="color:#9ca3af;text-decoration:line-through;">$84.00</span> &rarr; <b style="color:#059669;">$42.00</b> <span style="color:#dc2626;font-weight:600;white-space:nowrap;">(50% off)</span></div>
-<div style="font-size:12px;color:#f59e0b;"><span style="white-space:nowrap;">★★★★★★★☆☆☆ 7/10</span> <span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 5px;border-radius:3px;font-weight:600;display:inline-block;white-space:nowrap;">img 9/10</span></div>
-<div style="font-size:12px;color:#7c3aed;font-style:italic;margin:4px 0;">A solid 50% off on versatile Vuori athletic shorts with an ideal inseam length and clean, sharp product imagery.</div>
-<div style="font-size:11px;color:#9ca3af;">clothing | Vuori Sale</div>
-<a target="_blank" rel="noopener noreferrer" href="https://vuoriclothing.com/products/pebble-short-gravel" style="color:#2563eb;font-size:13px;">View Deal →</a>
-</div></div><div style="margin:24px 0;">
-<div style="background:#fef2f2;color:#7f1d1d;padding:8px 16px;border-radius:8px 8px 0 0;font-size:14px;font-weight:700;border:1px solid #fecaca;">⚠ Scrape Issues This Run</div>
-<div style="background:#fef9f9;border:1px solid #fecaca;border-top:none;padding:8px 16px;font-size:12px;border-radius:0 0 8px 8px;"><div style="margin:4px 0;"><b style="color:#dc2626;">⏱ Scraper timeouts</b><ul style="margin:2px 0 6px 0;padding-left:18px;color:#52525b;"><li><b>Depop Watchlist</b>: scraper exceeded 1500s hard timeout (likely hung in browser/network) <span style="color:#9ca3af;">(1500s)</span></li></ul></div><div style="margin:4px 0;"><b style="color:#dc2626;">❌ Scraper errors</b><ul style="margin:2px 0 6px 0;padding-left:18px;color:#52525b;"><li><b>Adidas Sale</b>: page.goto: net::ERR_TIMED_OUT at https://www.adidas.com/us/men-sale
-Call log:
-  - navigating to "https://www.adidas.com/us/men-sale", waiting until "domcontentloaded"
- <span style="color:#9ca3af;">(31s)</span></li><li><b>ASICS Sale</b>: page.goto: Timeout 30000ms exceeded.
-Call log:
-  - navigating to "https://www.asics.com/us/en-us/search?q=sale", waiting until "domcontentloaded"
- <span style="color:#9ca3af;">(112s)</span></li><li><b>Bonobos Sale</b>: fetch() returned 0 deals after 1 attempts (likely scrape failure) <span style="color:#9ca3af;">(18s)</span></li><li><b>CVS Deals</b>: [CVS Deals] 0 of 109 deals could be given a real cvs.com list price (0/56 ad-block pages loaded) <span style="color:#9ca3af;">(28s)</span></li><li><b>Dick's Clearance</b>: Akamai blocked warmup (no API headers captured) <span style="color:#9ca3af;">(177s)</span></li><li><b>Home Depot Deals</b>: [Home Depot Deals] No deals found from any strategy <span style="color:#9ca3af;">(159s)</span></li><li><b>Levi's Sale</b>: page.goto: net::ERR_TIMED_OUT at https://www.levi.com/US/en_US/sale/mens-sale/c/levi_clothing_men_sale_us
-Call log:
-  - navigating to "https://www.levi.com/US/en_US/sale/mens-sale/c/levi_clothing_men_ <span style="color:#9ca3af;">(62s)</span></li><li><b>Lululemon Sale</b>: page.goto: Timeout 30000ms exceeded.
-Call log:
-  - navigating to "https://shop.lululemon.com/c/men-we-made-too-much/n18mhdznrqw?page=1", waiting until "domcontentloaded"
- <span style="color:#9ca3af;">(31s)</span></li><li><b>Tennis Warehouse</b>: fetch() returned 0 deals after 1 attempts (likely scrape failure) <span style="color:#9ca3af;">(6s)</span></li></ul></div><div style="margin:4px 0;"><b style="color:#dc2626;">❌ Zero-deal scrapers (2)</b><ul style="margin:2px 0 6px 0;padding-left:18px;color:#52525b;"><li><b>Lowe's Deals</b>: 0 new deals despite 34 cached entries - scraper likely broken (selectors changed, anti-bot block, or returning identical items) <span style="color:#9ca3af;">(124s)</span></li><li><b>Slickdeals</b>: 0 new deals despite 3869 cached entries - scraper likely broken (selectors changed, anti-bot block, or returning identical items) <span style="color:#9ca3af;">(86s)</span></li></ul></div></div></div><div style="margin:24px 0;">
-<div style="background:#fffbeb;color:#78350f;padding:8px 16px;border-radius:8px 8px 0 0;font-size:14px;font-weight:700;border:1px solid #fde68a;">📉 Health Trends (vs 7-day baseline)</div>
-<div style="background:#fffef9;border:1px solid #fde68a;border-top:none;padding:8px 16px;font-size:12px;border-radius:0 0 8px 8px;">
-<ul style="margin:2px 0 4px 0;padding-left:18px;color:#52525b;"><li><b>Academy Sports Deals</b> ⏱ 359s (median 133s, 2.7x)</li><li><b>Adidas Sale</b> ⚠ errored after 31s</li><li><b>ASICS Sale</b> ⚠ errored after 112s</li><li><b>Best Buy Deals</b> ↓ 3 deals (median 16 over last 5 runs, -81%)</li><li><b>B&H Photo Deals</b> ⏱ 82s (median 29s, 2.8x)</li><li><b>Bonobos Sale</b> ⚠ errored after 18s</li><li><b>Calvin Klein Sale</b> ↓ 3 deals (median 15 over last 5 runs, -80%)</li><li><b>Costco Deals</b> ⏱ 166s (median 36s, 4.7x)</li><li><b>CVS Deals</b> ⚠ errored after 28s</li><li><b>Depop Watchlist</b> ⚠ timed out after 1500s</li><li style="color:#9ca3af;">...and 17 more</li></ul><div style="font-size:11px;color:#9ca3af;margin-top:6px;">Open scraper-cache/dashboard.html for full history</div>
-</div></div></div>
-<div style="text-align:center;font-size:12px;color:#9ca3af;margin-top:16px;padding:8px;">
-<div style="font-size:11px;color:#9ca3af;margin-top:6px;">Pipeline: scrape 1131+44fp → dedupe 108→108</div></div>
-</div>
+    <nav class="header-controls" aria-label="Deal views and filters">
+      <div class="segmented" id="tab-control" role="tablist" aria-label="Workspace view">
+        <button type="button" class="seg-item active" role="tab" aria-selected="true" data-tab="picks">
+          For you<span id="tab-count-picks" class="count-inline"></span>
+        </button>
+        <button type="button" class="seg-item" role="tab" aria-selected="false" data-tab="staples">
+          Staples<span id="tab-count-staples" class="count-inline"></span>
+        </button>
+        <button type="button" class="seg-item" role="tab" aria-selected="false" data-tab="all">
+          All<span id="tab-count-all" class="count-inline"></span>
+        </button>
+        <button type="button" class="seg-item" role="tab" aria-selected="false" data-tab="health">
+          Health<span id="tab-count-health" class="count-inline"></span>
+        </button>
+      </div>
+
+      <button type="button" id="drops-only-btn" class="control-btn" aria-pressed="false" title="Show only deals with a recent price drop">
+        Price drops<span id="drops-count" class="count-inline hidden"></span>
+      </button>
+
+      <button type="button" id="unseen-only-btn" class="control-btn" aria-pressed="false" title="Show only deals you have not opened or saved yet">
+        Not seen<span id="unseen-count" class="count-inline hidden"></span>
+      </button>
+
+      <div class="popover-anchor">
+        <button type="button" id="filters-btn" class="control-btn" aria-expanded="false" aria-controls="filters-popover">
+          Filters<span id="filters-count" class="count-inline hidden"></span>
+        </button>
+        <div id="filters-popover" class="popover hidden" role="dialog" aria-label="Deal filters">
+          <div class="pop-row">
+            <label for="category-select">Category</label>
+            <select id="category-select" class="pop-select">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <div class="pop-row">
+            <label for="store-select">Store</label>
+            <select id="store-select" class="pop-select">
+              <option value="all">All stores</option>
+            </select>
+          </div>
+          <div class="pop-row">
+            <label for="min-discount-select">Min % off</label>
+            <select id="min-discount-select" class="pop-select">
+              <option value="0">Any</option>
+              <option value="25">25%+</option>
+              <option value="40">40%+</option>
+              <option value="50">50%+</option>
+            </select>
+          </div>
+          <div class="pop-row">
+            <label for="max-price-select">Max price</label>
+            <select id="max-price-select" class="pop-select">
+              <option value="0">Any</option>
+              <option value="25">Under $25</option>
+              <option value="50">Under $50</option>
+              <option value="100">Under $100</option>
+              <option value="250">Under $250</option>
+            </select>
+          </div>
+          <div class="pop-row">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select" class="pop-select">
+              <option value="match">Best match</option>
+              <option value="discount">Biggest discount</option>
+              <option value="price_asc">Lowest price</option>
+              <option value="unit_asc">Best unit price</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+          <div class="pop-divider"></div>
+          <label class="pop-check">
+            <input type="checkbox" id="filter-verified-msrp" />
+            <span>Verified MSRP only</span>
+          </label>
+          <label class="pop-check">
+            <input type="checkbox" id="filter-community" />
+            <span>Has community reviews</span>
+          </label>
+          <label class="pop-check">
+            <input type="checkbox" id="filter-show-hidden" />
+            <span>Show hidden (<span id="hidden-count">0</span>)</span>
+          </label>
+          <div class="pop-footer">
+            <button type="button" id="reset-filters-btn" class="text-btn">Clear all</button>
+            <button type="button" id="close-filters-btn" class="solid-btn">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="saved-btn" class="control-btn" aria-pressed="false">
+        Saved<span id="saved-count" class="count-inline hidden"></span>
+      </button>
+
+      <div class="segmented" id="layout-toggle" role="group" aria-label="Layout mode">
+        <button type="button" class="seg-item active" data-layout="grid">Grid</button>
+        <button type="button" class="seg-item" data-layout="list">List</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section id="deals-panel" class="feed-pane" aria-label="Deals feed">
+      <div class="feed-meta">
+        <div class="feed-meta-left">
+          <span id="result-summary">Loading deals...</span>
+          <span id="updated-at" class="meta-sep"></span>
+          <button type="button" id="inline-reset-btn" class="text-btn hidden">Reset filters</button>
+        </div>
+        <div class="feed-meta-right">
+          <button type="button" id="copy-saved-btn" class="text-btn hidden">Copy saved links</button>
+        </div>
+      </div>
+
+      <div id="cards-grid" class="cards-grid"></div>
+      <div id="deals-list" class="deals-list hidden"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p id="empty-title" class="empty-title">No deals match these filters.</p>
+        <button type="button" id="empty-reset-btn" class="solid-btn">Reset filters</button>
+      </div>
+    </section>
+
+    <section id="health-panel" class="health-pane hidden" aria-label="Scraper health">
+      <div class="health-head">
+        <h2>Scraper health</h2>
+        <span id="health-updated" class="health-updated"></span>
+      </div>
+
+      <div id="health-summary" class="health-summary"></div>
+
+      <div class="health-section">
+        <div class="health-section-head">
+          <h3>Source status (14-day history)</h3>
+          <div class="health-filter-row">
+            <select id="health-status-filter" class="pop-select" aria-label="Filter by source status">
+              <option value="all">All statuses</option>
+              <option value="error">Errors only</option>
+              <option value="warn">Warnings only</option>
+              <option value="healthy">Healthy only</option>
+              <option value="disabled">Disabled only</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="health-table" id="health-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="th-sort" data-sort="name">Source</button></th>
+                <th><button type="button" class="th-sort" data-sort="status">Status</button></th>
+                <th class="num"><button type="button" class="th-sort" data-sort="current_deals">Today</button></th>
+                <th class="num"><button type="button" class="th-sort" data-sort="median_7d">7d median</button></th>
+                <th class="num"><button type="button" class="th-sort" data-sort="delta_pct">Delta</button></th>
+                <th>14d trend</th>
+                <th class="num"><button type="button" class="th-sort" data-sort="last_ms">Runtime</button></th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="health-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="health-section">
+        <h3>Recent daily scans</h3>
+        <div class="table-wrap">
+          <table class="health-table" id="pipeline-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th class="num">Sources healthy</th>
+                <th class="num">Scraped</th>
+                <th class="num">Matched</th>
+                <th class="num">Duration</th>
+                <th class="num">API retries</th>
+              </tr>
+            </thead>
+            <tbody id="pipeline-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="detail-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-label="Deal details">
+    <div class="drawer-head">
+      <div class="drawer-head-nav">
+        <button type="button" id="drawer-close" class="icon-circle" aria-label="Close details">&times;</button>
+        <div class="drawer-nav-group">
+          <button type="button" id="drawer-prev" class="icon-circle drawer-nav-btn" aria-label="Previous deal">&#8249;</button>
+          <span id="drawer-pos" class="drawer-pos"></span>
+          <button type="button" id="drawer-next" class="icon-circle drawer-nav-btn" aria-label="Next deal">&#8250;</button>
+        </div>
+      </div>
+      <div class="drawer-head-actions">
+        <button type="button" id="drawer-save" class="control-btn" aria-pressed="false">Save</button>
+        <button type="button" id="drawer-hide" class="control-btn" aria-pressed="false">Hide</button>
+      </div>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Full screen image viewer">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close full screen image">&times;</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <div class="lightbox-bar">
+      <span id="lightbox-caption" class="lightbox-caption"></span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=1"></script>
 </body>
 </html>
