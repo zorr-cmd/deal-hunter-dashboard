@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="header">
@@ -93,6 +93,15 @@
               <option value="newest">Newest</option>
             </select>
           </div>
+          <div class="pop-row">
+            <label for="rating-select">Rating</label>
+            <select id="rating-select" class="pop-select">
+              <option value="all">All ratings</option>
+              <option value="up">Thumbs up</option>
+              <option value="down">Thumbs down</option>
+              <option value="unrated">Unrated</option>
+            </select>
+          </div>
           <div class="pop-divider"></div>
           <label class="pop-check">
             <input type="checkbox" id="filter-verified-msrp" />
@@ -101,6 +110,10 @@
           <label class="pop-check">
             <input type="checkbox" id="filter-community" />
             <span>Has community reviews</span>
+          </label>
+          <label class="pop-check">
+            <input type="checkbox" id="filter-hide-downvoted" />
+            <span>Hide thumbs down (<span id="downvoted-count">0</span>)</span>
           </label>
           <label class="pop-check">
             <input type="checkbox" id="filter-show-hidden" />
@@ -133,6 +146,7 @@
           <button type="button" id="inline-reset-btn" class="text-btn hidden">Reset filters</button>
         </div>
         <div class="feed-meta-right">
+          <button type="button" id="feedback-status-btn" class="feedback-status-btn hidden" title="Filter rated deals"></button>
           <button type="button" id="copy-saved-btn" class="text-btn hidden">Copy saved links</button>
         </div>
       </div>
@@ -238,6 +252,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

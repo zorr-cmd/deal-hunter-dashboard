@@ -4,6 +4,39 @@ const STORAGE_SAVED = "dh_saved_v1";
 const STORAGE_HIDDEN = "dh_hidden_v1";
 const STORAGE_VISITED = "dh_visited_v1";
 const STORAGE_FILTERS = "dh_filters_v1";
+const STORAGE_VOTES = "dh_votes_v1";
+const STORAGE_PENDING_OPS = "dh_pending_ops_v1";
+const STORAGE_SHARED_BUCKET = "dh_shared_bucket";
+const STORAGE_SHARED_UPDATED_AT = "dh_shared_updated_at_v1";
+const DEFAULT_SHARED_BUCKET = "dh_fb_1a90479c7650f5a4b10c65d2";
+
+const VOTE_REASONS_DOWN = ["Not my style", "Bad price", "Wrong size", "Not a real deal", "Mute brand"];
+const VOTE_REASONS_UP = ["Great price", "Love brand", "More like this"];
+
+function extractBucketFromHash(hashStr) {
+  const m = String(hashStr || "").match(/(?:^|[#&])bucket=([a-zA-Z0-9_-]{8,128})/);
+  return m ? m[1] : null;
+}
+
+function resolveSharedStateUrl() {
+  let bucket = DEFAULT_SHARED_BUCKET;
+  try {
+    const hash = typeof window !== "undefined" ? String(window.location.hash || "") : "";
+    const fromHash = extractBucketFromHash(hash);
+    if (fromHash) {
+      localStorage.setItem(STORAGE_SHARED_BUCKET, fromHash);
+      bucket = fromHash;
+    } else {
+      const stored = localStorage.getItem(STORAGE_SHARED_BUCKET);
+      if (stored && /^[a-zA-Z0-9_-]{8,128}$/.test(stored)) {
+        bucket = stored;
+      }
+    }
+  } catch {}
+  return `https://textdb.dev/api/data/${bucket}`;
+}
+
+const SHARED_STATE_URL = resolveSharedStateUrl();
 
 const DEFAULT_FILTERS = {
   tab: "picks",
@@ -16,8 +49,10 @@ const DEFAULT_FILTERS = {
   minDiscount: 0,
   maxPrice: 0,
   sort: "match",
+  rating: "all",
   verifiedMsrpOnly: false,
   hasCommunityOnly: false,
+  hideDownvoted: false,
   showHidden: false,
   layout: "grid",
 };
@@ -31,6 +66,9 @@ const state = {
   saved: new Set(loadJson(STORAGE_SAVED, [])),
   hidden: new Set(loadJson(STORAGE_HIDDEN, [])),
   visited: new Set(loadJson(STORAGE_VISITED, [])),
+  votes: loadSavedVotes(),
+  expandedReasonIds: new Set(),
+  syncState: "idle",
   filters: loadSavedFilters(),
   drawerId: null,
   healthSortKey: "status",
@@ -40,6 +78,21 @@ const state = {
 
 let searchTimer = null;
 let lastDrawerFocus = null;
+let sharedWriteQueue = Promise.resolve();
+let sharedPendingOpsCount = 0;
+let pullInFlight = false;
+let localUpdatedAt = loadUpdatedAt();
+let pendingSyncOps = loadPendingOps();
+const inFlightSyncOps = new Set();
+
+function safeLocalStorageSet(key, val) {
+  try {
+    localStorage.setItem(key, val);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function loadJson(key, fallback) {
   try {
@@ -55,6 +108,99 @@ function loadJson(key, fallback) {
   }
 }
 
+function loadPendingOps() {
+  try {
+    const raw = localStorage.getItem(STORAGE_PENDING_OPS);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x) => x && typeof x === "object" && x.id) : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistPendingSyncOps() {
+  safeLocalStorageSet(STORAGE_PENDING_OPS, JSON.stringify(pendingSyncOps));
+}
+
+function loadUpdatedAt() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SHARED_UPDATED_AT);
+    if (!raw) return 0;
+    const num = Number(JSON.parse(raw));
+    return Number.isFinite(num) && num > 0 ? num : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function persistLocalUpdatedAt(ts) {
+  const num = Number(ts);
+  if (!Number.isFinite(num) || num <= 0) return;
+  localUpdatedAt = Math.max(localUpdatedAt, num);
+  safeLocalStorageSet(STORAGE_SHARED_UPDATED_AT, JSON.stringify(localUpdatedAt));
+}
+
+function sanitizeVoteText(raw, maxLen = 140) {
+  if (raw == null) return "";
+  let s = String(raw)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "")
+    .replace(/(?:\/usr\/local|\/Users|\/home|\/var\/folders|\/tmp|\/private\/tmp|C:\\Users)[^\s,;)"']*/gi, "")
+    .replace(/\b(?:AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z_-]{20,})\b/g, "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+    .replace(/\s*\u2014\s*/g, " - ")
+    .replace(/\s+\u2013\s+/g, " - ")
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (maxLen && s.length > maxLen) {
+    s = s.slice(0, maxLen).trim();
+  }
+  return s;
+}
+
+function normalizeVoteEntry(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const vote = raw.vote === "up" || raw.vote === "down" ? raw.vote : null;
+  if (!vote) return null;
+  const url = safeHref(raw.url);
+  return {
+    vote,
+    reason: sanitizeVoteText(raw.reason, 48),
+    note: sanitizeVoteText(raw.note, 200),
+    title: sanitizeVoteText(raw.title, 140),
+    store: sanitizeVoteText(raw.store, 40),
+    brand: sanitizeVoteText(raw.brand, 40),
+    category: sanitizeVoteText(raw.category, 40),
+    price: raw.price != null && raw.price !== "" && Number.isFinite(Number(raw.price)) ? Number(raw.price) : null,
+    list_price: raw.list_price != null && raw.list_price !== "" && Number.isFinite(Number(raw.list_price)) ? Number(raw.list_price) : null,
+    discount_pct: raw.discount_pct != null && raw.discount_pct !== "" && Number.isFinite(Number(raw.discount_pct)) ? Number(raw.discount_pct) : null,
+    url: url === "#" ? "" : url,
+    at: typeof raw.at === "string" && raw.at.trim() ? raw.at.trim() : "",
+  };
+}
+
+function normalizeVotesMap(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [id, rec] of Object.entries(raw)) {
+    const cleanId = typeof id === "string" ? id.trim() : "";
+    if (!cleanId) continue;
+    const norm = normalizeVoteEntry(rec);
+    if (norm) out[cleanId] = norm;
+  }
+  return out;
+}
+
+function loadSavedVotes() {
+  return normalizeVotesMap(loadJson(STORAGE_VOTES, {}));
+}
+
+function persistVotes() {
+  safeLocalStorageSet(STORAGE_VOTES, JSON.stringify(state.votes));
+}
+
 function loadSavedFilters() {
   const saved = loadJson(STORAGE_FILTERS, {});
   return {
@@ -66,16 +212,12 @@ function loadSavedFilters() {
 }
 
 function persistSet(key, setObj) {
-  try {
-    localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
-  } catch {}
+  safeLocalStorageSet(key, JSON.stringify(Array.from(setObj)));
 }
 
 function persistFilters() {
-  try {
-    const toSave = { ...state.filters, search: "" };
-    localStorage.setItem(STORAGE_FILTERS, JSON.stringify(toSave));
-  } catch {}
+  const toSave = { ...state.filters, search: "" };
+  safeLocalStorageSet(STORAGE_FILTERS, JSON.stringify(toSave));
 }
 
 function esc(val) {
@@ -150,6 +292,401 @@ function closeSvg() {
   return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5"/></svg>';
 }
 
+function thumbUpSvg(filled) {
+  return filled
+    ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 10.5A1.5 1.5 0 0 1 3.5 9h2v8h-2A1.5 1.5 0 0 1 2 15.5v-5ZM7 9l2.9-5.8A1.2 1.2 0 0 1 11 2.5c1.1 0 1.9 1 1.7 2.1L12.1 8h4.2a1.7 1.7 0 0 1 1.7 2l-1 5.3a2 2 0 0 1-2 1.7H7V9Z"/></svg>'
+    : '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5V17H3.8A1.3 1.3 0 0 1 2.5 15.7v-4.9a1.3 1.3 0 0 1 1.3-1.3h2.7Zm0 0 2.8-5.7a1.1 1.1 0 0 1 1-.6c1 0 1.7.9 1.5 1.9L11.2 8.5h4.7a1.5 1.5 0 0 1 1.5 1.8l-.9 4.9a1.8 1.8 0 0 1-1.8 1.8H6.5"/></svg>';
+}
+
+function thumbDownSvg(filled) {
+  return filled
+    ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2v8h-2A1.5 1.5 0 0 1 2 9.5v-5ZM7 11l2.9 5.8a1.2 1.2 0 0 0 1.1.7c1.1 0 1.9-1 1.7-2.1L12.1 12h4.2a1.7 1.7 0 0 0 1.7-2l-1-5.3A2 2 0 0 0 15 3H7v8Z"/></svg>'
+    : '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10.5V3H3.8a1.3 1.3 0 0 0-1.3 1.3v4.9a1.3 1.3 0 0 0 1.3 1.3h2.7Zm0 0 2.8 5.7a1.1 1.1 0 0 0 1 .6c1 0 1.7-.9 1.5-1.9l-.6-3.4h4.7a1.5 1.5 0 0 0 1.5-1.8l-.9-4.9A1.8 1.8 0 0 0 14.7 3H6.5"/></svg>';
+}
+
+// ---------------------------------------------------------------------------
+// Cross-device cloud sync (textdb.dev: GET-before-POST merge + offline queue)
+// ---------------------------------------------------------------------------
+
+function setsEqual(a, b) {
+  if (a.size !== b.size) return false;
+  for (const v of a) {
+    if (!b.has(v)) return false;
+  }
+  return true;
+}
+
+function votesEqual(a, b) {
+  const aKeys = Object.keys(a || {});
+  const bKeys = Object.keys(b || {});
+  if (aKeys.length !== bKeys.length) return false;
+  for (const k of aKeys) {
+    const va = a[k];
+    const vb = b[k];
+    if (!va || !vb) return false;
+    if (va.vote !== vb.vote || va.reason !== vb.reason || va.note !== vb.note || va.at !== vb.at) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function cloneVotes(votesObj) {
+  const out = {};
+  for (const [k, v] of Object.entries(votesObj || {})) {
+    if (v && typeof v === "object") out[k] = { ...v };
+  }
+  return out;
+}
+
+function applyPendingOps(savedSet, hiddenSet, votesMap, ops) {
+  for (const op of ops) {
+    if (!op || !op.id) continue;
+    if (op.field === "saved") {
+      if (op.add) {
+        savedSet.add(op.id);
+        hiddenSet.delete(op.id);
+      } else {
+        savedSet.delete(op.id);
+      }
+    } else if (op.field === "hidden") {
+      if (op.add) {
+        hiddenSet.add(op.id);
+        savedSet.delete(op.id);
+      } else {
+        hiddenSet.delete(op.id);
+      }
+    } else if (op.field === "vote") {
+      if (op.entry) {
+        const norm = normalizeVoteEntry(op.entry);
+        if (norm) votesMap[op.id] = norm;
+      } else {
+        delete votesMap[op.id];
+      }
+    }
+  }
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    const opts = controller ? { ...options, signal: controller.signal } : options;
+    return await fetch(url, opts);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function fetchRemoteSharedState(maxRetries = 1) {
+  let lastErr = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    try {
+      const res = await fetchWithTimeout(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" }, 8000);
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      const txt = (await res.text()).trim();
+      if (!txt) return { _empty: true, _unparseable: false, saved: [], hidden: [], votes: {}, updated_at: 0 };
+      let data;
+      try {
+        data = JSON.parse(txt);
+      } catch {
+        return { _empty: true, _unparseable: true, saved: [], hidden: [], votes: {}, updated_at: 0 };
+      }
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        return { _empty: true, _unparseable: true, saved: [], hidden: [], votes: {}, updated_at: 0 };
+      }
+      if (Object.keys(data).length === 0) {
+        return { _empty: true, _unparseable: false, saved: [], hidden: [], votes: {}, updated_at: 0 };
+      }
+      return {
+        _empty: false,
+        _unparseable: false,
+        saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
+        hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
+        votes: normalizeVotesMap(data.votes),
+        updated_at: Number(data.updated_at) || 0,
+      };
+    } catch (err) {
+      lastErr = err;
+      const isNonRetryable4xx =
+        err && typeof err.status === "number" && err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429;
+      if (attempt < maxRetries && !isNonRetryable4xx) {
+        await new Promise((r) => setTimeout(r, 250));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr || new Error("Failed to fetch shared state");
+}
+
+async function pushSharedSnapshot(savedSet, hiddenSet, votesMap, maxRetries = 2) {
+  const ts = Date.now();
+  const payload = JSON.stringify({
+    saved: Array.from(savedSet),
+    hidden: Array.from(hiddenSet),
+    votes: votesMap,
+    updated_at: ts,
+  });
+  let lastErr = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    try {
+      const res = await fetchWithTimeout(
+        SHARED_STATE_URL,
+        {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: payload,
+        },
+        8000
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      persistLocalUpdatedAt(ts);
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxRetries) {
+        await new Promise((r) => setTimeout(r, 200 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastErr || new Error("Failed to sync shared state");
+}
+
+function setSyncState(nextState) {
+  state.syncState = nextState;
+  updateFeedbackStatusUi();
+}
+
+function pullSharedState(isInitial = false) {
+  if (sharedPendingOpsCount > 0 || pullInFlight) return Promise.resolve();
+  pullInFlight = true;
+  if (pendingSyncOps.length > 0) setSyncState("syncing");
+  sharedWriteQueue = sharedWriteQueue
+    .then(async () => {
+      if (sharedPendingOpsCount > 0) return;
+      try {
+        const remote = await fetchRemoteSharedState();
+        if (sharedPendingOpsCount > 0) return;
+        if (!remote || remote._unparseable) {
+          setSyncState("offline");
+          return;
+        }
+        const hasLocalData =
+          state.saved.size > 0 || state.hidden.size > 0 || Object.keys(state.votes).length > 0;
+        if (remote._empty && localUpdatedAt > 0) {
+          // Transient empty 200 OK after prior sync: fail closed and keep local intact
+          setSyncState("offline");
+          return;
+        }
+        if (remote._empty && pendingSyncOps.length === 0 && !hasLocalData) {
+          setSyncState("synced");
+          return;
+        }
+
+        const remoteSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
+        const remoteHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
+        const remoteVotes = remote._empty ? cloneVotes(state.votes) : cloneVotes(remote.votes);
+        const remoteUpdatedAt = Number(remote.updated_at) || 0;
+
+        if (pendingSyncOps.length > 0) {
+          const opsSnapshot = pendingSyncOps.slice();
+          opsSnapshot.forEach((o) => inFlightSyncOps.add(o));
+          try {
+            applyPendingOps(remoteSaved, remoteHidden, remoteVotes, opsSnapshot);
+            await pushSharedSnapshot(remoteSaved, remoteHidden, remoteVotes);
+            const flushed = new Set(opsSnapshot);
+            pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
+            persistPendingSyncOps();
+          } finally {
+            opsSnapshot.forEach((o) => inFlightSyncOps.delete(o));
+          }
+          const mergedSaved = new Set(remoteSaved);
+          const mergedHidden = new Set(remoteHidden);
+          const mergedVotes = cloneVotes(remoteVotes);
+          if (pendingSyncOps.length > 0) {
+            applyPendingOps(mergedSaved, mergedHidden, mergedVotes, pendingSyncOps);
+          }
+          if (sharedPendingOpsCount > 0) return;
+          const changed =
+            !setsEqual(state.saved, mergedSaved) ||
+            !setsEqual(state.hidden, mergedHidden) ||
+            !votesEqual(state.votes, mergedVotes);
+          state.saved = mergedSaved;
+          state.hidden = mergedHidden;
+          state.votes = mergedVotes;
+          persistSet(STORAGE_SAVED, state.saved);
+          persistSet(STORAGE_HIDDEN, state.hidden);
+          persistVotes();
+          setSyncState("synced");
+          if (changed && state.deals.length) {
+            applyFilters();
+            if (state.drawerId) {
+              const deal = state.dealById.get(state.drawerId);
+              if (deal) renderDrawer(deal);
+            }
+          }
+          return;
+        }
+
+        // Brand-new empty bucket: seed cleanly from existing local state
+        if (
+          isInitial &&
+          remoteSaved.size === 0 &&
+          remoteHidden.size === 0 &&
+          Object.keys(remoteVotes).length === 0 &&
+          remoteUpdatedAt === 0 &&
+          hasLocalData
+        ) {
+          await pushSharedSnapshot(state.saved, state.hidden, state.votes);
+          setSyncState("synced");
+          return;
+        }
+
+        // Never wipe non-empty local state on an empty/stale remote response
+        if (
+          remoteSaved.size === 0 &&
+          remoteHidden.size === 0 &&
+          Object.keys(remoteVotes).length === 0 &&
+          hasLocalData &&
+          (remoteUpdatedAt === 0 || remoteUpdatedAt <= localUpdatedAt)
+        ) {
+          setSyncState("synced");
+          return;
+        }
+
+        if (sharedPendingOpsCount > 0 || pendingSyncOps.length > 0) return;
+        if (remoteUpdatedAt > 0) {
+          persistLocalUpdatedAt(remoteUpdatedAt);
+        }
+        const changed =
+          !setsEqual(state.saved, remoteSaved) ||
+          !setsEqual(state.hidden, remoteHidden) ||
+          !votesEqual(state.votes, remoteVotes);
+        if (changed) {
+          state.saved = remoteSaved;
+          state.hidden = remoteHidden;
+          state.votes = remoteVotes;
+          persistSet(STORAGE_SAVED, state.saved);
+          persistSet(STORAGE_HIDDEN, state.hidden);
+          persistVotes();
+          if (state.deals.length) {
+            applyFilters();
+            if (state.drawerId) {
+              const deal = state.dealById.get(state.drawerId);
+              if (deal) renderDrawer(deal);
+            }
+          }
+        }
+        setSyncState("synced");
+      } catch {
+        setSyncState("offline");
+      }
+    })
+    .finally(() => {
+      pullInFlight = false;
+    });
+  return sharedWriteQueue;
+}
+
+function canCoalesceOp(prev, next) {
+  if (!prev || !next || inFlightSyncOps.has(prev)) return false;
+  if (prev.id !== next.id) return false;
+  if (prev.field === "vote" && next.field === "vote") return true;
+  if (prev.field === "vote" || next.field === "vote") return false;
+  if (next.add) return true;
+  return prev.field === next.field && prev.add === next.add;
+}
+
+function mutateSharedState(op) {
+  const nextOp = { ...op, ts: Date.now() };
+  while (pendingSyncOps.length > 0 && canCoalesceOp(pendingSyncOps[pendingSyncOps.length - 1], nextOp)) {
+    pendingSyncOps.pop();
+  }
+  pendingSyncOps.push(nextOp);
+  persistPendingSyncOps();
+  sharedPendingOpsCount += 1;
+  setSyncState("syncing");
+
+  sharedWriteQueue = sharedWriteQueue
+    .then(async () => {
+      if (!pendingSyncOps.includes(nextOp)) {
+        return;
+      }
+      let remote;
+      try {
+        remote = await fetchRemoteSharedState();
+      } catch {
+        setSyncState("offline");
+        showToast("Offline - saved locally, will sync");
+        return;
+      }
+
+      if (!remote || remote._unparseable || (remote._empty && localUpdatedAt > 0)) {
+        setSyncState("offline");
+        showToast("Offline - saved locally, will sync");
+        return;
+      }
+
+      const opsSnapshot = pendingSyncOps.slice();
+      if (!opsSnapshot.length) return;
+      opsSnapshot.forEach((o) => inFlightSyncOps.add(o));
+
+      const nextSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
+      const nextHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
+      const nextVotes = remote._empty ? cloneVotes(state.votes) : cloneVotes(remote.votes);
+      applyPendingOps(nextSaved, nextHidden, nextVotes, opsSnapshot);
+
+      try {
+        await pushSharedSnapshot(nextSaved, nextHidden, nextVotes);
+        const flushed = new Set(opsSnapshot);
+        pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
+        persistPendingSyncOps();
+
+        const mergedSaved = new Set(nextSaved);
+        const mergedHidden = new Set(nextHidden);
+        const mergedVotes = cloneVotes(nextVotes);
+        if (pendingSyncOps.length > 0) {
+          applyPendingOps(mergedSaved, mergedHidden, mergedVotes, pendingSyncOps);
+        }
+
+        const changed =
+          !setsEqual(state.saved, mergedSaved) ||
+          !setsEqual(state.hidden, mergedHidden) ||
+          !votesEqual(state.votes, mergedVotes);
+        state.saved = mergedSaved;
+        state.hidden = mergedHidden;
+        state.votes = mergedVotes;
+        persistSet(STORAGE_SAVED, state.saved);
+        persistSet(STORAGE_HIDDEN, state.hidden);
+        persistVotes();
+        setSyncState("synced");
+        if (changed) {
+          applyFilters();
+          if (state.drawerId) {
+            const deal = state.dealById.get(state.drawerId);
+            if (deal) renderDrawer(deal);
+          }
+        } else {
+          updateHeaderCounts();
+        }
+      } catch {
+        setSyncState("offline");
+        showToast("Offline - saved locally, will sync");
+      } finally {
+        opsSnapshot.forEach((o) => inFlightSyncOps.delete(o));
+      }
+    })
+    .finally(() => {
+      sharedPendingOpsCount = Math.max(0, sharedPendingOpsCount - 1);
+    });
+  return sharedWriteQueue;
+}
+
 // ---------------------------------------------------------------------------
 // Filtering & sorting
 // ---------------------------------------------------------------------------
@@ -165,7 +702,7 @@ function dealsForTab(tab) {
 }
 
 function isSeenOrInteracted(deal) {
-  return state.visited.has(deal.id) || state.saved.has(deal.id) || state.hidden.has(deal.id);
+  return state.visited.has(deal.id) || state.saved.has(deal.id) || state.hidden.has(deal.id) || Boolean(state.votes[deal.id]);
 }
 
 function countActivePopoverFilters() {
@@ -175,8 +712,10 @@ function countActivePopoverFilters() {
   if (f.store !== "all") n++;
   if (Number(f.minDiscount) > 0) n++;
   if (Number(f.maxPrice) > 0) n++;
+  if (f.rating && f.rating !== "all") n++;
   if (f.verifiedMsrpOnly) n++;
   if (f.hasCommunityOnly) n++;
+  if (f.hideDownvoted) n++;
   if (f.showHidden) n++;
   return n;
 }
@@ -209,6 +748,11 @@ function applyFilters() {
     if (Number(f.maxPrice) > 0 && (d.price == null || d.price > Number(f.maxPrice))) return false;
     if (f.verifiedMsrpOnly && !d.msrp_verified) return false;
     if (f.hasCommunityOnly && !(d.community && (d.community.count > 0 || (d.community.top_quotes || []).length > 0))) return false;
+    const voteDir = state.votes[d.id]?.vote || null;
+    if (f.rating === "up" && voteDir !== "up") return false;
+    if (f.rating === "down" && voteDir !== "down") return false;
+    if (f.rating === "unrated" && voteDir !== null) return false;
+    if (f.hideDownvoted && f.rating !== "down" && voteDir === "down") return false;
 
     if (q) {
       const hay = `${d.title || ""} ${d.brand || ""} ${d.store || ""} ${d.source || ""} ${d.category || ""} ${d.reason || ""}`.toLowerCase();
@@ -279,6 +823,7 @@ function updateHeaderCounts() {
   const unseenN = activeBase.filter((d) => !isSeenOrInteracted(d)).length;
   const savedN = state.deals.filter((d) => state.saved.has(d.id)).length;
   const hiddenN = state.deals.filter((d) => state.hidden.has(d.id)).length;
+  const downvotedN = state.deals.filter((d) => state.votes[d.id]?.vote === "down").length;
   const popFilterN = countActivePopoverFilters();
 
   setCountBadge("drops-count", dropsN);
@@ -286,6 +831,8 @@ function updateHeaderCounts() {
   setCountBadge("saved-count", savedN);
   setCountBadge("filters-count", popFilterN);
   setText("hidden-count", String(hiddenN));
+  setText("downvoted-count", String(downvotedN));
+  updateFeedbackStatusUi();
 
   const filtersBtn = document.getElementById("filters-btn");
   if (filtersBtn) filtersBtn.classList.toggle("has-active", popFilterN > 0);
@@ -330,6 +877,46 @@ function setCountBadge(id, num) {
     el.textContent = "";
     el.classList.add("hidden");
   }
+}
+
+function updateFeedbackStatusUi() {
+  const btn = document.getElementById("feedback-status-btn");
+  if (!btn) return;
+  let upN = 0;
+  let downN = 0;
+  for (const rec of Object.values(state.votes)) {
+    if (rec?.vote === "up") upN++;
+    else if (rec?.vote === "down") downN++;
+  }
+  const hasVotes = upN > 0 || downN > 0;
+  if (!hasVotes && state.syncState !== "syncing" && state.syncState !== "offline") {
+    btn.classList.add("hidden");
+    return;
+  }
+
+  const parts = [];
+  if (upN > 0) parts.push(`${upN} up`);
+  if (downN > 0) parts.push(`${downN} down`);
+  if (state.syncState === "syncing") parts.push("Syncing...");
+  else if (state.syncState === "offline") parts.push("Offline");
+  else if (hasVotes && state.syncState === "synced") parts.push("Synced");
+
+  btn.textContent = parts.join(" · ");
+  btn.classList.remove("hidden");
+  btn.classList.toggle("is-active", state.filters.rating === "up" || state.filters.rating === "down");
+}
+
+function buildReasonsStripHtml(dealId, voteRec) {
+  if (!voteRec || (voteRec.vote !== "up" && voteRec.vote !== "down")) return "";
+  const reasons = voteRec.vote === "up" ? VOTE_REASONS_UP : VOTE_REASONS_DOWN;
+  const dirCls = voteRec.vote === "up" ? "is-up" : "is-down";
+  const chips = reasons
+    .map((r) => {
+      const selected = voteRec.reason === r;
+      return `<button type="button" class="reason-chip ${selected ? `is-selected ${dirCls}` : ""}" data-action="vote-reason" data-id="${esc(dealId)}" data-reason="${esc(r)}" aria-pressed="${selected}">${esc(r)}</button>`;
+    })
+    .join("");
+  return `<div class="vote-reasons" role="group" aria-label="Rating reasons">${chips}</div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -436,6 +1023,10 @@ function renderGridView(container) {
       const hidden = state.hidden.has(d.id);
       const visited = state.visited.has(d.id);
       const selected = state.drawerId === d.id;
+      const voteRec = state.votes[d.id] || null;
+      const isUp = voteRec?.vote === "up";
+      const isDown = voteRec?.vote === "down";
+      const showReasons = Boolean(voteRec && state.expandedReasonIds.has(d.id));
 
       const cls = [
         "card",
@@ -443,6 +1034,7 @@ function renderGridView(container) {
         hidden ? "is-hidden-item" : "",
         visited ? "is-visited" : "",
         selected ? "is-selected" : "",
+        isDown ? "is-downvoted" : "",
       ]
         .filter(Boolean)
         .join(" ");
@@ -462,6 +1054,17 @@ function renderGridView(container) {
       const scoreStr = formatScoreLabel(d);
       const scoreHtml = scoreStr ? `<span class="card-score">${esc(scoreStr)}</span>` : "";
       const reasonHtml = d.reason ? `<p class="card-reason">${esc(d.reason)}</p>` : "";
+
+      let voteMetaHtml = "";
+      if (voteRec) {
+        const statusText = voteRec.reason || (isUp ? "Liked" : "Downvoted");
+        const statusCls = isUp ? "is-up" : "is-down";
+        const toggleLabel = showReasons ? "Done" : "Why?";
+        voteMetaHtml = `<span class="vote-status-label ${statusCls}">${esc(statusText)}</span>
+          <button type="button" class="vote-why-btn" data-action="toggle-reasons" data-id="${esc(d.id)}">${toggleLabel}</button>`;
+      }
+
+      const reasonsHtml = showReasons ? buildReasonsStripHtml(d.id, voteRec) : "";
 
       return `<article class="${cls}" data-id="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.title)}">
         <div class="photo-frame">
@@ -483,6 +1086,14 @@ function renderGridView(container) {
           <h2 class="card-title">${esc(d.title)}</h2>
           <div class="card-meta">${buildMetaLineHtml(d)}</div>
           ${reasonHtml}
+          <div class="card-vote-row">
+            <div class="vote-btn-group">
+              <button type="button" class="vote-btn vote-up ${isUp ? "is-active" : ""}" data-action="vote-up" data-id="${esc(d.id)}" aria-pressed="${isUp}" aria-label="${isUp ? "Clear thumbs up" : "Thumbs up"}" title="Thumbs up">${thumbUpSvg(isUp)}</button>
+              <button type="button" class="vote-btn vote-down ${isDown ? "is-active" : ""}" data-action="vote-down" data-id="${esc(d.id)}" aria-pressed="${isDown}" aria-label="${isDown ? "Clear thumbs down" : "Thumbs down"}" title="Thumbs down">${thumbDownSvg(isDown)}</button>
+            </div>
+            <div class="vote-meta">${voteMetaHtml}</div>
+          </div>
+          ${reasonsHtml}
         </div>
       </article>`;
     })
@@ -508,12 +1119,16 @@ function renderListView(container) {
       const hidden = state.hidden.has(d.id);
       const visited = state.visited.has(d.id);
       const selected = state.drawerId === d.id;
+      const voteRec = state.votes[d.id] || null;
+      const isUp = voteRec?.vote === "up";
+      const isDown = voteRec?.vote === "down";
 
       const cls = [
         "list-row",
         hidden ? "is-hidden-item" : "",
         visited ? "is-visited" : "",
         selected ? "is-selected" : "",
+        isDown ? "is-downvoted" : "",
       ]
         .filter(Boolean)
         .join(" ");
@@ -554,8 +1169,10 @@ function renderListView(container) {
         <div class="list-unit">${esc(unitStr)}</div>
         <div class="list-score">${esc(scoreStr)}</div>
         <div class="list-actions">
-          <button type="button" class="tool-icon ${saved ? "is-saved" : ""}" data-action="save" data-id="${esc(d.id)}" aria-label="${saved ? "Remove from saved" : "Save deal"}">${heartSvg(saved)}</button>
-          <button type="button" class="tool-icon" data-action="hide" data-id="${esc(d.id)}" aria-label="${hidden ? "Unhide deal" : "Hide deal"}">${closeSvg()}</button>
+          <button type="button" class="tool-icon ${isUp ? "is-vote-up" : ""}" data-action="vote-up" data-id="${esc(d.id)}" aria-pressed="${isUp}" aria-label="${isUp ? "Clear thumbs up" : "Thumbs up"}" title="Thumbs up">${thumbUpSvg(isUp)}</button>
+          <button type="button" class="tool-icon ${isDown ? "is-vote-down" : ""}" data-action="vote-down" data-id="${esc(d.id)}" aria-pressed="${isDown}" aria-label="${isDown ? "Clear thumbs down" : "Thumbs down"}" title="Thumbs down">${thumbDownSvg(isDown)}</button>
+          <button type="button" class="tool-icon ${saved ? "is-saved" : ""}" data-action="save" data-id="${esc(d.id)}" aria-label="${saved ? "Remove from saved" : "Save deal"}" title="${saved ? "Saved" : "Save"}">${heartSvg(saved)}</button>
+          <button type="button" class="tool-icon" data-action="hide" data-id="${esc(d.id)}" aria-label="${hidden ? "Unhide deal" : "Hide deal"}" title="${hidden ? "Unhide" : "Hide"}">${closeSvg()}</button>
         </div>
       </div>`;
     })
@@ -699,6 +1316,74 @@ function buildPriceHistoryChartHtml(deal) {
   </div>`;
 }
 
+function buildDrawerFeedbackHtml(deal) {
+  const voteRec = state.votes[deal.id] || null;
+  const isUp = voteRec?.vote === "up";
+  const isDown = voteRec?.vote === "down";
+  const reasonsHtml = voteRec ? buildReasonsStripHtml(deal.id, voteRec) : "";
+  const noteHtml = voteRec
+    ? `<input type="text" id="drawer-vote-note" class="drawer-vote-note" maxlength="200" placeholder="Optional note, e.g. prefer regular fit..." value="${esc(voteRec.note || "")}" aria-label="Optional rating note" />`
+    : "";
+
+  return `<div class="drawer-feedback-bar" id="drawer-feedback-bar">
+    <div class="drawer-feedback-top">
+      <span class="drawer-feedback-label">Rate this deal for future scans</span>
+      <div class="drawer-vote-actions">
+        <button type="button" id="drawer-vote-up" class="drawer-vote-btn vote-up" aria-pressed="${isUp}">${thumbUpSvg(isUp)}<span>Thumbs up</span></button>
+        <button type="button" id="drawer-vote-down" class="drawer-vote-btn vote-down" aria-pressed="${isDown}">${thumbDownSvg(isDown)}<span>Thumbs down</span></button>
+      </div>
+    </div>
+    ${reasonsHtml}
+    ${noteHtml}
+  </div>`;
+}
+
+function wireDrawerFeedback(deal) {
+  const bar = document.getElementById("drawer-feedback-bar");
+  if (!bar) return;
+
+  const upBtn = document.getElementById("drawer-vote-up");
+  if (upBtn) {
+    upBtn.addEventListener("click", () => setDealVote(deal.id, "up"));
+  }
+  const downBtn = document.getElementById("drawer-vote-down");
+  if (downBtn) {
+    downBtn.addEventListener("click", () => setDealVote(deal.id, "down"));
+  }
+
+  bar.addEventListener("click", (e) => {
+    const chip = e.target.closest("button[data-action='vote-reason']");
+    if (!chip) return;
+    e.stopPropagation();
+    setDealVoteReason(deal.id, chip.dataset.reason || "");
+  });
+
+  const noteInput = document.getElementById("drawer-vote-note");
+  if (noteInput) {
+    const commitNote = () => setDealVoteNote(deal.id, noteInput.value);
+    noteInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitNote();
+        noteInput.blur();
+      }
+    });
+    noteInput.addEventListener("blur", commitNote);
+  }
+}
+
+function refreshDrawerFeedback(deal) {
+  const existing = document.getElementById("drawer-feedback-bar");
+  if (!existing || !deal) return;
+  const tpl = document.createElement("template");
+  tpl.innerHTML = buildDrawerFeedbackHtml(deal).trim();
+  const nextEl = tpl.content.firstElementChild;
+  if (nextEl) {
+    existing.replaceWith(nextEl);
+    wireDrawerFeedback(deal);
+  }
+}
+
 function renderDrawer(deal) {
   updateDrawerHeaderButtons();
   const body = document.getElementById("drawer-body");
@@ -824,6 +1509,7 @@ function renderDrawer(deal) {
       <a class="drawer-primary-link" id="drawer-visit-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">View at ${esc(deal.store || "store")} &rarr;</a>
       ${couponBtn}
     </div>
+    ${buildDrawerFeedbackHtml(deal)}
     <div class="drawer-section">
       <h2>Pricing breakdown</h2>
       ${renderFacts(pricingFacts)}
@@ -831,8 +1517,10 @@ function renderDrawer(deal) {
     ${buildPriceHistoryChartHtml(deal)}
     ${whyHtml}
     ${communityHtml}
-    <p class="drawer-kbd-hint">Use left and right arrow keys to step through deals, Esc to close.</p>
+    <p class="drawer-kbd-hint">Shortcuts: Left/Right to step, U thumbs up, D thumbs down, S save, Esc to close.</p>
   `;
+
+  wireDrawerFeedback(deal);
 
   // Wire image lightbox click
   const img = document.getElementById("drawer-main-img");
@@ -1016,28 +1704,33 @@ function renderHealthView() {
 
 function toggleSave(id) {
   if (!id) return;
+  let added = false;
   if (state.saved.has(id)) {
     state.saved.delete(id);
     showToast("Removed from saved");
   } else {
     state.saved.add(id);
     state.hidden.delete(id);
+    added = true;
     showToast("Saved");
   }
   persistSet(STORAGE_SAVED, state.saved);
   persistSet(STORAGE_HIDDEN, state.hidden);
+  mutateSharedState({ field: "saved", id, add: added });
   applyFilters();
   if (state.drawerId === id) updateDrawerHeaderButtons();
 }
 
 function toggleHide(id) {
   if (!id) return;
+  let added = false;
   if (state.hidden.has(id)) {
     state.hidden.delete(id);
     showToast("Restored deal");
   } else {
     state.hidden.add(id);
     state.saved.delete(id);
+    added = true;
     showToast("Deal hidden");
     if (state.drawerId === id && !state.filters.showHidden) {
       closeDrawer();
@@ -1045,8 +1738,112 @@ function toggleHide(id) {
   }
   persistSet(STORAGE_HIDDEN, state.hidden);
   persistSet(STORAGE_SAVED, state.saved);
+  mutateSharedState({ field: "hidden", id, add: added });
   applyFilters();
   if (state.drawerId === id) updateDrawerHeaderButtons();
+}
+
+function buildVoteEntry(deal, vote, prev = null, overrides = {}) {
+  const sameDir = prev && prev.vote === vote;
+  const reason = overrides.reason !== undefined
+    ? sanitizeVoteText(overrides.reason, 48)
+    : (sameDir ? sanitizeVoteText(prev.reason, 48) : "");
+  const note = overrides.note !== undefined
+    ? sanitizeVoteText(overrides.note, 200)
+    : (sameDir ? sanitizeVoteText(prev.note, 200) : "");
+  const url = safeHref(deal?.url || prev?.url || "");
+  return {
+    vote,
+    reason,
+    note,
+    title: sanitizeVoteText(deal?.title || prev?.title || "", 140),
+    store: sanitizeVoteText(deal?.store || prev?.store || "", 40),
+    brand: sanitizeVoteText(deal?.brand || prev?.brand || "", 40),
+    category: sanitizeVoteText(deal?.category || prev?.category || "", 40),
+    price: deal?.price != null && Number.isFinite(Number(deal.price)) ? Number(deal.price) : (prev?.price ?? null),
+    list_price: deal?.list_price != null && Number.isFinite(Number(deal.list_price)) ? Number(deal.list_price) : (prev?.list_price ?? null),
+    discount_pct: deal?.discount_pct != null && Number.isFinite(Number(deal.discount_pct)) ? Number(deal.discount_pct) : (prev?.discount_pct ?? null),
+    url: url === "#" ? "" : url,
+    at: new Date().toISOString(),
+  };
+}
+
+function setDealVote(id, direction, opts = {}) {
+  if (!id || (direction !== "up" && direction !== "down")) return;
+  const { toggle = true, expandReasons = true, toastMsg = null } = opts;
+  const deal = state.dealById.get(id) || null;
+  const prev = state.votes[id] || null;
+
+  if (toggle && prev && prev.vote === direction) {
+    delete state.votes[id];
+    state.expandedReasonIds.delete(id);
+    persistVotes();
+    mutateSharedState({ field: "vote", id, entry: null });
+    showToast(toastMsg || "Rating cleared");
+  } else {
+    const entry = buildVoteEntry(deal, direction, prev);
+    state.votes[id] = entry;
+    if (expandReasons) state.expandedReasonIds.add(id);
+    persistVotes();
+    mutateSharedState({ field: "vote", id, entry });
+    showToast(toastMsg || (direction === "up" ? "Thumbs up saved" : "Thumbs down saved"));
+  }
+
+  applyFilters();
+  if (state.drawerId === id && deal) {
+    refreshDrawerFeedback(deal);
+  }
+}
+
+function setDealVoteReason(id, reason) {
+  if (!id) return;
+  const prev = state.votes[id];
+  if (!prev) return;
+  const deal = state.dealById.get(id) || null;
+  const cleanReason = sanitizeVoteText(reason, 48);
+  const nextReason = prev.reason === cleanReason ? "" : cleanReason;
+  const entry = buildVoteEntry(deal, prev.vote, prev, { reason: nextReason });
+  state.votes[id] = entry;
+  persistVotes();
+  mutateSharedState({ field: "vote", id, entry });
+
+  if (!nextReason) {
+    showToast("Reason cleared");
+  } else if (nextReason.toLowerCase() === "mute brand" && entry.brand) {
+    showToast(`Muted brand: ${entry.brand}`);
+  } else {
+    showToast(`Tagged: ${nextReason}`);
+  }
+
+  applyFilters();
+  if (state.drawerId === id && deal) {
+    refreshDrawerFeedback(deal);
+  }
+}
+
+function setDealVoteNote(id, rawNote) {
+  if (!id) return;
+  const prev = state.votes[id];
+  if (!prev) return;
+  const cleanNote = sanitizeVoteText(rawNote, 200);
+  if (cleanNote === (prev.note || "")) return;
+  const deal = state.dealById.get(id) || null;
+  const entry = buildVoteEntry(deal, prev.vote, prev, { note: cleanNote });
+  state.votes[id] = entry;
+  persistVotes();
+  mutateSharedState({ field: "vote", id, entry });
+  showToast(cleanNote ? "Note saved" : "Note cleared");
+  updateHeaderCounts();
+}
+
+function toggleReasonStrip(id) {
+  if (!id || !state.votes[id]) return;
+  if (state.expandedReasonIds.has(id)) {
+    state.expandedReasonIds.delete(id);
+  } else {
+    state.expandedReasonIds.add(id);
+  }
+  renderDealsFeed();
 }
 
 function markVisited(id) {
@@ -1112,8 +1909,10 @@ function syncFilterControlsFromState() {
   setVal("min-discount-select", f.minDiscount);
   setVal("max-price-select", f.maxPrice);
   setVal("sort-select", f.sort);
+  setVal("rating-select", f.rating || "all");
   setCheck("filter-verified-msrp", f.verifiedMsrpOnly);
   setCheck("filter-community", f.hasCommunityOnly);
+  setCheck("filter-hide-downvoted", f.hideDownvoted);
   setCheck("filter-show-hidden", f.showHidden);
 }
 
@@ -1265,6 +2064,11 @@ function wireEvents() {
     persistFilters();
     applyFilters();
   });
+  document.getElementById("rating-select").addEventListener("change", (e) => {
+    state.filters.rating = e.target.value;
+    persistFilters();
+    applyFilters();
+  });
   document.getElementById("filter-verified-msrp").addEventListener("change", (e) => {
     state.filters.verifiedMsrpOnly = e.target.checked;
     persistFilters();
@@ -1275,11 +2079,41 @@ function wireEvents() {
     persistFilters();
     applyFilters();
   });
+  document.getElementById("filter-hide-downvoted").addEventListener("change", (e) => {
+    state.filters.hideDownvoted = e.target.checked;
+    persistFilters();
+    applyFilters();
+  });
   document.getElementById("filter-show-hidden").addEventListener("change", (e) => {
     state.filters.showHidden = e.target.checked;
     persistFilters();
     applyFilters();
   });
+
+  // Compact feedback summary/status quick filter
+  const fbStatusBtn = document.getElementById("feedback-status-btn");
+  if (fbStatusBtn) {
+    fbStatusBtn.addEventListener("click", () => {
+      const upN = Object.values(state.votes).filter((v) => v?.vote === "up").length;
+      const downN = Object.values(state.votes).filter((v) => v?.vote === "down").length;
+      if (state.filters.rating === "up") {
+        state.filters.rating = downN > 0 ? "down" : "all";
+      } else if (state.filters.rating === "down") {
+        state.filters.rating = "all";
+      } else if (upN > 0) {
+        state.filters.rating = "up";
+      } else if (downN > 0) {
+        state.filters.rating = "down";
+      } else {
+        pullSharedState(false);
+        return;
+      }
+      if (state.filters.tab === "health") state.filters.tab = "all";
+      persistFilters();
+      syncFilterControlsFromState();
+      applyFilters();
+    });
+  }
 
   document.getElementById("reset-filters-btn").addEventListener("click", () => {
     resetFilters();
@@ -1302,8 +2136,13 @@ function wireEvents() {
     if (actionBtn) {
       e.stopPropagation();
       const id = actionBtn.dataset.id;
-      if (actionBtn.dataset.action === "save") toggleSave(id);
-      else if (actionBtn.dataset.action === "hide") toggleHide(id);
+      const act = actionBtn.dataset.action;
+      if (act === "save") toggleSave(id);
+      else if (act === "hide") toggleHide(id);
+      else if (act === "vote-up") setDealVote(id, "up");
+      else if (act === "vote-down") setDealVote(id, "down");
+      else if (act === "vote-reason") setDealVoteReason(id, actionBtn.dataset.reason || "");
+      else if (act === "toggle-reasons") toggleReasonStrip(id);
       return;
     }
     const itemEl = e.target.closest("[data-id]");
@@ -1388,12 +2227,33 @@ function wireEvents() {
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         stepDrawer(1);
+      } else if (e.key === "u" || e.key === "U") {
+        e.preventDefault();
+        setDealVote(state.drawerId, "up");
+      } else if (e.key === "d" || e.key === "D") {
+        e.preventDefault();
+        setDealVote(state.drawerId, "down");
+      } else if (e.key === "s" || e.key === "S") {
+        e.preventDefault();
+        toggleSave(state.drawerId);
       }
     }
   });
 
-  // Hash navigation (#health)
+  // Cross-device sync on focus / tab return / reconnect
+  window.addEventListener("focus", () => pullSharedState(false));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") pullSharedState(false);
+  });
+  window.addEventListener("online", () => pullSharedState(false));
+
+  // Hash navigation (#health and #vote=up|down&id=...)
   window.addEventListener("hashchange", () => {
+    const voteLink = parseHashVote(window.location.hash);
+    if (voteLink) {
+      applyHashVoteDeepLink(voteLink);
+      return;
+    }
     if (window.location.hash === "#health" && state.filters.tab !== "health") {
       setTab("health");
     }
@@ -1401,10 +2261,56 @@ function wireEvents() {
 }
 
 // ---------------------------------------------------------------------------
+// Email deep-link vote handler (#vote=up&id=... / #vote=down&id=...)
+// ---------------------------------------------------------------------------
+
+function parseHashVote(hashStr) {
+  const raw = String(hashStr || "").replace(/^#/, "").replace(/&amp;/gi, "&");
+  if (!raw || !raw.includes("vote=")) return null;
+  const params = new URLSearchParams(raw);
+  const vote = params.get("vote");
+  const id = params.get("id");
+  if ((vote !== "up" && vote !== "down") || !id || !/^[a-zA-Z0-9_-]{3,80}$/.test(id)) {
+    return null;
+  }
+  const bucket = extractBucketFromHash(hashStr);
+  return { vote, id, bucket };
+}
+
+function cleanVoteHash(preserveBucket = null) {
+  try {
+    const cleanUrl = preserveBucket
+      ? `${window.location.pathname}${window.location.search}#bucket=${encodeURIComponent(preserveBucket)}`
+      : `${window.location.pathname}${window.location.search}`;
+    history.replaceState(null, "", cleanUrl);
+  } catch {}
+}
+
+function applyHashVoteDeepLink(voteLink) {
+  if (!voteLink) return;
+  const deal = state.dealById.get(voteLink.id);
+  if (deal) {
+    if (state.filters.tab === "health") {
+      state.filters.tab = deal.kind === "catalog" ? "all" : "picks";
+      persistFilters();
+    }
+    const toastMsg = voteLink.vote === "up"
+      ? "Thumbs up saved - future scans will learn from this"
+      : "Thumbs down saved - click a reason below if you want";
+    setDealVote(deal.id, voteLink.vote, { toggle: false, expandReasons: true, toastMsg });
+    openDrawer(deal.id);
+  } else {
+    showToast("Deal not in current scan");
+  }
+  cleanVoteHash(voteLink.bucket);
+}
+
+// ---------------------------------------------------------------------------
 // Bootstrap
 // ---------------------------------------------------------------------------
 
 async function init() {
+  const pendingHashVote = parseHashVote(window.location.hash);
   wireEvents();
   if (window.location.hash === "#health") {
     state.filters.tab = "health";
@@ -1433,6 +2339,11 @@ async function init() {
 
     populateSelectOptions();
     applyFilters();
+
+    await pullSharedState(true);
+    if (pendingHashVote) {
+      applyHashVoteDeepLink(pendingHashVote);
+    }
   } catch (err) {
     const summaryEl = document.getElementById("result-summary");
     if (summaryEl) summaryEl.textContent = "Unable to load deal data.";
