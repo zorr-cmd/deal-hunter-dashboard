@@ -596,6 +596,15 @@ button, input, select {
   text-overflow: ellipsis;
 }
 
+.card-sizes {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .meta-drop {
   color: var(--drop);
   font-weight: 600;
@@ -758,6 +767,175 @@ button, input, select {
   font-weight: 600;
 }
 
+.reason-chip.is-selected.is-report {
+  background: #fffbeb;
+  border-color: var(--drop);
+  color: #92400e;
+  font-weight: 600;
+}
+
+/* Report button & inline scraper-bug panel */
+.report-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.report-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.report-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.report-btn.is-reported,
+.report-btn[aria-expanded="true"] {
+  background: #fffbeb;
+  border-color: var(--drop);
+  color: #92400e;
+}
+
+.list-actions .report-btn {
+  height: 32px;
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.09);
+}
+
+.list-actions .report-btn:hover {
+  background: #ffffff;
+  border-color: var(--ink);
+}
+
+.list-actions .report-btn.is-reported,
+.list-actions .report-btn[aria-expanded="true"] {
+  background: #fffbeb;
+  border-color: var(--drop);
+  color: #92400e;
+}
+
+.report-status-line {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: #92400e;
+  min-width: 0;
+}
+
+.report-status-text {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.report-panel {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: default;
+}
+
+.report-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.report-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.report-note-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color 140ms var(--ease);
+}
+
+.report-note-input:focus {
+  border-color: var(--ink);
+}
+
+.report-inline-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.report-inline-btn:hover {
+  border-color: var(--ink);
+  background: var(--surface-hover);
+}
+
+.report-inline-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.report-inline-btn.is-clear {
+  color: var(--ink-muted);
+}
+
+.report-inline-btn.is-clear:hover {
+  color: var(--ink);
+}
+
+.list-report-status {
+  color: #92400e;
+  font-weight: 500;
+}
+
+.list-row .report-panel {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
 /* List view */
 .deals-list {
   border-top: 1px solid var(--border);
@@ -765,7 +943,7 @@ button, input, select {
 
 .list-header {
   display: grid;
-  grid-template-columns: 56px minmax(220px, 1fr) 136px 168px 110px 72px 148px;
+  grid-template-columns: 56px minmax(220px, 1fr) 136px 168px 110px 72px 228px;
   gap: 14px;
   padding: 10px 8px;
   border-bottom: 1px solid var(--border);
@@ -776,7 +954,7 @@ button, input, select {
 
 .list-row {
   display: grid;
-  grid-template-columns: 56px minmax(220px, 1fr) 136px 168px 110px 72px 148px;
+  grid-template-columns: 56px minmax(220px, 1fr) 136px 168px 110px 72px 228px;
   gap: 14px;
   align-items: center;
   padding: 12px 8px;
@@ -1134,6 +1312,7 @@ button, input, select {
 .drawer-vote-actions {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -1175,6 +1354,28 @@ button, input, select {
   border-color: var(--error);
   color: var(--error);
   font-weight: 600;
+}
+
+.drawer-vote-btn.vote-report.is-reported,
+.drawer-vote-btn.vote-report[aria-expanded="true"] {
+  background: #fffbeb;
+  border-color: var(--drop);
+  color: #92400e;
+  font-weight: 600;
+}
+
+.drawer-report-panel {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-report-status {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #92400e;
 }
 
 .drawer-feedback-bar .vote-reasons {
@@ -1561,6 +1762,97 @@ button, input, select {
 .health-note {
   color: var(--ink-muted);
   max-width: 320px;
+}
+
+.health-report-count {
+  margin-left: 8px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #92400e;
+  white-space: nowrap;
+}
+
+/* Health tab: Reported issues panel */
+.health-reports-panel {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.health-reports-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.health-report-group {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.health-report-group-head {
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.health-report-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.health-report-item {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-sm);
+}
+
+.health-report-item:last-child {
+  border-bottom: none;
+}
+
+.health-report-main {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.health-report-issue {
+  font-weight: 600;
+  color: #92400e;
+  white-space: nowrap;
+}
+
+.health-report-link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.health-report-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.health-report-note {
+  color: var(--ink-muted);
+}
+
+.health-report-meta {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .spark-svg {

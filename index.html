@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="header">
@@ -99,6 +99,7 @@
               <option value="all">All ratings</option>
               <option value="up">Thumbs up</option>
               <option value="down">Thumbs down</option>
+              <option value="reported">Reported</option>
               <option value="unrated">Unrated</option>
             </select>
           </div>
@@ -114,6 +115,10 @@
           <label class="pop-check">
             <input type="checkbox" id="filter-hide-downvoted" />
             <span>Hide thumbs down (<span id="downvoted-count">0</span>)</span>
+          </label>
+          <label class="pop-check">
+            <input type="checkbox" id="filter-hide-reported" />
+            <span>Hide reported (<span id="reported-count">0</span>)</span>
           </label>
           <label class="pop-check">
             <input type="checkbox" id="filter-show-hidden" />
@@ -165,6 +170,8 @@
         <h2>Scraper health</h2>
         <span id="health-updated" class="health-updated"></span>
       </div>
+
+      <div id="health-reports" class="health-section hidden" aria-label="Reported scraper issues"></div>
 
       <div id="health-summary" class="health-summary"></div>
 
@@ -252,6 +259,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

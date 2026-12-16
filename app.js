@@ -5,6 +5,7 @@ const STORAGE_HIDDEN = "dh_hidden_v1";
 const STORAGE_VISITED = "dh_visited_v1";
 const STORAGE_FILTERS = "dh_filters_v1";
 const STORAGE_VOTES = "dh_votes_v1";
+const STORAGE_REPORTS = "dh_reports_v1";
 const STORAGE_PENDING_OPS = "dh_pending_ops_v1";
 const STORAGE_SHARED_BUCKET = "dh_shared_bucket";
 const STORAGE_SHARED_UPDATED_AT = "dh_shared_updated_at_v1";
@@ -12,6 +13,22 @@ const DEFAULT_SHARED_BUCKET = "dh_fb_1a90479c7650f5a4b10c65d2";
 
 const VOTE_REASONS_DOWN = ["Not my style", "Bad price", "Wrong size", "Not a real deal", "Mute brand"];
 const VOTE_REASONS_UP = ["Great price", "Love brand", "More like this"];
+const REPORT_ISSUES = [
+  "OOS in my size",
+  "Wrong price",
+  "Broken link",
+  "Wrong fit / gender",
+  "Bad image",
+  "Scraper broken",
+];
+const REPORT_ISSUE_SLUGS = {
+  oos: "OOS in my size",
+  price: "Wrong price",
+  link: "Broken link",
+  fit: "Wrong fit / gender",
+  image: "Bad image",
+  scraper: "Scraper broken",
+};
 
 function extractBucketFromHash(hashStr) {
   const m = String(hashStr || "").match(/(?:^|[#&])bucket=([a-zA-Z0-9_-]{8,128})/);
@@ -53,6 +70,7 @@ const DEFAULT_FILTERS = {
   verifiedMsrpOnly: false,
   hasCommunityOnly: false,
   hideDownvoted: false,
+  hideReported: false,
   showHidden: false,
   layout: "grid",
 };
@@ -67,7 +85,9 @@ const state = {
   hidden: new Set(loadJson(STORAGE_HIDDEN, [])),
   visited: new Set(loadJson(STORAGE_VISITED, [])),
   votes: loadSavedVotes(),
+  reports: loadSavedReports(),
   expandedReasonIds: new Set(),
+  expandedReportIds: new Set(),
   syncState: "idle",
   filters: loadSavedFilters(),
   drawerId: null,
@@ -201,6 +221,62 @@ function persistVotes() {
   safeLocalStorageSet(STORAGE_VOTES, JSON.stringify(state.votes));
 }
 
+function normalizeSizesList(arr) {
+  if (!Array.isArray(arr)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of arr) {
+    const clean = sanitizeVoteText(item, 24);
+    if (!clean || seen.has(clean)) continue;
+    seen.add(clean);
+    out.push(clean);
+    if (out.length >= 20) break;
+  }
+  return out;
+}
+
+function normalizeReportEntry(raw, fallbackId = "") {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const issue = sanitizeVoteText(raw.issue, 64);
+  if (!issue) return null;
+  const idRaw = typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : String(fallbackId || "").trim();
+  const url = safeHref(raw.url);
+  return {
+    id: idRaw.slice(0, 80),
+    url: url === "#" ? "" : url,
+    title: sanitizeVoteText(raw.title, 140),
+    source: sanitizeVoteText(raw.source, 64),
+    store: sanitizeVoteText(raw.store, 40),
+    kind: typeof raw.kind === "string" ? raw.kind.trim().slice(0, 24) : "",
+    price: raw.price != null && raw.price !== "" && Number.isFinite(Number(raw.price)) ? Number(raw.price) : null,
+    list_price: raw.list_price != null && raw.list_price !== "" && Number.isFinite(Number(raw.list_price)) ? Number(raw.list_price) : null,
+    available_sizes: normalizeSizesList(raw.available_sizes),
+    issue,
+    note: sanitizeVoteText(raw.note, 200),
+    at: typeof raw.at === "string" && raw.at.trim() ? raw.at.trim() : "",
+  };
+}
+
+function normalizeReportsMap(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [id, rec] of Object.entries(raw)) {
+    const cleanId = typeof id === "string" ? id.trim() : "";
+    if (!cleanId) continue;
+    const norm = normalizeReportEntry(rec, cleanId);
+    if (norm) out[cleanId] = norm;
+  }
+  return out;
+}
+
+function loadSavedReports() {
+  return normalizeReportsMap(loadJson(STORAGE_REPORTS, {}));
+}
+
+function persistReports() {
+  safeLocalStorageSet(STORAGE_REPORTS, JSON.stringify(state.reports));
+}
+
 function loadSavedFilters() {
   const saved = loadJson(STORAGE_FILTERS, {});
   return {
@@ -304,6 +380,10 @@ function thumbDownSvg(filled) {
     : '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10.5V3H3.8a1.3 1.3 0 0 0-1.3 1.3v4.9a1.3 1.3 0 0 0 1.3 1.3h2.7Zm0 0 2.8 5.7a1.1 1.1 0 0 0 1 .6c1 0 1.7-.9 1.5-1.9l-.6-3.4h4.7a1.5 1.5 0 0 0 1.5-1.8l-.9-4.9A1.8 1.8 0 0 0 14.7 3H6.5"/></svg>';
 }
 
+function flagSvg() {
+  return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17.5V3.5m0 0h9a.8.8 0 0 1 .65 1.27l-1.55 2.13a.8.8 0 0 0 0 .94l1.55 2.13a.8.8 0 0 1-.65 1.27h-9"/></svg>';
+}
+
 // ---------------------------------------------------------------------------
 // Cross-device cloud sync (textdb.dev: GET-before-POST merge + offline queue)
 // ---------------------------------------------------------------------------
@@ -339,7 +419,35 @@ function cloneVotes(votesObj) {
   return out;
 }
 
-function applyPendingOps(savedSet, hiddenSet, votesMap, ops) {
+function reportsEqual(a, b) {
+  const aKeys = Object.keys(a || {});
+  const bKeys = Object.keys(b || {});
+  if (aKeys.length !== bKeys.length) return false;
+  for (const k of aKeys) {
+    const ra = a[k];
+    const rb = b[k];
+    if (!ra || !rb) return false;
+    if (ra.issue !== rb.issue || ra.note !== rb.note || ra.at !== rb.at) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function cloneReports(reportsObj) {
+  const out = {};
+  for (const [k, v] of Object.entries(reportsObj || {})) {
+    if (v && typeof v === "object") {
+      out[k] = {
+        ...v,
+        available_sizes: Array.isArray(v.available_sizes) ? v.available_sizes.slice() : [],
+      };
+    }
+  }
+  return out;
+}
+
+function applyPendingOps(savedSet, hiddenSet, votesMap, reportsMap, ops) {
   for (const op of ops) {
     if (!op || !op.id) continue;
     if (op.field === "saved") {
@@ -362,6 +470,13 @@ function applyPendingOps(savedSet, hiddenSet, votesMap, ops) {
         if (norm) votesMap[op.id] = norm;
       } else {
         delete votesMap[op.id];
+      }
+    } else if (op.field === "report") {
+      if (op.entry) {
+        const norm = normalizeReportEntry(op.entry, op.id);
+        if (norm) reportsMap[op.id] = norm;
+      } else {
+        delete reportsMap[op.id];
       }
     }
   }
@@ -389,18 +504,18 @@ async function fetchRemoteSharedState(maxRetries = 1) {
         throw err;
       }
       const txt = (await res.text()).trim();
-      if (!txt) return { _empty: true, _unparseable: false, saved: [], hidden: [], votes: {}, updated_at: 0 };
+      if (!txt) return { _empty: true, _unparseable: false, saved: [], hidden: [], votes: {}, reports: {}, updated_at: 0 };
       let data;
       try {
         data = JSON.parse(txt);
       } catch {
-        return { _empty: true, _unparseable: true, saved: [], hidden: [], votes: {}, updated_at: 0 };
+        return { _empty: true, _unparseable: true, saved: [], hidden: [], votes: {}, reports: {}, updated_at: 0 };
       }
       if (!data || typeof data !== "object" || Array.isArray(data)) {
-        return { _empty: true, _unparseable: true, saved: [], hidden: [], votes: {}, updated_at: 0 };
+        return { _empty: true, _unparseable: true, saved: [], hidden: [], votes: {}, reports: {}, updated_at: 0 };
       }
       if (Object.keys(data).length === 0) {
-        return { _empty: true, _unparseable: false, saved: [], hidden: [], votes: {}, updated_at: 0 };
+        return { _empty: true, _unparseable: false, saved: [], hidden: [], votes: {}, reports: {}, updated_at: 0 };
       }
       return {
         _empty: false,
@@ -408,6 +523,7 @@ async function fetchRemoteSharedState(maxRetries = 1) {
         saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
         hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
         votes: normalizeVotesMap(data.votes),
+        reports: normalizeReportsMap(data.reports),
         updated_at: Number(data.updated_at) || 0,
       };
     } catch (err) {
@@ -424,12 +540,13 @@ async function fetchRemoteSharedState(maxRetries = 1) {
   throw lastErr || new Error("Failed to fetch shared state");
 }
 
-async function pushSharedSnapshot(savedSet, hiddenSet, votesMap, maxRetries = 2) {
+async function pushSharedSnapshot(savedSet, hiddenSet, votesMap, reportsMap, maxRetries = 2) {
   const ts = Date.now();
   const payload = JSON.stringify({
     saved: Array.from(savedSet),
     hidden: Array.from(hiddenSet),
     votes: votesMap,
+    reports: reportsMap || {},
     updated_at: ts,
   });
   let lastErr = null;
@@ -477,7 +594,10 @@ function pullSharedState(isInitial = false) {
           return;
         }
         const hasLocalData =
-          state.saved.size > 0 || state.hidden.size > 0 || Object.keys(state.votes).length > 0;
+          state.saved.size > 0 ||
+          state.hidden.size > 0 ||
+          Object.keys(state.votes).length > 0 ||
+          Object.keys(state.reports).length > 0;
         if (remote._empty && localUpdatedAt > 0) {
           // Transient empty 200 OK after prior sync: fail closed and keep local intact
           setSyncState("offline");
@@ -491,14 +611,15 @@ function pullSharedState(isInitial = false) {
         const remoteSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
         const remoteHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
         const remoteVotes = remote._empty ? cloneVotes(state.votes) : cloneVotes(remote.votes);
+        const remoteReports = remote._empty ? cloneReports(state.reports) : cloneReports(remote.reports);
         const remoteUpdatedAt = Number(remote.updated_at) || 0;
 
         if (pendingSyncOps.length > 0) {
           const opsSnapshot = pendingSyncOps.slice();
           opsSnapshot.forEach((o) => inFlightSyncOps.add(o));
           try {
-            applyPendingOps(remoteSaved, remoteHidden, remoteVotes, opsSnapshot);
-            await pushSharedSnapshot(remoteSaved, remoteHidden, remoteVotes);
+            applyPendingOps(remoteSaved, remoteHidden, remoteVotes, remoteReports, opsSnapshot);
+            await pushSharedSnapshot(remoteSaved, remoteHidden, remoteVotes, remoteReports);
             const flushed = new Set(opsSnapshot);
             pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
             persistPendingSyncOps();
@@ -508,22 +629,26 @@ function pullSharedState(isInitial = false) {
           const mergedSaved = new Set(remoteSaved);
           const mergedHidden = new Set(remoteHidden);
           const mergedVotes = cloneVotes(remoteVotes);
+          const mergedReports = cloneReports(remoteReports);
           if (pendingSyncOps.length > 0) {
-            applyPendingOps(mergedSaved, mergedHidden, mergedVotes, pendingSyncOps);
+            applyPendingOps(mergedSaved, mergedHidden, mergedVotes, mergedReports, pendingSyncOps);
           }
           if (sharedPendingOpsCount > 0) return;
           const changed =
             !setsEqual(state.saved, mergedSaved) ||
             !setsEqual(state.hidden, mergedHidden) ||
-            !votesEqual(state.votes, mergedVotes);
+            !votesEqual(state.votes, mergedVotes) ||
+            !reportsEqual(state.reports, mergedReports);
           state.saved = mergedSaved;
           state.hidden = mergedHidden;
           state.votes = mergedVotes;
+          state.reports = mergedReports;
           persistSet(STORAGE_SAVED, state.saved);
           persistSet(STORAGE_HIDDEN, state.hidden);
           persistVotes();
+          persistReports();
           setSyncState("synced");
-          if (changed && state.deals.length) {
+          if (changed && (state.deals.length || state.filters.tab === "health")) {
             applyFilters();
             if (state.drawerId) {
               const deal = state.dealById.get(state.drawerId);
@@ -539,10 +664,11 @@ function pullSharedState(isInitial = false) {
           remoteSaved.size === 0 &&
           remoteHidden.size === 0 &&
           Object.keys(remoteVotes).length === 0 &&
+          Object.keys(remoteReports).length === 0 &&
           remoteUpdatedAt === 0 &&
           hasLocalData
         ) {
-          await pushSharedSnapshot(state.saved, state.hidden, state.votes);
+          await pushSharedSnapshot(state.saved, state.hidden, state.votes, state.reports);
           setSyncState("synced");
           return;
         }
@@ -552,6 +678,7 @@ function pullSharedState(isInitial = false) {
           remoteSaved.size === 0 &&
           remoteHidden.size === 0 &&
           Object.keys(remoteVotes).length === 0 &&
+          Object.keys(remoteReports).length === 0 &&
           hasLocalData &&
           (remoteUpdatedAt === 0 || remoteUpdatedAt <= localUpdatedAt)
         ) {
@@ -566,15 +693,18 @@ function pullSharedState(isInitial = false) {
         const changed =
           !setsEqual(state.saved, remoteSaved) ||
           !setsEqual(state.hidden, remoteHidden) ||
-          !votesEqual(state.votes, remoteVotes);
+          !votesEqual(state.votes, remoteVotes) ||
+          !reportsEqual(state.reports, remoteReports);
         if (changed) {
           state.saved = remoteSaved;
           state.hidden = remoteHidden;
           state.votes = remoteVotes;
+          state.reports = remoteReports;
           persistSet(STORAGE_SAVED, state.saved);
           persistSet(STORAGE_HIDDEN, state.hidden);
           persistVotes();
-          if (state.deals.length) {
+          persistReports();
+          if (state.deals.length || state.filters.tab === "health") {
             applyFilters();
             if (state.drawerId) {
               const deal = state.dealById.get(state.drawerId);
@@ -597,7 +727,8 @@ function canCoalesceOp(prev, next) {
   if (!prev || !next || inFlightSyncOps.has(prev)) return false;
   if (prev.id !== next.id) return false;
   if (prev.field === "vote" && next.field === "vote") return true;
-  if (prev.field === "vote" || next.field === "vote") return false;
+  if (prev.field === "report" && next.field === "report") return true;
+  if (prev.field === "vote" || next.field === "vote" || prev.field === "report" || next.field === "report") return false;
   if (next.add) return true;
   return prev.field === next.field && prev.add === next.add;
 }
@@ -639,10 +770,11 @@ function mutateSharedState(op) {
       const nextSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
       const nextHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
       const nextVotes = remote._empty ? cloneVotes(state.votes) : cloneVotes(remote.votes);
-      applyPendingOps(nextSaved, nextHidden, nextVotes, opsSnapshot);
+      const nextReports = remote._empty ? cloneReports(state.reports) : cloneReports(remote.reports);
+      applyPendingOps(nextSaved, nextHidden, nextVotes, nextReports, opsSnapshot);
 
       try {
-        await pushSharedSnapshot(nextSaved, nextHidden, nextVotes);
+        await pushSharedSnapshot(nextSaved, nextHidden, nextVotes, nextReports);
         const flushed = new Set(opsSnapshot);
         pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
         persistPendingSyncOps();
@@ -650,20 +782,24 @@ function mutateSharedState(op) {
         const mergedSaved = new Set(nextSaved);
         const mergedHidden = new Set(nextHidden);
         const mergedVotes = cloneVotes(nextVotes);
+        const mergedReports = cloneReports(nextReports);
         if (pendingSyncOps.length > 0) {
-          applyPendingOps(mergedSaved, mergedHidden, mergedVotes, pendingSyncOps);
+          applyPendingOps(mergedSaved, mergedHidden, mergedVotes, mergedReports, pendingSyncOps);
         }
 
         const changed =
           !setsEqual(state.saved, mergedSaved) ||
           !setsEqual(state.hidden, mergedHidden) ||
-          !votesEqual(state.votes, mergedVotes);
+          !votesEqual(state.votes, mergedVotes) ||
+          !reportsEqual(state.reports, mergedReports);
         state.saved = mergedSaved;
         state.hidden = mergedHidden;
         state.votes = mergedVotes;
+        state.reports = mergedReports;
         persistSet(STORAGE_SAVED, state.saved);
         persistSet(STORAGE_HIDDEN, state.hidden);
         persistVotes();
+        persistReports();
         setSyncState("synced");
         if (changed) {
           applyFilters();
@@ -702,7 +838,13 @@ function dealsForTab(tab) {
 }
 
 function isSeenOrInteracted(deal) {
-  return state.visited.has(deal.id) || state.saved.has(deal.id) || state.hidden.has(deal.id) || Boolean(state.votes[deal.id]);
+  return (
+    state.visited.has(deal.id) ||
+    state.saved.has(deal.id) ||
+    state.hidden.has(deal.id) ||
+    Boolean(state.votes[deal.id]) ||
+    Boolean(state.reports[deal.id])
+  );
 }
 
 function countActivePopoverFilters() {
@@ -716,6 +858,7 @@ function countActivePopoverFilters() {
   if (f.verifiedMsrpOnly) n++;
   if (f.hasCommunityOnly) n++;
   if (f.hideDownvoted) n++;
+  if (f.hideReported) n++;
   if (f.showHidden) n++;
   return n;
 }
@@ -749,10 +892,13 @@ function applyFilters() {
     if (f.verifiedMsrpOnly && !d.msrp_verified) return false;
     if (f.hasCommunityOnly && !(d.community && (d.community.count > 0 || (d.community.top_quotes || []).length > 0))) return false;
     const voteDir = state.votes[d.id]?.vote || null;
+    const reportRec = state.reports[d.id] || null;
     if (f.rating === "up" && voteDir !== "up") return false;
     if (f.rating === "down" && voteDir !== "down") return false;
+    if (f.rating === "reported" && !reportRec) return false;
     if (f.rating === "unrated" && voteDir !== null) return false;
     if (f.hideDownvoted && f.rating !== "down" && voteDir === "down") return false;
+    if (f.hideReported && f.rating !== "reported" && reportRec) return false;
 
     if (q) {
       const hay = `${d.title || ""} ${d.brand || ""} ${d.store || ""} ${d.source || ""} ${d.category || ""} ${d.reason || ""}`.toLowerCase();
@@ -824,6 +970,7 @@ function updateHeaderCounts() {
   const savedN = state.deals.filter((d) => state.saved.has(d.id)).length;
   const hiddenN = state.deals.filter((d) => state.hidden.has(d.id)).length;
   const downvotedN = state.deals.filter((d) => state.votes[d.id]?.vote === "down").length;
+  const reportedN = state.deals.filter((d) => Boolean(state.reports[d.id])).length;
   const popFilterN = countActivePopoverFilters();
 
   setCountBadge("drops-count", dropsN);
@@ -832,6 +979,7 @@ function updateHeaderCounts() {
   setCountBadge("filters-count", popFilterN);
   setText("hidden-count", String(hiddenN));
   setText("downvoted-count", String(downvotedN));
+  setText("reported-count", String(reportedN));
   updateFeedbackStatusUi();
 
   const filtersBtn = document.getElementById("filters-btn");
@@ -888,8 +1036,9 @@ function updateFeedbackStatusUi() {
     if (rec?.vote === "up") upN++;
     else if (rec?.vote === "down") downN++;
   }
-  const hasVotes = upN > 0 || downN > 0;
-  if (!hasVotes && state.syncState !== "syncing" && state.syncState !== "offline") {
+  const reportedN = Object.keys(state.reports).length;
+  const hasFeedback = upN > 0 || downN > 0 || reportedN > 0;
+  if (!hasFeedback && state.syncState !== "syncing" && state.syncState !== "offline") {
     btn.classList.add("hidden");
     return;
   }
@@ -897,13 +1046,45 @@ function updateFeedbackStatusUi() {
   const parts = [];
   if (upN > 0) parts.push(`${upN} up`);
   if (downN > 0) parts.push(`${downN} down`);
+  if (reportedN > 0) parts.push(`${reportedN} reported`);
   if (state.syncState === "syncing") parts.push("Syncing...");
   else if (state.syncState === "offline") parts.push("Offline");
-  else if (hasVotes && state.syncState === "synced") parts.push("Synced");
+  else if (hasFeedback && state.syncState === "synced") parts.push("Synced");
 
   btn.textContent = parts.join(" · ");
   btn.classList.remove("hidden");
-  btn.classList.toggle("is-active", state.filters.rating === "up" || state.filters.rating === "down");
+  btn.classList.toggle(
+    "is-active",
+    state.filters.rating === "up" || state.filters.rating === "down" || state.filters.rating === "reported"
+  );
+}
+
+function buildReportPanelHtml(dealId, reportRec) {
+  const hidden = state.hidden.has(dealId);
+  const chips = REPORT_ISSUES.map((issue) => {
+    const selected = reportRec?.issue === issue;
+    return `<button type="button" class="reason-chip ${selected ? "is-selected is-report" : ""}" data-action="report-issue" data-id="${esc(dealId)}" data-issue="${esc(issue)}" aria-pressed="${selected}">${esc(issue)}</button>`;
+  }).join("");
+
+  const controls = reportRec
+    ? `<div class="report-controls">
+        <input type="text" class="report-note-input" data-report-note-id="${esc(dealId)}" maxlength="200" placeholder="Optional note (Enter to save)..." value="${esc(reportRec.note || "")}" aria-label="Optional report note" />
+        <button type="button" class="report-inline-btn ${hidden ? "is-active" : ""}" data-action="hide" data-id="${esc(dealId)}" aria-pressed="${hidden}">${hidden ? "Hidden" : "Hide"}</button>
+        <button type="button" class="report-inline-btn is-clear" data-action="clear-report" data-id="${esc(dealId)}">Clear</button>
+      </div>`
+    : "";
+
+  return `<div class="report-chips" role="group" aria-label="Report scraper or listing issue">${chips}</div>${controls}`;
+}
+
+function formatInStockSizes(sizes, maxCount = 4) {
+  if (!Array.isArray(sizes) || sizes.length === 0) return "";
+  const clean = sizes.map((s) => String(s ?? "").trim()).filter(Boolean);
+  if (!clean.length) return "";
+  if (maxCount && clean.length > maxCount) {
+    return `In stock: ${clean.slice(0, maxCount).join(", ")} +${clean.length - maxCount}`;
+  }
+  return `In stock: ${clean.join(", ")}`;
 }
 
 function buildReasonsStripHtml(dealId, voteRec) {
@@ -1027,6 +1208,8 @@ function renderGridView(container) {
       const isUp = voteRec?.vote === "up";
       const isDown = voteRec?.vote === "down";
       const showReasons = Boolean(voteRec && state.expandedReasonIds.has(d.id));
+      const reportRec = state.reports[d.id] || null;
+      const showReport = state.expandedReportIds.has(d.id);
 
       const cls = [
         "card",
@@ -1053,6 +1236,8 @@ function renderGridView(container) {
         : "";
       const scoreStr = formatScoreLabel(d);
       const scoreHtml = scoreStr ? `<span class="card-score">${esc(scoreStr)}</span>` : "";
+      const sizesStr = formatInStockSizes(d.available_sizes, 4);
+      const sizesHtml = sizesStr ? `<div class="card-sizes">${esc(sizesStr)}</div>` : "";
       const reasonHtml = d.reason ? `<p class="card-reason">${esc(d.reason)}</p>` : "";
 
       let voteMetaHtml = "";
@@ -1065,6 +1250,12 @@ function renderGridView(container) {
       }
 
       const reasonsHtml = showReasons ? buildReasonsStripHtml(d.id, voteRec) : "";
+      const reportStatusHtml = reportRec
+        ? `<div class="report-status-line"><span class="report-status-text">Reported &middot; ${esc(reportRec.issue)}</span></div>`
+        : "";
+      const reportPanelHtml = showReport
+        ? `<div class="report-panel" data-report-panel="${esc(d.id)}">${buildReportPanelHtml(d.id, reportRec)}</div>`
+        : "";
 
       return `<article class="${cls}" data-id="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.title)}">
         <div class="photo-frame">
@@ -1085,15 +1276,19 @@ function renderGridView(container) {
           </div>
           <h2 class="card-title">${esc(d.title)}</h2>
           <div class="card-meta">${buildMetaLineHtml(d)}</div>
+          ${sizesHtml}
           ${reasonHtml}
           <div class="card-vote-row">
             <div class="vote-btn-group">
               <button type="button" class="vote-btn vote-up ${isUp ? "is-active" : ""}" data-action="vote-up" data-id="${esc(d.id)}" aria-pressed="${isUp}" aria-label="${isUp ? "Clear thumbs up" : "Thumbs up"}" title="Thumbs up">${thumbUpSvg(isUp)}</button>
               <button type="button" class="vote-btn vote-down ${isDown ? "is-active" : ""}" data-action="vote-down" data-id="${esc(d.id)}" aria-pressed="${isDown}" aria-label="${isDown ? "Clear thumbs down" : "Thumbs down"}" title="Thumbs down">${thumbDownSvg(isDown)}</button>
+              <button type="button" class="report-btn ${reportRec ? "is-reported" : ""}" data-action="toggle-report" data-id="${esc(d.id)}" aria-expanded="${showReport}" aria-label="Report broken scraper or listing" title="Report broken listing">${flagSvg()}<span>Report</span></button>
             </div>
             <div class="vote-meta">${voteMetaHtml}</div>
           </div>
+          ${reportStatusHtml}
           ${reasonsHtml}
+          ${reportPanelHtml}
         </div>
       </article>`;
     })
@@ -1122,6 +1317,8 @@ function renderListView(container) {
       const voteRec = state.votes[d.id] || null;
       const isUp = voteRec?.vote === "up";
       const isDown = voteRec?.vote === "down";
+      const reportRec = state.reports[d.id] || null;
+      const showReport = state.expandedReportIds.has(d.id);
 
       const cls = [
         "list-row",
@@ -1155,11 +1352,23 @@ function renderListView(container) {
         : (d.pack_summary || "-");
       const scoreStr = formatScoreLabel(d) || "-";
 
+      const subParts = [];
+      if (reportRec) {
+        subParts.push(`<span class="list-report-status">Reported &middot; ${esc(reportRec.issue)}</span>`);
+      }
+      const sizesStr = formatInStockSizes(d.available_sizes, 4);
+      if (sizesStr) subParts.push(esc(sizesStr));
+      if (d.reason || d.category) subParts.push(esc(d.reason || d.category || ""));
+
+      const reportPanelHtml = showReport
+        ? `<div class="report-panel" data-report-panel="${esc(d.id)}">${buildReportPanelHtml(d.id, reportRec)}</div>`
+        : "";
+
       return `<div class="${cls}" data-id="${esc(d.id)}" role="button" tabindex="0">
         <div class="list-thumb">${thumb}</div>
         <div class="list-main">
           <div class="list-title">${esc(d.title)}</div>
-          <div class="list-sub">${esc(d.reason || d.category || "")}</div>
+          <div class="list-sub">${subParts.join(" &middot; ")}</div>
         </div>
         <div class="list-store">${esc(d.store || d.source || "")}</div>
         <div class="list-pricing">
@@ -1171,9 +1380,11 @@ function renderListView(container) {
         <div class="list-actions">
           <button type="button" class="tool-icon ${isUp ? "is-vote-up" : ""}" data-action="vote-up" data-id="${esc(d.id)}" aria-pressed="${isUp}" aria-label="${isUp ? "Clear thumbs up" : "Thumbs up"}" title="Thumbs up">${thumbUpSvg(isUp)}</button>
           <button type="button" class="tool-icon ${isDown ? "is-vote-down" : ""}" data-action="vote-down" data-id="${esc(d.id)}" aria-pressed="${isDown}" aria-label="${isDown ? "Clear thumbs down" : "Thumbs down"}" title="Thumbs down">${thumbDownSvg(isDown)}</button>
+          <button type="button" class="report-btn ${reportRec ? "is-reported" : ""}" data-action="toggle-report" data-id="${esc(d.id)}" aria-expanded="${showReport}" aria-label="Report broken scraper or listing" title="Report broken listing">${flagSvg()}<span>Report</span></button>
           <button type="button" class="tool-icon ${saved ? "is-saved" : ""}" data-action="save" data-id="${esc(d.id)}" aria-label="${saved ? "Remove from saved" : "Save deal"}" title="${saved ? "Saved" : "Save"}">${heartSvg(saved)}</button>
           <button type="button" class="tool-icon" data-action="hide" data-id="${esc(d.id)}" aria-label="${hidden ? "Unhide deal" : "Hide deal"}" title="${hidden ? "Unhide" : "Hide"}">${closeSvg()}</button>
         </div>
+        ${reportPanelHtml}
       </div>`;
     })
     .join("");
@@ -1320,10 +1531,23 @@ function buildDrawerFeedbackHtml(deal) {
   const voteRec = state.votes[deal.id] || null;
   const isUp = voteRec?.vote === "up";
   const isDown = voteRec?.vote === "down";
+  const reportRec = state.reports[deal.id] || null;
+  const showReport = state.expandedReportIds.has(deal.id);
   const reasonsHtml = voteRec ? buildReasonsStripHtml(deal.id, voteRec) : "";
   const noteHtml = voteRec
     ? `<input type="text" id="drawer-vote-note" class="drawer-vote-note" maxlength="200" placeholder="Optional note, e.g. prefer regular fit..." value="${esc(voteRec.note || "")}" aria-label="Optional rating note" />`
     : "";
+
+  let reportSectionHtml = "";
+  if (showReport) {
+    const statusBanner = reportRec
+      ? `<div class="drawer-report-status">Reported &middot; ${esc(reportRec.issue)}</div>`
+      : "";
+    reportSectionHtml = `<div class="drawer-report-panel" id="drawer-report-panel">${statusBanner}${buildReportPanelHtml(deal.id, reportRec)}</div>`;
+  } else if (reportRec) {
+    const noteSuffix = reportRec.note ? ` - ${esc(reportRec.note)}` : "";
+    reportSectionHtml = `<div class="drawer-report-status">Reported &middot; ${esc(reportRec.issue)}${noteSuffix}</div>`;
+  }
 
   return `<div class="drawer-feedback-bar" id="drawer-feedback-bar">
     <div class="drawer-feedback-top">
@@ -1331,10 +1555,12 @@ function buildDrawerFeedbackHtml(deal) {
       <div class="drawer-vote-actions">
         <button type="button" id="drawer-vote-up" class="drawer-vote-btn vote-up" aria-pressed="${isUp}">${thumbUpSvg(isUp)}<span>Thumbs up</span></button>
         <button type="button" id="drawer-vote-down" class="drawer-vote-btn vote-down" aria-pressed="${isDown}">${thumbDownSvg(isDown)}<span>Thumbs down</span></button>
+        <button type="button" id="drawer-report-btn" class="drawer-vote-btn vote-report ${reportRec ? "is-reported" : ""}" aria-expanded="${showReport}">${flagSvg()}<span>Report</span></button>
       </div>
     </div>
     ${reasonsHtml}
     ${noteHtml}
+    ${reportSectionHtml}
   </div>`;
 }
 
@@ -1350,12 +1576,25 @@ function wireDrawerFeedback(deal) {
   if (downBtn) {
     downBtn.addEventListener("click", () => setDealVote(deal.id, "down"));
   }
+  const reportBtn = document.getElementById("drawer-report-btn");
+  if (reportBtn) {
+    reportBtn.addEventListener("click", () => toggleReportPanel(deal.id));
+  }
 
   bar.addEventListener("click", (e) => {
-    const chip = e.target.closest("button[data-action='vote-reason']");
-    if (!chip) return;
+    const actionBtn = e.target.closest("button[data-action]");
+    if (!actionBtn) return;
     e.stopPropagation();
-    setDealVoteReason(deal.id, chip.dataset.reason || "");
+    const act = actionBtn.dataset.action;
+    if (act === "vote-reason") {
+      setDealVoteReason(deal.id, actionBtn.dataset.reason || "");
+    } else if (act === "report-issue") {
+      setDealReport(deal.id, actionBtn.dataset.issue || "");
+    } else if (act === "clear-report") {
+      clearDealReport(deal.id);
+    } else if (act === "hide") {
+      toggleHide(deal.id);
+    }
   });
 
   const noteInput = document.getElementById("drawer-vote-note");
@@ -1369,6 +1608,19 @@ function wireDrawerFeedback(deal) {
       }
     });
     noteInput.addEventListener("blur", commitNote);
+  }
+
+  const reportNoteInput = bar.querySelector(".report-note-input");
+  if (reportNoteInput) {
+    const commitReportNote = () => setDealReportNote(deal.id, reportNoteInput.value);
+    reportNoteInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitReportNote();
+        reportNoteInput.blur();
+      }
+    });
+    reportNoteInput.addEventListener("blur", commitReportNote);
   }
 }
 
@@ -1458,7 +1710,10 @@ function renderDrawer(deal) {
     if (ago) detailFacts.push({ k: "Posted", v: ago });
   }
   if (Array.isArray(deal.available_sizes) && deal.available_sizes.length > 0) {
-    detailFacts.push({ k: "Available sizes", v: deal.available_sizes.join(", ") });
+    const cleanSizes = deal.available_sizes.map((s) => String(s ?? "").trim()).filter(Boolean);
+    if (cleanSizes.length > 0) {
+      detailFacts.push({ k: "In stock", v: cleanSizes.join(", ") });
+    }
   }
 
   const renderFacts = (items) =>
@@ -1517,7 +1772,7 @@ function renderDrawer(deal) {
     ${buildPriceHistoryChartHtml(deal)}
     ${whyHtml}
     ${communityHtml}
-    <p class="drawer-kbd-hint">Shortcuts: Left/Right to step, U thumbs up, D thumbs down, S save, Esc to close.</p>
+    <p class="drawer-kbd-hint">Shortcuts: Left/Right to step, U thumbs up, D thumbs down, R report, S save, Esc to close.</p>
   `;
 
   wireDrawerFeedback(deal);
@@ -1591,7 +1846,128 @@ function buildSparklineSvg(series) {
   </svg>`;
 }
 
+function groupReportsBySource(reportsMap) {
+  const buckets = new Map();
+  for (const [id, raw] of Object.entries(reportsMap || {})) {
+    if (!raw || typeof raw !== "object") continue;
+    const rec = { ...raw, id: raw.id || id };
+    const src = rec.source || rec.store || "Unknown source";
+    if (!buckets.has(src)) buckets.set(src, []);
+    buckets.get(src).push(rec);
+  }
+  const groups = [];
+  for (const [source, entries] of buckets.entries()) {
+    entries.sort((a, b) => {
+      const ta = a.at ? Date.parse(a.at) || 0 : 0;
+      const tb = b.at ? Date.parse(b.at) || 0 : 0;
+      if (tb !== ta) return tb - ta;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    groups.push({ source, entries });
+  }
+  groups.sort((a, b) => {
+    const diff = b.entries.length - a.entries.length;
+    return diff !== 0 ? diff : a.source.localeCompare(b.source);
+  });
+  return groups;
+}
+
+function countReportsForScraper(scraperName, reportsMap) {
+  const needle = String(scraperName || "").trim().toLowerCase();
+  if (!needle) return 0;
+  let count = 0;
+  for (const rep of Object.values(reportsMap || {})) {
+    if (!rep || typeof rep !== "object") continue;
+    const src = String(rep.source || "").trim().toLowerCase();
+    const store = String(rep.store || "").trim().toLowerCase();
+    if (src && src === needle) {
+      count += 1;
+    } else if (!src && store && (store === needle || needle.startsWith(`${store} `))) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+function formatReportsPlainText(groups) {
+  const total = groups.reduce((acc, g) => acc + g.entries.length, 0);
+  const lines = [`Deal Hunter Reported Issues (${total})`];
+  for (const g of groups) {
+    lines.push("");
+    lines.push(`${g.source} (${g.entries.length})`);
+    for (const rep of g.entries) {
+      const pricePart = rep.price != null ? ` (${fmtUsd(rep.price)})` : "";
+      const notePart = rep.note ? ` - ${rep.note}` : "";
+      const urlPart = rep.url ? ` ${rep.url}` : "";
+      lines.push(`- [${rep.issue}] ${rep.title || rep.id}${pricePart}${notePart}${urlPart}`);
+    }
+  }
+  return lines.join("\n");
+}
+
+function renderHealthReports() {
+  const container = document.getElementById("health-reports");
+  if (!container) return;
+  const groups = groupReportsBySource(state.reports);
+  const total = groups.reduce((acc, g) => acc + g.entries.length, 0);
+  if (total === 0) {
+    container.classList.add("hidden");
+    container.innerHTML = "";
+    return;
+  }
+
+  container.classList.remove("hidden");
+  container.classList.add("health-reports-panel");
+
+  const groupsHtml = groups
+    .map((g) => {
+      const itemsHtml = g.entries
+        .map((rep) => {
+          const href = safeHref(rep.url);
+          const titleHtml = href !== "#"
+            ? `<a class="health-report-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(rep.title || rep.id)}</a>`
+            : `<span class="health-report-link">${esc(rep.title || rep.id)}</span>`;
+          const metaBits = [];
+          if (rep.price != null) metaBits.push(fmtUsd(rep.price));
+          const sizesStr = formatInStockSizes(rep.available_sizes, 4);
+          if (sizesStr) metaBits.push(sizesStr);
+          const ago = timeAgo(rep.at);
+          if (ago) metaBits.push(ago);
+          const metaHtml = metaBits.length
+            ? `<span class="health-report-meta">${esc(metaBits.join(" · "))}</span>`
+            : "";
+          const noteHtml = rep.note ? `<span class="health-report-note">${esc(rep.note)}</span>` : "";
+
+          return `<li class="health-report-item">
+            <div class="health-report-main">
+              <span class="health-report-issue">${esc(rep.issue)}</span>
+              ${titleHtml}
+              ${noteHtml}
+              ${metaHtml}
+            </div>
+            <button type="button" class="text-btn" data-action="clear-report" data-id="${esc(rep.id)}">Clear</button>
+          </li>`;
+        })
+        .join("");
+
+      return `<div class="health-report-group">
+        <div class="health-report-group-head">${esc(g.source)} (${g.entries.length})</div>
+        <ul class="health-report-list">${itemsHtml}</ul>
+      </div>`;
+    })
+    .join("");
+
+  container.innerHTML = `
+    <div class="health-section-head">
+      <h3>Reported issues (${total})</h3>
+      <button type="button" id="copy-reports-btn" class="control-btn">Copy all reports</button>
+    </div>
+    <div class="health-reports-groups">${groupsHtml}</div>
+  `;
+}
+
 function renderHealthView() {
+  renderHealthReports();
   const data = state.healthData;
   const updatedEl = document.getElementById("health-updated");
   const summaryEl = document.getElementById("health-summary");
@@ -1668,8 +2044,12 @@ function renderHealthView() {
             ? `<span class="${r.delta_pct >= 0 ? "delta-pos" : "delta-neg"}">${r.delta_pct > 0 ? "+" : ""}${r.delta_pct}%</span>`
             : "-";
           const note = r.last_error || (r.silent_days > 0 ? `${r.silent_days}d quiet` : "");
+          const repCount = countReportsForScraper(r.name, state.reports);
+          const repBadge = repCount > 0
+            ? `<span class="health-report-count">${repCount} report${repCount === 1 ? "" : "s"}</span>`
+            : "";
           return `<tr>
-            <td><strong>${esc(r.name)}</strong></td>
+            <td><strong>${esc(r.name)}</strong>${repBadge}</td>
             <td><span class="status-cell ${stCls}">${esc(statusLabels[r.status] || r.status)}</span></td>
             <td class="num">${(r.current_deals ?? 0).toLocaleString()}</td>
             <td class="num">${r.median_7d != null ? r.median_7d.toLocaleString() : "-"}</td>
@@ -1718,7 +2098,11 @@ function toggleSave(id) {
   persistSet(STORAGE_HIDDEN, state.hidden);
   mutateSharedState({ field: "saved", id, add: added });
   applyFilters();
-  if (state.drawerId === id) updateDrawerHeaderButtons();
+  if (state.drawerId === id) {
+    updateDrawerHeaderButtons();
+    const deal = state.dealById.get(id);
+    if (deal) refreshDrawerFeedback(deal);
+  }
 }
 
 function toggleHide(id) {
@@ -1740,7 +2124,11 @@ function toggleHide(id) {
   persistSet(STORAGE_SAVED, state.saved);
   mutateSharedState({ field: "hidden", id, add: added });
   applyFilters();
-  if (state.drawerId === id) updateDrawerHeaderButtons();
+  if (state.drawerId === id) {
+    updateDrawerHeaderButtons();
+    const deal = state.dealById.get(id);
+    if (deal) refreshDrawerFeedback(deal);
+  }
 }
 
 function buildVoteEntry(deal, vote, prev = null, overrides = {}) {
@@ -1846,6 +2234,100 @@ function toggleReasonStrip(id) {
   renderDealsFeed();
 }
 
+function buildReportEntry(deal, issue, prev = null, overrides = {}) {
+  const cleanIssue = sanitizeVoteText(issue || prev?.issue || "", 64);
+  const note = overrides.note !== undefined
+    ? sanitizeVoteText(overrides.note, 200)
+    : sanitizeVoteText(prev?.note || "", 200);
+  const url = safeHref(deal?.url || prev?.url || "");
+  const sizes = Array.isArray(deal?.available_sizes)
+    ? normalizeSizesList(deal.available_sizes)
+    : normalizeSizesList(prev?.available_sizes);
+  return {
+    id: String(deal?.id || prev?.id || "").trim().slice(0, 80),
+    url: url === "#" ? "" : url,
+    title: sanitizeVoteText(deal?.title || prev?.title || "", 140),
+    source: sanitizeVoteText(deal?.source || prev?.source || deal?.store || prev?.store || "", 64),
+    store: sanitizeVoteText(deal?.store || prev?.store || "", 40),
+    kind: typeof (deal?.kind || prev?.kind) === "string" ? String(deal?.kind || prev?.kind).trim().slice(0, 24) : "",
+    price: deal?.price != null && Number.isFinite(Number(deal.price)) ? Number(deal.price) : (prev?.price ?? null),
+    list_price: deal?.list_price != null && Number.isFinite(Number(deal.list_price)) ? Number(deal.list_price) : (prev?.list_price ?? null),
+    available_sizes: sizes,
+    issue: cleanIssue,
+    note,
+    at: new Date().toISOString(),
+  };
+}
+
+function toggleReportPanel(id) {
+  if (!id) return;
+  if (state.expandedReportIds.has(id)) {
+    state.expandedReportIds.delete(id);
+  } else {
+    state.expandedReportIds.add(id);
+  }
+  if (state.filters.tab !== "health") {
+    renderDealsFeed();
+  }
+  if (state.drawerId === id) {
+    const deal = state.dealById.get(id);
+    if (deal) refreshDrawerFeedback(deal);
+  }
+}
+
+function setDealReport(id, issue, opts = {}) {
+  if (!id) return;
+  const cleanIssue = sanitizeVoteText(issue, 64);
+  if (!cleanIssue) return;
+  const { toastMsg = null, expand = true } = opts;
+  const deal = state.dealById.get(id) || null;
+  const prev = state.reports[id] || null;
+  const entry = buildReportEntry(deal || { id }, cleanIssue, prev);
+  if (!entry.id) entry.id = id;
+  state.reports[id] = entry;
+  if (expand) state.expandedReportIds.add(id);
+  persistReports();
+  mutateSharedState({ field: "report", id, entry });
+  showToast(toastMsg || `Reported: ${cleanIssue}`);
+  applyFilters();
+  if (state.drawerId === id && deal) {
+    refreshDrawerFeedback(deal);
+  }
+}
+
+function setDealReportNote(id, rawNote) {
+  if (!id) return;
+  const prev = state.reports[id];
+  if (!prev) return;
+  const cleanNote = sanitizeVoteText(rawNote, 200);
+  if (cleanNote === (prev.note || "")) return;
+  const deal = state.dealById.get(id) || null;
+  const entry = buildReportEntry(deal || { id }, prev.issue, prev, { note: cleanNote });
+  if (!entry.id) entry.id = id;
+  state.reports[id] = entry;
+  persistReports();
+  mutateSharedState({ field: "report", id, entry });
+  showToast(cleanNote ? "Report note saved" : "Report note cleared");
+  updateHeaderCounts();
+  if (state.filters.tab === "health") {
+    renderHealthView();
+  }
+}
+
+function clearDealReport(id) {
+  if (!id || !state.reports[id]) return;
+  delete state.reports[id];
+  state.expandedReportIds.delete(id);
+  persistReports();
+  mutateSharedState({ field: "report", id, entry: null });
+  showToast("Report cleared");
+  applyFilters();
+  if (state.drawerId === id) {
+    const deal = state.dealById.get(id);
+    if (deal) refreshDrawerFeedback(deal);
+  }
+}
+
 function markVisited(id) {
   if (!id || state.visited.has(id)) return;
   state.visited.add(id);
@@ -1913,6 +2395,7 @@ function syncFilterControlsFromState() {
   setCheck("filter-verified-msrp", f.verifiedMsrpOnly);
   setCheck("filter-community", f.hasCommunityOnly);
   setCheck("filter-hide-downvoted", f.hideDownvoted);
+  setCheck("filter-hide-reported", f.hideReported);
   setCheck("filter-show-hidden", f.showHidden);
 }
 
@@ -2084,6 +2567,11 @@ function wireEvents() {
     persistFilters();
     applyFilters();
   });
+  document.getElementById("filter-hide-reported").addEventListener("change", (e) => {
+    state.filters.hideReported = e.target.checked;
+    persistFilters();
+    applyFilters();
+  });
   document.getElementById("filter-show-hidden").addEventListener("change", (e) => {
     state.filters.showHidden = e.target.checked;
     persistFilters();
@@ -2096,18 +2584,19 @@ function wireEvents() {
     fbStatusBtn.addEventListener("click", () => {
       const upN = Object.values(state.votes).filter((v) => v?.vote === "up").length;
       const downN = Object.values(state.votes).filter((v) => v?.vote === "down").length;
-      if (state.filters.rating === "up") {
-        state.filters.rating = downN > 0 ? "down" : "all";
-      } else if (state.filters.rating === "down") {
-        state.filters.rating = "all";
-      } else if (upN > 0) {
-        state.filters.rating = "up";
-      } else if (downN > 0) {
-        state.filters.rating = "down";
-      } else {
+      const repN = Object.keys(state.reports).length;
+      const cycle = [];
+      if (upN > 0) cycle.push("up");
+      if (downN > 0) cycle.push("down");
+      if (repN > 0) cycle.push("reported");
+      if (!cycle.length) {
         pullSharedState(false);
         return;
       }
+      const curIdx = cycle.indexOf(state.filters.rating);
+      state.filters.rating = curIdx >= 0 && curIdx < cycle.length - 1
+        ? cycle[curIdx + 1]
+        : (curIdx === cycle.length - 1 ? "all" : cycle[0]);
       if (state.filters.tab === "health") state.filters.tab = "all";
       persistFilters();
       syncFilterControlsFromState();
@@ -2143,6 +2632,13 @@ function wireEvents() {
       else if (act === "vote-down") setDealVote(id, "down");
       else if (act === "vote-reason") setDealVoteReason(id, actionBtn.dataset.reason || "");
       else if (act === "toggle-reasons") toggleReasonStrip(id);
+      else if (act === "toggle-report") toggleReportPanel(id);
+      else if (act === "report-issue") setDealReport(id, actionBtn.dataset.issue || "");
+      else if (act === "clear-report") clearDealReport(id);
+      return;
+    }
+    if (e.target.closest(".report-panel, input, textarea, select")) {
+      e.stopPropagation();
       return;
     }
     const itemEl = e.target.closest("[data-id]");
@@ -2151,21 +2647,58 @@ function wireEvents() {
     }
   };
   const handleFeedKey = (e) => {
+    const noteInput = e.target.closest(".report-note-input");
+    if (noteInput) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        setDealReportNote(noteInput.dataset.reportNoteId || "", noteInput.value);
+        noteInput.blur();
+      }
+      return;
+    }
     if (e.key !== "Enter" && e.key !== " ") return;
-    if (e.target.closest("button[data-action]")) return;
+    if (e.target.closest("button[data-action], .report-panel, input, textarea, select")) return;
     const itemEl = e.target.closest("[data-id]");
     if (itemEl) {
       e.preventDefault();
       openDrawer(itemEl.dataset.id);
     }
   };
+  const handleFeedFocusOut = (e) => {
+    const noteInput = e.target.closest(".report-note-input");
+    if (!noteInput) return;
+    setDealReportNote(noteInput.dataset.reportNoteId || "", noteInput.value);
+  };
 
   const cardsGrid = document.getElementById("cards-grid");
   const dealsList = document.getElementById("deals-list");
   cardsGrid.addEventListener("click", handleFeedClick);
   cardsGrid.addEventListener("keydown", handleFeedKey);
+  cardsGrid.addEventListener("focusout", handleFeedFocusOut);
   dealsList.addEventListener("click", handleFeedClick);
   dealsList.addEventListener("keydown", handleFeedKey);
+  dealsList.addEventListener("focusout", handleFeedFocusOut);
+
+  // Health tab reported issues actions
+  const healthReportsEl = document.getElementById("health-reports");
+  if (healthReportsEl) {
+    healthReportsEl.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("#copy-reports-btn");
+      if (copyBtn) {
+        const groups = groupReportsBySource(state.reports);
+        const total = groups.reduce((acc, g) => acc + g.entries.length, 0);
+        if (total > 0) {
+          copyToClipboard(formatReportsPlainText(groups), `Copied ${total} report${total === 1 ? "" : "s"}`);
+        }
+        return;
+      }
+      const clearBtn = e.target.closest("button[data-action='clear-report']");
+      if (clearBtn) {
+        clearDealReport(clearBtn.dataset.id);
+      }
+    });
+  }
 
   // Drawer controls
   document.getElementById("drawer-close").addEventListener("click", closeDrawer);
@@ -2233,6 +2766,9 @@ function wireEvents() {
       } else if (e.key === "d" || e.key === "D") {
         e.preventDefault();
         setDealVote(state.drawerId, "down");
+      } else if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        toggleReportPanel(state.drawerId);
       } else if (e.key === "s" || e.key === "S") {
         e.preventDefault();
         toggleSave(state.drawerId);
@@ -2247,8 +2783,13 @@ function wireEvents() {
   });
   window.addEventListener("online", () => pullSharedState(false));
 
-  // Hash navigation (#health and #vote=up|down&id=...)
+  // Hash navigation (#health, #vote=up|down&id=..., and #report=1|oos&id=...)
   window.addEventListener("hashchange", () => {
+    const reportLink = parseHashReport(window.location.hash);
+    if (reportLink) {
+      applyHashReportDeepLink(reportLink);
+      return;
+    }
     const voteLink = parseHashVote(window.location.hash);
     if (voteLink) {
       applyHashVoteDeepLink(voteLink);
@@ -2261,8 +2802,56 @@ function wireEvents() {
 }
 
 // ---------------------------------------------------------------------------
-// Email deep-link vote handler (#vote=up&id=... / #vote=down&id=...)
+// Email deep-link vote & report handlers
 // ---------------------------------------------------------------------------
+
+function parseHashReport(hashStr) {
+  const raw = String(hashStr || "").replace(/^#/, "").replace(/&amp;/gi, "&");
+  if (!raw || !raw.includes("report=")) return null;
+  const params = new URLSearchParams(raw);
+  const rep = String(params.get("report") || "").trim();
+  const id = params.get("id");
+  if (!rep || !id || !/^[a-zA-Z0-9_-]{3,80}$/.test(id)) {
+    return null;
+  }
+  const repLower = rep.toLowerCase();
+  let issue = null;
+  if (repLower === "1" || repLower === "true") {
+    issue = null;
+  } else if (REPORT_ISSUE_SLUGS[repLower]) {
+    issue = REPORT_ISSUE_SLUGS[repLower];
+  } else {
+    const exact = REPORT_ISSUES.find((x) => x.toLowerCase() === repLower);
+    if (!exact) return null;
+    issue = exact;
+  }
+  const bucket = extractBucketFromHash(hashStr);
+  return { id, issue, bucket };
+}
+
+function applyHashReportDeepLink(reportLink) {
+  if (!reportLink) return;
+  const deal = state.dealById.get(reportLink.id);
+  if (deal) {
+    if (state.filters.tab === "health") {
+      state.filters.tab = deal.kind === "catalog" ? "all" : "picks";
+      persistFilters();
+    }
+    state.expandedReportIds.add(deal.id);
+    if (reportLink.issue) {
+      setDealReport(deal.id, reportLink.issue, {
+        expand: true,
+        toastMsg: `Reported: ${reportLink.issue}`,
+      });
+    } else {
+      applyFilters();
+    }
+    openDrawer(deal.id);
+  } else {
+    showToast("Deal not in current scan");
+  }
+  cleanVoteHash(reportLink.bucket);
+}
 
 function parseHashVote(hashStr) {
   const raw = String(hashStr || "").replace(/^#/, "").replace(/&amp;/gi, "&");
@@ -2311,6 +2900,7 @@ function applyHashVoteDeepLink(voteLink) {
 
 async function init() {
   const pendingHashVote = parseHashVote(window.location.hash);
+  const pendingHashReport = parseHashReport(window.location.hash);
   wireEvents();
   if (window.location.hash === "#health") {
     state.filters.tab = "health";
@@ -2341,7 +2931,9 @@ async function init() {
     applyFilters();
 
     await pullSharedState(true);
-    if (pendingHashVote) {
+    if (pendingHashReport) {
+      applyHashReportDeepLink(pendingHashReport);
+    } else if (pendingHashVote) {
       applyHashVoteDeepLink(pendingHashVote);
     }
   } catch (err) {
