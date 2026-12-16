@@ -237,10 +237,12 @@ function applyFilters() {
       if (bt !== at) return bt - at;
     }
 
-    // Default / tie-breaker: staples -> higher score -> price drop -> discount -> price
-    if (kindRank[a.kind] !== kindRank[b.kind]) return kindRank[a.kind] - kindRank[b.kind];
+    // Default / tie-breaker: higher score first -> photo cards first within same tier -> staples -> price drop -> discount
     const scoreDiff = (b.score || 0) - (a.score || 0);
     if (scoreDiff !== 0) return scoreDiff;
+    const imgDiff = (b.image_url ? 1 : 0) - (a.image_url ? 1 : 0);
+    if (imgDiff !== 0) return imgDiff;
+    if (kindRank[a.kind] !== kindRank[b.kind]) return kindRank[a.kind] - kindRank[b.kind];
     const dropDiff = (b.price_drop_pct || 0) - (a.price_drop_pct || 0);
     if (dropDiff !== 0) return dropDiff;
     return (b.discount_pct || 0) - (a.discount_pct || 0);
