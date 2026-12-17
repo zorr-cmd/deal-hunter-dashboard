@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16T21:54:17.406Z",
-  "date_pt": "Dec 16, 2026, 1:54 PM PT",
+  "generated_at": "2026-12-17T03:00:03.634Z",
+  "date_pt": "Dec 16, 2026, 7:00 PM PT",
   "summary": {
-    "sources_total": 67,
-    "sources_healthy": 60,
-    "sources_warn": 7,
+    "sources_total": 141,
+    "sources_healthy": 107,
+    "sources_warn": 34,
     "sources_error": 0,
     "sources_disabled": 0,
     "last_duration_sec": 695,
-    "last_deals_scraped": 612,
-    "last_deals_matched": 34
+    "last_deals_scraped": 4810,
+    "last_deals_matched": 167
   },
   "scrapers": [
     {
@@ -92,6 +92,421 @@
           "date": "2026-12-16",
           "deals": 0,
           "status": "error"
+        }
+      ]
+    },
+    {
+      "name": "Backcountry Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Ben's & TechBargains",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "CamelCamelCamel",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "CampSaver Outlet",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Crate & Barrel Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
         }
       ]
     },
@@ -179,6 +594,89 @@
       ]
     },
     {
+      "name": "DekuDeals",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
       "name": "Depop Watchlist",
       "status": "warn",
       "current_deals": 0,
@@ -262,6 +760,421 @@
       ]
     },
     {
+      "name": "FragranceBuy",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "GG.deals",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Hibbett Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "HOKA Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Huckberry Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
       "name": "iHerb Deals",
       "status": "warn",
       "current_deals": 0,
@@ -341,6 +1254,255 @@
           "date": "2026-12-16",
           "deals": 0,
           "status": "error"
+        }
+      ]
+    },
+    {
+      "name": "Joe's New Balance Outlet",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Made In Cookware Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "MR PORTER Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
         }
       ]
     },
@@ -511,6 +1673,753 @@
       ]
     },
     {
+      "name": "Nordstrom Rack",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "PCPartPicker Price Drops",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Powder7 Ski Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Rhone Surplus",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Running Warehouse",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Salomon Outlet",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Sephora Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Sierra Clearance",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "SSENSE Men Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
       "name": "Target Clearance",
       "status": "warn",
       "current_deals": 0,
@@ -590,6 +2499,338 @@
           "date": "2026-12-16",
           "deals": 0,
           "status": "error"
+        }
+      ]
+    },
+    {
+      "name": "Todd Snyder Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Venba Fragrance",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Williams Sonoma Sale",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Wirecutter & Gear Patrol Deals",
+      "status": "warn",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 0,
+      "silent_days": 0,
+      "error_type": "mac_use_skipped",
+      "last_error": "Mac Chrome skipped on Cloudtop-only refresh",
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
         }
       ]
     },
@@ -677,89 +2918,6 @@
       ]
     },
     {
-      "name": "Tennis Express Sale",
-      "status": "healthy",
-      "current_deals": 500,
-      "median_7d": 6,
-      "delta_pct": 8233,
-      "last_ms": 12875,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": 119,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": 69,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": 45,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": 24,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": 10,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": 8,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": 31,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": 13,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": 6,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": 6,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": 8,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": 5,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": 8,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": 3,
-          "status": "healthy"
-        }
-      ]
-    },
-    {
       "name": "Tennis Warehouse",
       "status": "healthy",
       "current_deals": 402,
@@ -839,89 +2997,6 @@
           "date": "2026-12-16",
           "deals": 0,
           "status": "error"
-        }
-      ]
-    },
-    {
-      "name": "Nike Sale",
-      "status": "healthy",
-      "current_deals": 255,
-      "median_7d": 62,
-      "delta_pct": 311,
-      "last_ms": 60687,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": 97,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": 81,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": 57,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": 49,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": 105,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": 61,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": 64,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": 99,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": 82,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": 62,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": 66,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": 46,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": 39,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": 3,
-          "status": "healthy"
         }
       ]
     },
@@ -1254,89 +3329,6 @@
           "date": "2026-12-16",
           "deals": 0,
           "status": "error"
-        }
-      ]
-    },
-    {
-      "name": "All-Clad Factory Seconds",
-      "status": "healthy",
-      "current_deals": 139,
-      "median_7d": null,
-      "delta_pct": null,
-      "last_ms": 2528,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
         }
       ]
     },
@@ -1839,12 +3831,12 @@
       ]
     },
     {
-      "name": "Marine Layer Last Call",
+      "name": "Woot Deals",
       "status": "healthy",
-      "current_deals": 110,
-      "median_7d": null,
-      "delta_pct": null,
-      "last_ms": 2615,
+      "current_deals": 88,
+      "median_7d": 27,
+      "delta_pct": 226,
+      "last_ms": 13877,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
@@ -1916,350 +3908,18 @@
         },
         {
           "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
-        }
-      ]
-    },
-    {
-      "name": "Poshmark Watchlist",
-      "status": "healthy",
-      "current_deals": 107,
-      "median_7d": 263,
-      "delta_pct": -59,
-      "last_ms": 60748,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": 817,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": 420,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": 233,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": 235,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": 467,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": 214,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": 238,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": 263,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": 262,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": 205,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": 283,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": 427,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": 312,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": 107,
+          "deals": 27,
           "status": "healthy"
         }
       ]
     },
     {
-      "name": "Do-It Tennis",
-      "status": "healthy",
-      "current_deals": 86,
-      "median_7d": null,
-      "delta_pct": null,
-      "last_ms": 86038,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
-        }
-      ]
-    },
-    {
-      "name": "Mack Weldon Sale",
+      "name": "Shop Simon",
       "status": "healthy",
       "current_deals": 80,
       "median_7d": null,
       "delta_pct": null,
-      "last_ms": 3421,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
-        }
-      ]
-    },
-    {
-      "name": "Taylor Stitch Last Call",
-      "status": "healthy",
-      "current_deals": 80,
-      "median_7d": null,
-      "delta_pct": null,
-      "last_ms": 1137,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
-        }
-      ]
-    },
-    {
-      "name": "COSRX & Anua Direct",
-      "status": "healthy",
-      "current_deals": 78,
-      "median_7d": null,
-      "delta_pct": null,
-      "last_ms": 3489,
+      "last_ms": 1087,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
@@ -2416,89 +4076,6 @@
           "date": "2026-12-16",
           "deals": null,
           "status": "missing"
-        }
-      ]
-    },
-    {
-      "name": "eBay Watchlist",
-      "status": "healthy",
-      "current_deals": 56,
-      "median_7d": 489,
-      "delta_pct": -89,
-      "last_ms": 16151,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": 1234,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": 791,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": 508,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": 506,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": 758,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": 438,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": 501,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": 489,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": 540,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": 447,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": 515,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": 610,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": 455,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": 56,
-          "status": "healthy"
         }
       ]
     },
@@ -2752,12 +4329,12 @@
       ]
     },
     {
-      "name": "Cotopaxi Sale",
+      "name": "Apple Refurbished",
       "status": "healthy",
-      "current_deals": 37,
+      "current_deals": 34,
       "median_7d": null,
       "delta_pct": null,
-      "last_ms": 7230,
+      "last_ms": 733,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
@@ -2835,12 +4412,178 @@
       ]
     },
     {
+      "name": "Do-It Tennis",
+      "status": "healthy",
+      "current_deals": 34,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 62502,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Poshmark Watchlist",
+      "status": "healthy",
+      "current_deals": 34,
+      "median_7d": 263,
+      "delta_pct": -87,
+      "last_ms": 29945,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": 817,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": 420,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": 233,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": 235,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": 467,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": 214,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": 238,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": 263,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": 262,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": 205,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": 283,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": 427,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": 312,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": 107,
+          "status": "healthy"
+        }
+      ]
+    },
+    {
       "name": "Evo Sale",
       "status": "healthy",
-      "current_deals": 37,
+      "current_deals": 33,
       "median_7d": 3,
-      "delta_pct": 1133,
-      "last_ms": 11707,
+      "delta_pct": 1000,
+      "last_ms": 3776,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
@@ -2918,12 +4661,510 @@
       ]
     },
     {
+      "name": "260 Sample Sale",
+      "status": "healthy",
+      "current_deals": 31,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1620,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
       "name": "Alo Yoga Men's Sale",
       "status": "healthy",
       "current_deals": 31,
       "median_7d": null,
       "delta_pct": null,
       "last_ms": 1190,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "eBay Watchlist",
+      "status": "healthy",
+      "current_deals": 31,
+      "median_7d": 489,
+      "delta_pct": -94,
+      "last_ms": 11345,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": 1234,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": 791,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": 508,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": 506,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": 758,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": 438,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": 501,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": 489,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": 540,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": 447,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": 515,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": 610,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": 455,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": 56,
+          "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "Sports Basement Sale",
+      "status": "healthy",
+      "current_deals": 31,
+      "median_7d": 3,
+      "delta_pct": 933,
+      "last_ms": 1403,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": 3,
+          "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "Brooks Running Men's Sale",
+      "status": "healthy",
+      "current_deals": 30,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 9048,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Away Travel Sale",
+      "status": "healthy",
+      "current_deals": 28,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 5266,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Everlane Men's Sale",
+      "status": "healthy",
+      "current_deals": 28,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 12222,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
@@ -3084,12 +5325,12 @@
       ]
     },
     {
-      "name": "Woot Deals",
+      "name": "Outerknown Men's Sale",
       "status": "healthy",
       "current_deals": 27,
-      "median_7d": 27,
-      "delta_pct": 0,
-      "last_ms": 14103,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 14724,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
@@ -3161,8 +5402,257 @@
         },
         {
           "date": "2026-12-16",
-          "deals": 27,
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Tennis Express Sale",
+      "status": "healthy",
+      "current_deals": 27,
+      "median_7d": 6,
+      "delta_pct": 350,
+      "last_ms": 6714,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": 119,
           "status": "healthy"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": 69,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": 45,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": 24,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": 10,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": 8,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": 31,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": 13,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": 6,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": 6,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": 8,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": 5,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": 8,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": 3,
+          "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "END. Clothing Men's Sale",
+      "status": "healthy",
+      "current_deals": 26,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 16964,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Mack Weldon Sale",
+      "status": "healthy",
+      "current_deals": 26,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1598,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
         }
       ]
     },
@@ -3250,6 +5740,1168 @@
       ]
     },
     {
+      "name": "Alex Mill Men's Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1811,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "All-Clad Factory Seconds",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 2563,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Allbirds Men's Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 2323,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Banana Republic Men's Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1959,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Beauty of Joseon",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 4118,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Bluesky Deals",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 3054,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Boy Smells",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1135,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Brooklinen Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1923,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "CALPAK Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 4913,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "COSRX & Anua Direct",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 3490,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Dermstore",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1597,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "DUER Men's Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 3431,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Fellow Products Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 927,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Great Jones Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 500,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
       "name": "Jomashop Deals",
       "status": "healthy",
       "current_deals": 25,
@@ -3333,12 +6985,1423 @@
       ]
     },
     {
+      "name": "KitchenAid Certified Refurbished",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 4527,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Marine Layer Last Call",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 905,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Medicube",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 11080,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Misen Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 908,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Monos Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 4086,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Naturium",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 794,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Nintendo Store Deals",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 161,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
       "name": "Olive Young Global",
       "status": "healthy",
       "current_deals": 25,
       "median_7d": null,
       "delta_pct": null,
-      "last_ms": 6175,
+      "last_ms": 6559,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Our Place Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 524,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Outdoor Research Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 5276,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Rothy's Archive & Final Few (Gifts)",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 12188,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Salt & Stone",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1242,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Sennheiser Outlet",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 4089,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "StyleKorean",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 2268,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Taylor Stitch Last Call",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 745,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "ThermoWorks Specials",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1075,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Topo Designs Sale",
+      "status": "healthy",
+      "current_deals": 25,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 4488,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Black Diamond Sale",
+      "status": "healthy",
+      "current_deals": 24,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 6159,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
@@ -3582,80 +8645,80 @@
       ]
     },
     {
-      "name": "Sports Basement Sale",
+      "name": "Nike Sale",
       "status": "healthy",
-      "current_deals": 19,
-      "median_7d": 3,
-      "delta_pct": 533,
-      "last_ms": 5225,
+      "current_deals": 18,
+      "median_7d": 62,
+      "delta_pct": -71,
+      "last_ms": 57968,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
       "series_14d": [
         {
           "date": "2026-11-30",
-          "deals": null,
-          "status": "missing"
+          "deals": 97,
+          "status": "healthy"
         },
         {
           "date": "2026-12-02",
-          "deals": null,
-          "status": "missing"
+          "deals": 81,
+          "status": "healthy"
         },
         {
           "date": "2026-12-03",
-          "deals": null,
-          "status": "missing"
+          "deals": 57,
+          "status": "healthy"
         },
         {
           "date": "2026-12-04",
-          "deals": null,
-          "status": "missing"
+          "deals": 49,
+          "status": "healthy"
         },
         {
           "date": "2026-12-06",
-          "deals": null,
-          "status": "missing"
+          "deals": 105,
+          "status": "healthy"
         },
         {
           "date": "2026-12-07",
-          "deals": null,
-          "status": "missing"
+          "deals": 61,
+          "status": "healthy"
         },
         {
           "date": "2026-12-08",
-          "deals": null,
-          "status": "missing"
+          "deals": 64,
+          "status": "healthy"
         },
         {
           "date": "2026-12-09",
-          "deals": null,
-          "status": "missing"
+          "deals": 99,
+          "status": "healthy"
         },
         {
           "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
+          "deals": 82,
+          "status": "healthy"
         },
         {
           "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
+          "deals": 62,
+          "status": "healthy"
         },
         {
           "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
+          "deals": 66,
+          "status": "healthy"
         },
         {
           "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
+          "deals": 46,
+          "status": "healthy"
         },
         {
           "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
+          "deals": 39,
+          "status": "healthy"
         },
         {
           "date": "2026-12-16",
@@ -3665,85 +8728,168 @@
       ]
     },
     {
-      "name": "GoBros Sale",
+      "name": "Cotopaxi Sale",
       "status": "healthy",
-      "current_deals": 16,
-      "median_7d": 2,
-      "delta_pct": 700,
-      "last_ms": 2962,
+      "current_deals": 17,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 3305,
       "silent_days": 0,
       "error_type": null,
       "last_error": null,
       "series_14d": [
         {
           "date": "2026-11-30",
-          "deals": 7,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-02",
-          "deals": 1,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-03",
-          "deals": 7,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-04",
-          "deals": 1,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-06",
-          "deals": 4,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-07",
-          "deals": 1,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-08",
-          "deals": 1,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-09",
-          "deals": 2,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-10",
-          "deals": 1,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-11",
-          "deals": 3,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-12",
-          "deals": 3,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-14",
-          "deals": 1,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-15",
-          "deals": 1,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
         },
         {
           "date": "2026-12-16",
-          "deals": 3,
-          "status": "healthy"
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Keychron Deals",
+      "status": "healthy",
+      "current_deals": 16,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 2574,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
         }
       ]
     },
@@ -3827,6 +8973,255 @@
           "date": "2026-12-16",
           "deals": 1,
           "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "Costco97",
+      "status": "healthy",
+      "current_deals": 15,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 807,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Soko Glam",
+      "status": "healthy",
+      "current_deals": 15,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1449,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Bose Refurbished",
+      "status": "healthy",
+      "current_deals": 14,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 2114,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
         }
       ]
     },
@@ -4080,6 +9475,421 @@
       ]
     },
     {
+      "name": "GoBros Sale",
+      "status": "healthy",
+      "current_deals": 12,
+      "median_7d": 2,
+      "delta_pct": 500,
+      "last_ms": 866,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": 7,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": 1,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": 7,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": 1,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": 4,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": 1,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": 1,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": 2,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": 1,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": 1,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": 1,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": 3,
+          "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "LEGO Deals",
+      "status": "healthy",
+      "current_deals": 12,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 3587,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Maxaroma",
+      "status": "healthy",
+      "current_deals": 12,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 1420,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Ooni Sale",
+      "status": "healthy",
+      "current_deals": 12,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 393,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Smithey Ironware Sale",
+      "status": "healthy",
+      "current_deals": 12,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 404,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
       "name": "ASICS Sale",
       "status": "healthy",
       "current_deals": 11,
@@ -4159,6 +9969,89 @@
           "date": "2026-12-16",
           "deals": 11,
           "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "Sonos Certified Refurbished",
+      "status": "healthy",
+      "current_deals": 10,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 416,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
         }
       ]
     },
@@ -4495,6 +10388,172 @@
       ]
     },
     {
+      "name": "PepperDeals",
+      "status": "healthy",
+      "current_deals": 7,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 263,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "name": "Smartwool Sale",
+      "status": "healthy",
+      "current_deals": 7,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 4188,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        }
+      ]
+    },
+    {
       "name": "Sweetwater Deals",
       "status": "healthy",
       "current_deals": 6,
@@ -4735,6 +10794,89 @@
           "date": "2026-12-15",
           "deals": 4,
           "status": "healthy"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": 3,
+          "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "Bonobos Sale",
+      "status": "healthy",
+      "current_deals": 3,
+      "median_7d": 3,
+      "delta_pct": 0,
+      "last_ms": 44850,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": 0,
+          "status": "error"
         },
         {
           "date": "2026-12-16",
@@ -5325,89 +11467,6 @@
       ]
     },
     {
-      "name": "Bonobos Sale",
-      "status": "healthy",
-      "current_deals": 2,
-      "median_7d": 3,
-      "delta_pct": -33,
-      "last_ms": 27821,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-11-30",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-02",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-03",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": 3,
-          "status": "healthy"
-        }
-      ]
-    },
-    {
       "name": "Darn Tough Sale",
       "status": "healthy",
       "current_deals": 1,
@@ -5487,6 +11546,89 @@
           "date": "2026-12-16",
           "deals": 1,
           "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "COS Men's Sale",
+      "status": "healthy",
+      "current_deals": 0,
+      "median_7d": null,
+      "delta_pct": null,
+      "last_ms": 16624,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-11-30",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-02",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
         }
       ]
     },
