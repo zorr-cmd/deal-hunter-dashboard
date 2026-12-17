@@ -238,7 +238,8 @@ function normalizeSizesList(arr) {
 
 function normalizeReportEntry(raw, fallbackId = "") {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const issue = sanitizeVoteText(raw.issue, 64);
+  const note = sanitizeVoteText(raw.note, 400);
+  const issue = sanitizeVoteText(raw.issue, 64) || (note ? "Other" : "");
   if (!issue) return null;
   const idRaw = typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : String(fallbackId || "").trim();
   const url = safeHref(raw.url);
@@ -253,7 +254,7 @@ function normalizeReportEntry(raw, fallbackId = "") {
     list_price: raw.list_price != null && raw.list_price !== "" && Number.isFinite(Number(raw.list_price)) ? Number(raw.list_price) : null,
     available_sizes: normalizeSizesList(raw.available_sizes),
     issue,
-    note: sanitizeVoteText(raw.note, 200),
+    note,
     at: typeof raw.at === "string" && raw.at.trim() ? raw.at.trim() : "",
   };
 }
@@ -1106,13 +1107,18 @@ function buildReportPanelHtml(dealId, reportRec) {
     return `<button type="button" class="reason-chip ${selected ? "is-selected is-report" : ""}" data-action="report-issue" data-id="${esc(dealId)}" data-issue="${esc(issue)}" aria-pressed="${selected}">${esc(issue)}</button>`;
   }).join("");
 
-  const controls = reportRec
-    ? `<div class="report-controls">
-        <input type="text" class="report-note-input" data-report-note-id="${esc(dealId)}" maxlength="200" placeholder="Optional note (Enter to save)..." value="${esc(reportRec.note || "")}" aria-label="Optional report note" />
-        <button type="button" class="report-inline-btn ${hidden ? "is-active" : ""}" data-action="hide" data-id="${esc(dealId)}" aria-pressed="${hidden}">${hidden ? "Hidden" : "Hide"}</button>
-        <button type="button" class="report-inline-btn is-clear" data-action="clear-report" data-id="${esc(dealId)}">Clear</button>
-      </div>`
+  const existingActions = reportRec
+    ? `<button type="button" class="report-inline-btn ${hidden ? "is-active" : ""}" data-action="hide" data-id="${esc(dealId)}" aria-pressed="${hidden}">${hidden ? "Hidden" : "Hide"}</button>
+       <button type="button" class="report-inline-btn is-clear" data-action="clear-report" data-id="${esc(dealId)}">Clear</button>`
     : "";
+
+  const controls = `<div class="report-controls">
+      <input type="text" class="report-note-input" data-report-note-id="${esc(dealId)}" maxlength="400" placeholder="Describe what's wrong (Enter to save)..." value="${esc(reportRec?.note || "")}" aria-label="Describe what is wrong with this listing" />
+      <div class="report-controls-actions">
+        <button type="button" class="report-inline-btn is-submit" data-action="submit-report-note" data-id="${esc(dealId)}">Save</button>
+        ${existingActions}
+      </div>
+    </div>`;
 
   return `<div class="report-chips" role="group" aria-label="Report scraper or listing issue">${chips}</div>${controls}`;
 }
@@ -1663,6 +1669,9 @@ function wireDrawerFeedback(deal) {
       setDealVoteReason(deal.id, actionBtn.dataset.reason || "");
     } else if (act === "report-issue") {
       setDealReport(deal.id, actionBtn.dataset.issue || "");
+    } else if (act === "submit-report-note") {
+      const inp = bar.querySelector(".report-note-input");
+      setDealReportNote(deal.id, inp ? inp.value : "");
     } else if (act === "clear-report") {
       clearDealReport(deal.id);
     } else if (act === "hide") {
@@ -1693,7 +1702,10 @@ function wireDrawerFeedback(deal) {
         reportNoteInput.blur();
       }
     });
-    reportNoteInput.addEventListener("blur", commitReportNote);
+    reportNoteInput.addEventListener("blur", (e) => {
+      if (e.relatedTarget && bar.contains(e.relatedTarget)) return;
+      commitReportNote();
+    });
   }
 }
 
@@ -2324,10 +2336,10 @@ function toggleReasonStrip(id) {
 }
 
 function buildReportEntry(deal, issue, prev = null, overrides = {}) {
-  const cleanIssue = sanitizeVoteText(issue || prev?.issue || "", 64);
   const note = overrides.note !== undefined
-    ? sanitizeVoteText(overrides.note, 200)
-    : sanitizeVoteText(prev?.note || "", 200);
+    ? sanitizeVoteText(overrides.note, 400)
+    : sanitizeVoteText(prev?.note || "", 400);
+  const cleanIssue = sanitizeVoteText(issue || prev?.issue || (note ? "Other" : ""), 64);
   const url = safeHref(deal?.url || prev?.url || "");
   const sizes = Array.isArray(deal?.available_sizes)
     ? normalizeSizesList(deal.available_sizes)
@@ -2346,6 +2358,18 @@ function buildReportEntry(deal, issue, prev = null, overrides = {}) {
     note,
     at: new Date().toISOString(),
   };
+}
+
+function getDraftReportNote(id) {
+  if (!id || typeof document === "undefined") return null;
+  const inputs = document.querySelectorAll(".report-note-input");
+  for (const inp of inputs) {
+    if (inp.dataset && inp.dataset.reportNoteId === id) {
+      const val = String(inp.value || "").trim();
+      if (val) return val;
+    }
+  }
+  return null;
 }
 
 function toggleReportPanel(id) {
@@ -2371,7 +2395,9 @@ function setDealReport(id, issue, opts = {}) {
   const { toastMsg = null, expand = true } = opts;
   const deal = state.dealById.get(id) || null;
   const prev = state.reports[id] || null;
-  const entry = buildReportEntry(deal || { id }, cleanIssue, prev);
+  const draftNote = opts.note !== undefined ? opts.note : getDraftReportNote(id);
+  const overrides = draftNote != null ? { note: draftNote } : {};
+  const entry = buildReportEntry(deal || { id }, cleanIssue, prev, overrides);
   if (!entry.id) entry.id = id;
   state.reports[id] = entry;
   if (expand) state.expandedReportIds.add(id);
@@ -2386,18 +2412,36 @@ function setDealReport(id, issue, opts = {}) {
 
 function setDealReportNote(id, rawNote) {
   if (!id) return;
-  const prev = state.reports[id];
-  if (!prev) return;
-  const cleanNote = sanitizeVoteText(rawNote, 200);
+  const prev = state.reports[id] || null;
+  const cleanNote = sanitizeVoteText(rawNote, 400);
+  if (!prev) {
+    if (!cleanNote) return;
+    const deal = state.dealById.get(id) || null;
+    const entry = buildReportEntry(deal || { id }, "Other", null, { note: cleanNote });
+    if (!entry.id) entry.id = id;
+    state.reports[id] = entry;
+    state.expandedReportIds.add(id);
+    persistReports();
+    mutateSharedState({ field: "report", id, entry });
+    showToast("Report saved");
+    applyFilters();
+    if (state.drawerId === id && deal) {
+      refreshDrawerFeedback(deal);
+    }
+    return;
+  }
   if (cleanNote === (prev.note || "")) return;
   const deal = state.dealById.get(id) || null;
-  const entry = buildReportEntry(deal || { id }, prev.issue, prev, { note: cleanNote });
+  const entry = buildReportEntry(deal || { id }, prev.issue || "Other", prev, { note: cleanNote });
   if (!entry.id) entry.id = id;
   state.reports[id] = entry;
   persistReports();
   mutateSharedState({ field: "report", id, entry });
   showToast(cleanNote ? "Report note saved" : "Report note cleared");
   updateHeaderCounts();
+  if (state.drawerId === id && deal) {
+    refreshDrawerFeedback(deal);
+  }
   if (state.filters.tab === "health") {
     renderHealthView();
   }
@@ -2748,6 +2792,11 @@ function wireEvents() {
       else if (act === "toggle-reasons") toggleReasonStrip(id);
       else if (act === "toggle-report") toggleReportPanel(id);
       else if (act === "report-issue") setDealReport(id, actionBtn.dataset.issue || "");
+      else if (act === "submit-report-note") {
+        const panel = actionBtn.closest(".report-panel");
+        const inp = panel ? panel.querySelector(".report-note-input") : null;
+        setDealReportNote(id, inp ? inp.value : "");
+      }
       else if (act === "clear-report") clearDealReport(id);
       return;
     }
@@ -2782,6 +2831,8 @@ function wireEvents() {
   const handleFeedFocusOut = (e) => {
     const noteInput = e.target.closest(".report-note-input");
     if (!noteInput) return;
+    const panel = noteInput.closest(".report-panel");
+    if (panel && e.relatedTarget && panel.contains(e.relatedTarget)) return;
     setDealReportNote(noteInput.dataset.reportNoteId || "", noteInput.value);
   };
 
