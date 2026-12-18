@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T18:52:29.246Z",
-  "date_pt": "Dec 18, 2026, 10:52 AM PT",
+  "generated_at": "2026-12-18T18:54:23.247Z",
+  "date_pt": "Dec 18, 2026, 10:54 AM PT",
   "summary": {
     "total_deals": 2500,
     "search_index_total": 10751,
@@ -8,7 +8,7 @@
     "pick_count": 65,
     "trending_count": 69,
     "giftable_count": 12,
-    "watchlist_hit_count": 0,
+    "watchlist_hit_count": 3,
     "catalog_count": 2371,
     "new_count": 526,
     "price_drop_count": 5,
@@ -886,7 +886,7 @@
       "observed_low": 149.95,
       "observed_high": 149.95,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false,
       "alt_offers": [
@@ -1327,7 +1327,7 @@
       "observed_low": 89.99,
       "observed_high": 89.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -3494,7 +3494,7 @@
       "observed_low": 44.99,
       "observed_high": 44.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -3598,7 +3598,7 @@
       "observed_low": 62.04,
       "observed_high": 62.04,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false,
       "alt_offers": [
@@ -4756,7 +4756,7 @@
       "observed_low": 169.99,
       "observed_high": 169.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -5172,7 +5172,7 @@
       "observed_low": 548.07,
       "observed_high": 548.07,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -5224,7 +5224,7 @@
       "observed_low": 550,
       "observed_high": 550,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -5640,7 +5640,7 @@
       "observed_low": 15,
       "observed_high": 15,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -6490,6 +6490,210 @@
       "is_watchlist_hit": false
     },
     {
+      "id": "dh_555b925bc9a6",
+      "kind": "catalog",
+      "title": "LEGO Pokémon Arcanine is on sale at Macy's for $65.99 (normally $109.99)",
+      "url": "https://www.macys.com/shop/product/lego-pokemon-arcanine-building-set-72160-1190-pieces?ID=26415626",
+      "image_url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:u3vrjw2x6cirefropafy3gu5/bafkreidel45wplhbfoxmqsacnpc2ybytsq3742ao6525flvey57sexhq74",
+      "price": 65.99,
+      "list_price": 109.99,
+      "discount_pct": 40,
+      "msrp_verified": true,
+      "unit_price": null,
+      "unit_label": null,
+      "pack_summary": null,
+      "score": null,
+      "grade": null,
+      "match_type": "Great value",
+      "category": "Toys & Collectibles",
+      "source": "Bluesky Deals",
+      "store": "Macy's",
+      "brand": "LEGO",
+      "reason": null,
+      "coupon_code": null,
+      "is_new": false,
+      "price_drop_pct": null,
+      "price_drop_from": null,
+      "posted_at": null,
+      "community": null,
+      "available_sizes": null,
+      "upvotes": null,
+      "is_gift_card": false,
+      "price_history": [
+        {
+          "date": "2026-12-17",
+          "price": 65.99
+        },
+        {
+          "date": "2026-12-18",
+          "price": 65.99
+        }
+      ],
+      "observed_low": 65.99,
+      "observed_high": 65.99,
+      "observation_count": 2,
+      "first_seen": "2026-12-17T00:16:40.000Z",
+      "is_observed_low": false,
+      "is_watchlist_hit": true,
+      "watchlist_matches": [
+        "lego pokemon arcanine",
+        "lego arcanine"
+      ]
+    },
+    {
+      "id": "dh_ad17fd79ab12",
+      "kind": "catalog",
+      "title": "Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation",
+      "url": "https://www.amazon.com/dp/B0FQFB8FMG",
+      "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61solmQSSlL._AC_UL500_.jpg",
+      "price": 149,
+      "list_price": 249,
+      "discount_pct": 40,
+      "msrp_verified": true,
+      "unit_price": null,
+      "unit_label": null,
+      "pack_summary": null,
+      "score": null,
+      "grade": null,
+      "match_type": "Great value",
+      "category": "Other",
+      "source": "Amazon",
+      "store": "Amazon",
+      "brand": "Apple",
+      "reason": null,
+      "coupon_code": null,
+      "is_new": false,
+      "price_drop_pct": null,
+      "price_drop_from": null,
+      "posted_at": null,
+      "community": null,
+      "available_sizes": null,
+      "upvotes": null,
+      "is_gift_card": false,
+      "price_history": [
+        {
+          "date": "2026-04-27",
+          "price": 199.99
+        },
+        {
+          "date": "2026-05-23",
+          "price": 199
+        },
+        {
+          "date": "2026-06-01",
+          "price": 199.99
+        },
+        {
+          "date": "2026-06-02",
+          "price": 199
+        },
+        {
+          "date": "2026-06-10",
+          "price": 179
+        },
+        {
+          "date": "2026-06-16",
+          "price": 179.99
+        },
+        {
+          "date": "2026-06-24",
+          "price": 179
+        },
+        {
+          "date": "2026-07-13",
+          "price": 199.99
+        },
+        {
+          "date": "2026-08-06",
+          "price": 189.99
+        },
+        {
+          "date": "2026-08-27",
+          "price": 199.99
+        },
+        {
+          "date": "2026-09-05",
+          "price": 199
+        },
+        {
+          "date": "2026-11-17",
+          "price": 179
+        },
+        {
+          "date": "2026-12-02",
+          "price": 189
+        },
+        {
+          "date": "2026-12-04",
+          "price": 199
+        },
+        {
+          "date": "2026-12-14",
+          "price": 149
+        },
+        {
+          "date": "2026-12-18",
+          "price": 149
+        }
+      ],
+      "observed_low": 149,
+      "observed_high": 199.99,
+      "observation_count": 16,
+      "first_seen": "2026-04-27T19:18:05.308Z",
+      "is_observed_low": true,
+      "is_watchlist_hit": true,
+      "watchlist_matches": [
+        "Apple AirPods Pro 3 Wireless Earbuds",
+        "airpods pro 3"
+      ]
+    },
+    {
+      "id": "dh_089e01dc076f",
+      "kind": "catalog",
+      "title": "Apple AirPods Pro 3",
+      "url": "https://www.walmart.com/ip/AirPods-Pro-3/17835006350",
+      "image_url": "https://i5.walmartimages.com/seo/AirPods-Pro-3_bbf7d96e-0ea2-4adc-93cc-f2aefe9c9fad.5094bad5696a875c3e764810e9670083.jpeg",
+      "price": 149,
+      "list_price": 249,
+      "discount_pct": 40,
+      "msrp_verified": true,
+      "unit_price": null,
+      "unit_label": null,
+      "pack_summary": null,
+      "score": null,
+      "grade": null,
+      "match_type": "Great value",
+      "category": "Other",
+      "source": "Walmart Rollbacks",
+      "store": "Walmart",
+      "brand": "Apple",
+      "reason": null,
+      "coupon_code": null,
+      "is_new": false,
+      "price_drop_pct": null,
+      "price_drop_from": null,
+      "posted_at": null,
+      "community": null,
+      "available_sizes": null,
+      "upvotes": null,
+      "is_gift_card": false,
+      "price_history": [
+        {
+          "date": "2026-12-18",
+          "price": 149
+        }
+      ],
+      "observed_low": 149,
+      "observed_high": 149,
+      "observation_count": 1,
+      "first_seen": "2026-12-16T04:44:38.461Z",
+      "is_observed_low": false,
+      "is_watchlist_hit": true,
+      "watchlist_matches": [
+        "airpods pro 3"
+      ]
+    },
+    {
       "id": "dh_1abb7390ecb8",
       "kind": "catalog",
       "title": "STAR WARS Zero Company™",
@@ -7205,7 +7409,7 @@
       "observed_low": 14,
       "observed_high": 14,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -7424,7 +7628,7 @@
       "observed_low": 14.99,
       "observed_high": 14.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -7467,7 +7671,7 @@
       "observed_low": 15,
       "observed_high": 15,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -7641,7 +7845,7 @@
       "observed_low": 16,
       "observed_high": 16,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -7686,7 +7890,7 @@
       "observed_low": 16,
       "observed_high": 16,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -7729,7 +7933,7 @@
       "observed_low": 16,
       "observed_high": 16,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -7952,7 +8156,7 @@
       "observed_low": 18,
       "observed_high": 18,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -8083,7 +8287,7 @@
       "observed_low": 19,
       "observed_high": 19,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -8527,7 +8731,7 @@
       "observed_low": 25,
       "observed_high": 25,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -8574,7 +8778,7 @@
       "observed_low": 25,
       "observed_high": 25,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -8756,7 +8960,7 @@
       "observed_low": 26,
       "observed_high": 26,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -8803,7 +9007,7 @@
       "observed_low": 26,
       "observed_high": 26,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9026,7 +9230,7 @@
       "observed_low": 28,
       "observed_high": 28,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9073,7 +9277,7 @@
       "observed_low": 28,
       "observed_high": 28,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9120,7 +9324,7 @@
       "observed_low": 28,
       "observed_high": 28,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9431,7 +9635,7 @@
       "observed_low": 29.99,
       "observed_high": 29.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9474,7 +9678,7 @@
       "observed_low": 29.99,
       "observed_high": 29.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9517,7 +9721,7 @@
       "observed_low": 29.99,
       "observed_high": 29.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9560,7 +9764,7 @@
       "observed_low": 29.99,
       "observed_high": 29.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9650,7 +9854,7 @@
       "observed_low": 30,
       "observed_high": 30,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -9876,7 +10080,7 @@
       "observed_low": 31,
       "observed_high": 31,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -10011,7 +10215,7 @@
       "observed_low": 32,
       "observed_high": 32,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -10058,7 +10262,7 @@
       "observed_low": 32,
       "observed_high": 32,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -10105,7 +10309,7 @@
       "observed_low": 32,
       "observed_high": 32,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -10423,7 +10627,7 @@
       "observed_low": 34.5,
       "observed_high": 34.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -10875,7 +11079,7 @@
       "observed_low": 37,
       "observed_high": 37,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -11051,7 +11255,7 @@
       "observed_low": 39.5,
       "observed_high": 39.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -11184,7 +11388,7 @@
       "observed_low": 39.99,
       "observed_high": 39.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -11270,7 +11474,7 @@
       "observed_low": 39.99,
       "observed_high": 39.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -11762,7 +11966,7 @@
       "observed_low": 44.5,
       "observed_high": 44.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -12389,7 +12593,7 @@
       "observed_low": 49.5,
       "observed_high": 49.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -12434,7 +12638,7 @@
       "observed_low": 49.5,
       "observed_high": 49.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -12567,7 +12771,7 @@
       "observed_low": 49.99,
       "observed_high": 49.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -13235,7 +13439,7 @@
       "observed_low": 59.99,
       "observed_high": 59.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -13409,7 +13613,7 @@
       "observed_low": 64.99,
       "observed_high": 64.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -13632,7 +13836,7 @@
       "observed_low": 69.5,
       "observed_high": 69.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -13677,7 +13881,7 @@
       "observed_low": 69.5,
       "observed_high": 69.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -13720,7 +13924,7 @@
       "observed_low": 69.99,
       "observed_high": 69.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -13763,7 +13967,7 @@
       "observed_low": 69.99,
       "observed_high": 69.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -14030,7 +14234,7 @@
       "observed_low": 74.5,
       "observed_high": 74.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -14075,7 +14279,7 @@
       "observed_low": 74.5,
       "observed_high": 74.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -14120,7 +14324,7 @@
       "observed_low": 74.5,
       "observed_high": 74.5,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -14208,7 +14412,7 @@
       "observed_low": 74.99,
       "observed_high": 74.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -14702,7 +14906,7 @@
       "observed_low": 79.99,
       "observed_high": 79.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -14745,7 +14949,7 @@
       "observed_low": 79.99,
       "observed_high": 79.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -15056,7 +15260,7 @@
       "observed_low": 89.99,
       "observed_high": 89.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -15144,7 +15348,7 @@
       "observed_low": 94.99,
       "observed_high": 94.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -15232,7 +15436,7 @@
       "observed_low": 99.99,
       "observed_high": 99.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -15539,7 +15743,7 @@
       "observed_low": 115,
       "observed_high": 115,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16030,7 +16234,7 @@
       "observed_low": 139.99,
       "observed_high": 139.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16073,7 +16277,7 @@
       "observed_low": 144.99,
       "observed_high": 144.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16161,7 +16365,7 @@
       "observed_low": 149.99,
       "observed_high": 149.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16204,7 +16408,7 @@
       "observed_low": 149.99,
       "observed_high": 149.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16247,7 +16451,7 @@
       "observed_low": 151,
       "observed_high": 151,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16335,7 +16539,7 @@
       "observed_low": 162,
       "observed_high": 162,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16378,7 +16582,7 @@
       "observed_low": 162,
       "observed_high": 162,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16552,7 +16756,7 @@
       "observed_low": 169.99,
       "observed_high": 169.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16595,7 +16799,7 @@
       "observed_low": 179.99,
       "observed_high": 179.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16638,7 +16842,7 @@
       "observed_low": 179.99,
       "observed_high": 179.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16726,7 +16930,7 @@
       "observed_low": 189.99,
       "observed_high": 189.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -16814,7 +17018,7 @@
       "observed_low": 193,
       "observed_high": 193,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -17037,7 +17241,7 @@
       "observed_low": 199.99,
       "observed_high": 199.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -17747,7 +17951,7 @@
       "observed_low": 322,
       "observed_high": 322,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -17790,7 +17994,7 @@
       "observed_low": 322,
       "observed_high": 322,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -17876,7 +18080,7 @@
       "observed_low": 347,
       "observed_high": 347,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -18007,7 +18211,7 @@
       "observed_low": 362,
       "observed_high": 362,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -18181,7 +18385,7 @@
       "observed_low": 402,
       "observed_high": 402,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -18722,7 +18926,7 @@
       "observed_low": 499.99,
       "observed_high": 499.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -18851,7 +19055,7 @@
       "observed_low": 742,
       "observed_high": 742,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -18894,7 +19098,7 @@
       "observed_low": 1002,
       "observed_high": 1002,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -18937,7 +19141,7 @@
       "observed_low": 1077,
       "observed_high": 1077,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -19023,7 +19227,7 @@
       "observed_low": 1112,
       "observed_high": 1112,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -19066,7 +19270,7 @@
       "observed_low": 1112,
       "observed_high": 1112,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -19152,7 +19356,7 @@
       "observed_low": 6.62,
       "observed_high": 6.62,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -19240,7 +19444,7 @@
       "observed_low": 18,
       "observed_high": 18,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -20258,7 +20462,7 @@
       "observed_low": 16,
       "observed_high": 16,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -20569,7 +20773,7 @@
       "observed_low": 119,
       "observed_high": 119,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -20612,7 +20816,7 @@
       "observed_low": 119,
       "observed_high": 119,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -83640,7 +83844,7 @@
       "observed_low": 39.97,
       "observed_high": 39.97,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -83900,7 +84104,7 @@
       "observed_low": 59.99,
       "observed_high": 59.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -84568,7 +84772,7 @@
       "observed_low": 129,
       "observed_high": 129,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -85100,7 +85304,7 @@
       "observed_low": 409.99,
       "observed_high": 409.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -88364,7 +88568,7 @@
       "observed_low": 23.99,
       "observed_high": 23.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -88716,7 +88920,7 @@
       "observed_low": 41.99,
       "observed_high": 41.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -88937,7 +89141,7 @@
       "observed_low": 47.99,
       "observed_high": 47.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -88980,7 +89184,7 @@
       "observed_low": 47.99,
       "observed_high": 47.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -90397,7 +90601,7 @@
       "observed_low": 95.99,
       "observed_high": 95.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -92210,7 +92414,7 @@
       "observed_low": 59.99,
       "observed_high": 59.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -94307,7 +94511,7 @@
       "observed_low": 80.99,
       "observed_high": 80.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -95876,7 +96080,7 @@
       "observed_low": 25,
       "observed_high": 25,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -96438,7 +96642,7 @@
       "observed_low": 62.9,
       "observed_high": 62.9,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -97841,7 +98045,7 @@
       "observed_low": 28.99,
       "observed_high": 28.99,
       "observation_count": 1,
-      "first_seen": "2026-12-18T18:52:29.246Z",
+      "first_seen": "2026-12-18T18:54:23.247Z",
       "is_observed_low": false,
       "is_watchlist_hit": false
     },
@@ -111595,53 +111799,6 @@
       "is_watchlist_hit": false
     },
     {
-      "id": "dh_555b925bc9a6",
-      "kind": "catalog",
-      "title": "LEGO Pokémon Arcanine is on sale at Macy's for $65.99 (normally $109.99)",
-      "url": "https://www.macys.com/shop/product/lego-pokemon-arcanine-building-set-72160-1190-pieces?ID=26415626",
-      "image_url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:u3vrjw2x6cirefropafy3gu5/bafkreidel45wplhbfoxmqsacnpc2ybytsq3742ao6525flvey57sexhq74",
-      "price": 65.99,
-      "list_price": 109.99,
-      "discount_pct": 40,
-      "msrp_verified": true,
-      "unit_price": null,
-      "unit_label": null,
-      "pack_summary": null,
-      "score": null,
-      "grade": null,
-      "match_type": "Great value",
-      "category": "Toys & Collectibles",
-      "source": "Bluesky Deals",
-      "store": "Macy's",
-      "brand": "LEGO",
-      "reason": null,
-      "coupon_code": null,
-      "is_new": false,
-      "price_drop_pct": null,
-      "price_drop_from": null,
-      "posted_at": null,
-      "community": null,
-      "available_sizes": null,
-      "upvotes": null,
-      "is_gift_card": false,
-      "price_history": [
-        {
-          "date": "2026-12-17",
-          "price": 65.99
-        },
-        {
-          "date": "2026-12-18",
-          "price": 65.99
-        }
-      ],
-      "observed_low": 65.99,
-      "observed_high": 65.99,
-      "observation_count": 2,
-      "first_seen": "2026-12-17T00:16:40.000Z",
-      "is_observed_low": false,
-      "is_watchlist_hit": false
-    },
-    {
       "id": "dh_41105768feca",
       "kind": "catalog",
       "title": "Medicube Zero Line Full Set",
@@ -114539,100 +114696,6 @@
       "observation_count": 4,
       "first_seen": "2026-09-04T16:18:31.957Z",
       "is_observed_low": true,
-      "is_watchlist_hit": false
-    },
-    {
-      "id": "dh_9f9d92bb3d92",
-      "kind": "catalog",
-      "title": "F50 Tunit Mega Consortium Shoes",
-      "url": "https://www.adidas.com/us/f50-tunit-mega-consortium-shoes/KJ1554.html",
-      "image_url": "https://assets.adidas.com/images/w_800,h_800,f_auto,q_auto:sensitive/a66bbc5d463c496cbb07d8fee69d781b_9366/f50-tunit-mega-consortium-shoes.jpg",
-      "price": 108,
-      "list_price": 180,
-      "discount_pct": 40,
-      "msrp_verified": true,
-      "unit_price": null,
-      "unit_label": null,
-      "pack_summary": null,
-      "score": null,
-      "grade": null,
-      "match_type": "Great value",
-      "category": "Clothing & Apparel",
-      "source": "Adidas Sale",
-      "store": "Adidas",
-      "brand": "Adidas",
-      "reason": null,
-      "coupon_code": null,
-      "is_new": false,
-      "price_drop_pct": null,
-      "price_drop_from": null,
-      "posted_at": null,
-      "community": null,
-      "available_sizes": [
-        "10",
-        "10.5",
-        "11"
-      ],
-      "upvotes": null,
-      "is_gift_card": false,
-      "price_history": [
-        {
-          "date": "2026-12-18",
-          "price": 108
-        }
-      ],
-      "observed_low": 108,
-      "observed_high": 108,
-      "observation_count": 1,
-      "first_seen": "2026-12-16T04:41:55.071Z",
-      "is_observed_low": false,
-      "is_watchlist_hit": false
-    },
-    {
-      "id": "dh_7fe3b0c40ef6",
-      "kind": "catalog",
-      "title": "Arc'teryx Vertex Speed Low Shoe (Stratus/Carotene)",
-      "url": "https://outlet.arcteryx.com/us/en/shop/mens/vertex-speed-low-shoe-9715?colour=17245",
-      "image_url": "https://images.arcteryx.com/details/1350x1710/S26-X000009715-Vertex-Speed-Low-Shoe-Stratus-Carotene-Profile.jpg",
-      "price": 108,
-      "list_price": 180,
-      "discount_pct": 40,
-      "msrp_verified": true,
-      "unit_price": null,
-      "unit_label": null,
-      "pack_summary": null,
-      "score": null,
-      "grade": null,
-      "match_type": "Great value",
-      "category": "Clothing & Apparel",
-      "source": "Arc'teryx Outlet",
-      "store": "Arc'teryx Outlet",
-      "brand": "Arc'teryx",
-      "reason": null,
-      "coupon_code": null,
-      "is_new": false,
-      "price_drop_pct": null,
-      "price_drop_from": null,
-      "posted_at": null,
-      "community": null,
-      "available_sizes": [
-        "11",
-        "10",
-        "10.5"
-      ],
-      "upvotes": null,
-      "is_gift_card": false,
-      "price_history": [
-        {
-          "date": "2026-12-18",
-          "price": 108
-        }
-      ],
-      "observed_low": 108,
-      "observed_high": 108,
-      "observation_count": 1,
-      "first_seen": "2026-12-16T19:36:15.536Z",
-      "is_observed_low": false,
       "is_watchlist_hit": false
     }
   ]
