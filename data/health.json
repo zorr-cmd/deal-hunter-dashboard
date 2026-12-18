@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T18:30:15.278Z",
-  "date_pt": "Dec 18, 2026, 10:30 AM PT",
+  "generated_at": "2026-12-18T18:52:29.246Z",
+  "date_pt": "Dec 18, 2026, 10:52 AM PT",
   "summary": {
     "sources_total": 166,
-    "sources_healthy": 164,
-    "sources_warn": 0,
-    "sources_error": 2,
+    "sources_healthy": 165,
+    "sources_warn": 1,
+    "sources_error": 0,
     "sources_disabled": 0,
     "last_duration_sec": 919,
     "last_deals_scraped": 2819,
@@ -14,14 +14,14 @@
   "scrapers": [
     {
       "name": "Amazon",
-      "status": "error",
+      "status": "warn",
       "current_deals": 0,
-      "median_7d": 47,
+      "median_7d": 29,
       "delta_pct": -100,
-      "last_ms": 10,
+      "last_ms": 19,
       "silent_days": 1,
-      "error_type": "error",
-      "last_error": "amazon-deals.json is 25.4h old (max 24h) - standalone scraper hasn't run recently",
+      "error_type": null,
+      "last_error": null,
       "series_14d": [
         {
           "date": "2026-12-03",
@@ -91,90 +91,7 @@
         {
           "date": "2026-12-18",
           "deals": 0,
-          "status": "error"
-        }
-      ]
-    },
-    {
-      "name": "MR PORTER Sale",
-      "status": "error",
-      "current_deals": 0,
-      "median_7d": null,
-      "delta_pct": null,
-      "last_ms": 50730,
-      "silent_days": 2,
-      "error_type": "error",
-      "last_error": "Bot interstitial detected on https://www.mrporter.com/en-us/mens/sale/clothing?facet=ads_f10515_ntk_cs%253A%2522M%2522...",
-      "series_14d": [
-        {
-          "date": "2026-12-03",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-17",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-18",
-          "deals": 0,
-          "status": "error"
+          "status": "warn"
         }
       ]
     },
@@ -13550,7 +13467,7 @@
       "last_ms": 923,
       "silent_days": 0,
       "error_type": null,
-      "last_error": "0 new deals despite 14 cached entries - scraper likely broken (selectors changed, anti-bot block, or returning...",
+      "last_error": null,
       "series_14d": [
         {
           "date": "2026-12-03",
@@ -13633,7 +13550,7 @@
       "last_ms": 278,
       "silent_days": 0,
       "error_type": null,
-      "last_error": "0 new deals despite 53 cached entries - scraper likely broken (selectors changed, anti-bot block, or returning...",
+      "last_error": null,
       "series_14d": [
         {
           "date": "2026-12-03",
@@ -13699,6 +13616,89 @@
           "date": "2026-12-17",
           "deals": 0,
           "status": "warn"
+        },
+        {
+          "date": "2026-12-18",
+          "deals": 0,
+          "status": "warn"
+        }
+      ]
+    },
+    {
+      "name": "MR PORTER Sale",
+      "status": "healthy",
+      "current_deals": 0,
+      "median_7d": 0,
+      "delta_pct": null,
+      "last_ms": 33290,
+      "silent_days": 2,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-17",
+          "deals": 0,
+          "status": "error"
         },
         {
           "date": "2026-12-18",
@@ -13928,7 +13928,7 @@
       "scraped": 2819,
       "matched": 81,
       "emailed": 85,
-      "healthy_scrapers": 164,
+      "healthy_scrapers": 166,
       "total_scrapers": 166,
       "api_errors": 0
     }
