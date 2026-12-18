@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-18T18:55:15.955Z",
+  "generated_at": "2026-12-18T18:55:58.714Z",
   "date_pt": "Dec 18, 2026, 10:55 AM PT",
   "summary": {
     "sources_total": 166,
-    "sources_healthy": 165,
-    "sources_warn": 1,
+    "sources_healthy": 166,
+    "sources_warn": 0,
     "sources_error": 0,
     "sources_disabled": 0,
     "last_duration_sec": 919,
@@ -12,89 +12,6 @@
     "last_deals_matched": 68
   },
   "scrapers": [
-    {
-      "name": "Amazon",
-      "status": "warn",
-      "current_deals": 14,
-      "median_7d": 29,
-      "delta_pct": -51,
-      "last_ms": 19,
-      "silent_days": 0,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-12-03",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": 52,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": 24,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": 111,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": 47,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": 63,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": 57,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": 0,
-          "status": "error"
-        },
-        {
-          "date": "2026-12-17",
-          "deals": 10,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-18",
-          "deals": 0,
-          "status": "warn"
-        }
-      ]
-    },
     {
       "name": "Running Warehouse",
       "status": "healthy",
@@ -589,6 +506,89 @@
         {
           "date": "2026-12-18",
           "deals": 99,
+          "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "MR PORTER Sale",
+      "status": "healthy",
+      "current_deals": 90,
+      "median_7d": 90,
+      "delta_pct": 0,
+      "last_ms": 33290,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-12-03",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-17",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-18",
+          "deals": 90,
           "status": "healthy"
         }
       ]
@@ -1502,6 +1502,89 @@
         {
           "date": "2026-12-18",
           "deals": 15,
+          "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "Amazon",
+      "status": "healthy",
+      "current_deals": 14,
+      "median_7d": 52,
+      "delta_pct": -73,
+      "last_ms": 19,
+      "silent_days": 0,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-12-03",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-04",
+          "deals": 52,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-06",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-07",
+          "deals": 24,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-08",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-09",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-10",
+          "deals": 111,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": 47,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": 63,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": 57,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": 0,
+          "status": "error"
+        },
+        {
+          "date": "2026-12-17",
+          "deals": 10,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-18",
+          "deals": 81,
           "status": "healthy"
         }
       ]
@@ -13616,89 +13699,6 @@
           "date": "2026-12-17",
           "deals": 0,
           "status": "warn"
-        },
-        {
-          "date": "2026-12-18",
-          "deals": 0,
-          "status": "warn"
-        }
-      ]
-    },
-    {
-      "name": "MR PORTER Sale",
-      "status": "healthy",
-      "current_deals": 0,
-      "median_7d": 0,
-      "delta_pct": null,
-      "last_ms": 33290,
-      "silent_days": 2,
-      "error_type": null,
-      "last_error": null,
-      "series_14d": [
-        {
-          "date": "2026-12-03",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-04",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-06",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-07",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-08",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-09",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-17",
-          "deals": 0,
-          "status": "error"
         },
         {
           "date": "2026-12-18",
