@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T18:54:23.247Z",
-  "date_pt": "Dec 18, 2026, 10:54 AM PT",
+  "generated_at": "2026-12-18T18:55:15.955Z",
+  "date_pt": "Dec 18, 2026, 10:55 AM PT",
   "summary": {
     "sources_total": 166,
     "sources_healthy": 165,
@@ -15,11 +15,11 @@
     {
       "name": "Amazon",
       "status": "warn",
-      "current_deals": 0,
+      "current_deals": 14,
       "median_7d": 29,
-      "delta_pct": -100,
+      "delta_pct": -51,
       "last_ms": 19,
-      "silent_days": 1,
+      "silent_days": 0,
       "error_type": null,
       "last_error": null,
       "series_14d": [
