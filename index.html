@@ -9,17 +9,111 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
-  <header class="header">
-    <div class="header-left">
+  <header class="header" id="site-header">
+    <div class="header-top">
       <h1 class="wordmark">Deal Hunter</h1>
       <div class="search-field">
         <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm4.5-1.5L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
         </svg>
-        <input id="search-input" type="search" placeholder="Search brand, item, or store" autocomplete="off" aria-label="Search deals" />
+        <input id="search-input" type="search" placeholder='Search deals, stores, or "lego <70"' autocomplete="off" aria-label="Search deals" />
+      </div>
+      <div class="header-pin-actions">
+        <div class="popover-anchor deal-only-control">
+          <button type="button" id="filters-btn" class="control-btn" aria-expanded="false" aria-controls="filters-popover">
+            Filters<span id="filters-count" class="count-inline hidden"></span>
+          </button>
+          <div id="filters-popover" class="popover hidden" role="dialog" aria-label="Deal filters">
+            <div class="pop-row">
+              <label for="category-select">Category</label>
+              <select id="category-select" class="pop-select">
+                <option value="all">All categories</option>
+              </select>
+            </div>
+            <div class="pop-row">
+              <label for="store-select">Store</label>
+              <select id="store-select" class="pop-select">
+                <option value="all">All stores</option>
+              </select>
+            </div>
+            <div class="pop-row">
+              <label for="min-discount-select">Min % off</label>
+              <select id="min-discount-select" class="pop-select">
+                <option value="0">Any</option>
+                <option value="25">25%+</option>
+                <option value="40">40%+</option>
+                <option value="50">50%+</option>
+              </select>
+            </div>
+            <div class="pop-row">
+              <label for="max-price-select">Max price</label>
+              <select id="max-price-select" class="pop-select">
+                <option value="0">Any</option>
+                <option value="25">Under $25</option>
+                <option value="50">Under $50</option>
+                <option value="100">Under $100</option>
+                <option value="250">Under $250</option>
+              </select>
+            </div>
+            <div class="pop-row">
+              <label for="sort-select">Sort by</label>
+              <select id="sort-select" class="pop-select">
+                <option value="match">Best match</option>
+                <option value="upvotes">Most upvoted</option>
+                <option value="discount">Biggest discount</option>
+                <option value="price_asc">Lowest price</option>
+                <option value="unit_asc">Best unit price</option>
+                <option value="newest">Newest</option>
+              </select>
+            </div>
+            <div class="pop-row">
+              <label for="rating-select">Rating</label>
+              <select id="rating-select" class="pop-select">
+                <option value="all">All ratings</option>
+                <option value="up">Thumbs up</option>
+                <option value="down">Thumbs down</option>
+                <option value="reported">Reported</option>
+                <option value="unrated">Unrated</option>
+              </select>
+            </div>
+            <div class="pop-divider"></div>
+            <label class="pop-check">
+              <input type="checkbox" id="filter-verified-msrp" />
+              <span>Verified MSRP only</span>
+            </label>
+            <label class="pop-check">
+              <input type="checkbox" id="filter-community" />
+              <span>Has community reviews</span>
+            </label>
+            <label class="pop-check">
+              <input type="checkbox" id="filter-giftable" />
+              <span>Giftable only</span>
+            </label>
+            <label class="pop-check">
+              <input type="checkbox" id="filter-hide-downvoted" />
+              <span>Hide thumbs down (<span id="downvoted-count">0</span>)</span>
+            </label>
+            <label class="pop-check">
+              <input type="checkbox" id="filter-hide-reported" />
+              <span>Hide reported (<span id="reported-count">0</span>)</span>
+            </label>
+            <label class="pop-check">
+              <input type="checkbox" id="filter-show-hidden" />
+              <span>Show hidden (<span id="hidden-count">0</span>)</span>
+            </label>
+            <div class="pop-footer">
+              <button type="button" id="reset-filters-btn" class="text-btn">Clear all</button>
+              <button type="button" id="close-filters-btn" class="solid-btn">Done</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="saved-btn" class="control-btn" aria-pressed="false">
+          Saved<span id="saved-count" class="count-inline hidden"></span>
+        </button>
       </div>
     </div>
 
@@ -42,108 +136,15 @@
         </button>
       </div>
 
-      <button type="button" id="drops-only-btn" class="control-btn" aria-pressed="false" title="Show only deals with a recent price drop">
+      <button type="button" id="drops-only-btn" class="control-btn deal-only-control" aria-pressed="false" title="Show only deals with a recent price drop">
         Price drops<span id="drops-count" class="count-inline hidden"></span>
       </button>
 
-      <button type="button" id="unseen-only-btn" class="control-btn" aria-pressed="false" title="Show only deals you have not opened or saved yet">
+      <button type="button" id="unseen-only-btn" class="control-btn deal-only-control" aria-pressed="false" title="Show only deals you have not opened or saved yet">
         Not seen<span id="unseen-count" class="count-inline hidden"></span>
       </button>
 
-      <div class="popover-anchor">
-        <button type="button" id="filters-btn" class="control-btn" aria-expanded="false" aria-controls="filters-popover">
-          Filters<span id="filters-count" class="count-inline hidden"></span>
-        </button>
-        <div id="filters-popover" class="popover hidden" role="dialog" aria-label="Deal filters">
-          <div class="pop-row">
-            <label for="category-select">Category</label>
-            <select id="category-select" class="pop-select">
-              <option value="all">All categories</option>
-            </select>
-          </div>
-          <div class="pop-row">
-            <label for="store-select">Store</label>
-            <select id="store-select" class="pop-select">
-              <option value="all">All stores</option>
-            </select>
-          </div>
-          <div class="pop-row">
-            <label for="min-discount-select">Min % off</label>
-            <select id="min-discount-select" class="pop-select">
-              <option value="0">Any</option>
-              <option value="25">25%+</option>
-              <option value="40">40%+</option>
-              <option value="50">50%+</option>
-            </select>
-          </div>
-          <div class="pop-row">
-            <label for="max-price-select">Max price</label>
-            <select id="max-price-select" class="pop-select">
-              <option value="0">Any</option>
-              <option value="25">Under $25</option>
-              <option value="50">Under $50</option>
-              <option value="100">Under $100</option>
-              <option value="250">Under $250</option>
-            </select>
-          </div>
-          <div class="pop-row">
-            <label for="sort-select">Sort by</label>
-            <select id="sort-select" class="pop-select">
-              <option value="match">Best match</option>
-              <option value="upvotes">Most upvoted</option>
-              <option value="discount">Biggest discount</option>
-              <option value="price_asc">Lowest price</option>
-              <option value="unit_asc">Best unit price</option>
-              <option value="newest">Newest</option>
-            </select>
-          </div>
-          <div class="pop-row">
-            <label for="rating-select">Rating</label>
-            <select id="rating-select" class="pop-select">
-              <option value="all">All ratings</option>
-              <option value="up">Thumbs up</option>
-              <option value="down">Thumbs down</option>
-              <option value="reported">Reported</option>
-              <option value="unrated">Unrated</option>
-            </select>
-          </div>
-          <div class="pop-divider"></div>
-          <label class="pop-check">
-            <input type="checkbox" id="filter-verified-msrp" />
-            <span>Verified MSRP only</span>
-          </label>
-          <label class="pop-check">
-            <input type="checkbox" id="filter-community" />
-            <span>Has community reviews</span>
-          </label>
-          <label class="pop-check">
-            <input type="checkbox" id="filter-giftable" />
-            <span>Giftable only</span>
-          </label>
-          <label class="pop-check">
-            <input type="checkbox" id="filter-hide-downvoted" />
-            <span>Hide thumbs down (<span id="downvoted-count">0</span>)</span>
-          </label>
-          <label class="pop-check">
-            <input type="checkbox" id="filter-hide-reported" />
-            <span>Hide reported (<span id="reported-count">0</span>)</span>
-          </label>
-          <label class="pop-check">
-            <input type="checkbox" id="filter-show-hidden" />
-            <span>Show hidden (<span id="hidden-count">0</span>)</span>
-          </label>
-          <div class="pop-footer">
-            <button type="button" id="reset-filters-btn" class="text-btn">Clear all</button>
-            <button type="button" id="close-filters-btn" class="solid-btn">Done</button>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" id="saved-btn" class="control-btn" aria-pressed="false">
-        Saved<span id="saved-count" class="count-inline hidden"></span>
-      </button>
-
-      <div class="segmented" id="layout-toggle" role="group" aria-label="Layout mode">
+      <div class="segmented deal-only-control" id="layout-toggle" role="group" aria-label="Layout mode">
         <button type="button" class="seg-item active" data-layout="grid">Grid</button>
         <button type="button" class="seg-item" data-layout="list">List</button>
       </div>
@@ -152,6 +153,18 @@
 
   <main class="workspace">
     <section id="deals-panel" class="feed-pane" aria-label="Deals feed">
+      <div id="watchlist-bar" class="watchlist-bar hidden" aria-label="Watchlist alert radar">
+        <div class="watchlist-head">
+          <span class="watchlist-title">Watchlist</span>
+          <form id="watchlist-form" class="watchlist-form" autocomplete="off">
+            <input id="watchlist-query-input" type="text" class="watchlist-input" maxlength="80" placeholder="Add watch item, e.g. LEGO Arcanine" aria-label="Watchlist keyword" />
+            <input id="watchlist-price-input" type="number" class="watchlist-price-input" min="1" max="50000" step="1" placeholder="Max $ (opt)" aria-label="Optional max price in dollars" />
+            <button type="submit" class="solid-btn watchlist-add-btn">Watch</button>
+          </form>
+        </div>
+        <div id="watchlist-pills" class="watchlist-pills hidden"></div>
+      </div>
+
       <div class="feed-meta">
         <div class="feed-meta-left">
           <span id="result-summary">Loading deals...</span>
@@ -159,19 +172,47 @@
           <button type="button" id="inline-reset-btn" class="text-btn hidden">Reset filters</button>
         </div>
         <div class="feed-meta-right">
+          <div id="saved-gifts-toggle" class="segmented segmented-sm hidden" role="group" aria-label="Filter saved deals">
+            <button type="button" class="seg-item active" data-saved-filter="all">All saved</button>
+            <button type="button" class="seg-item" data-saved-filter="gifts">Gifts</button>
+          </div>
           <button type="button" id="gifts-only-btn" class="feedback-status-btn hidden" aria-pressed="false" title="Show only giftable deals for family and friends"></button>
           <button type="button" id="feedback-status-btn" class="feedback-status-btn hidden" title="Filter rated deals"></button>
-          <button type="button" id="copy-saved-btn" class="text-btn hidden">Copy saved links</button>
+          <button type="button" id="copy-saved-btn" class="text-btn hidden">Copy shortlist</button>
         </div>
       </div>
+
+      <div id="gift-subbar" class="gift-subbar hidden" aria-label="Gift finder filters">
+        <div class="gift-pill-group" id="gift-audience-group" role="group" aria-label="Gift recipient">
+          <button type="button" class="gift-pill is-active" data-audience="all">All</button>
+          <button type="button" class="gift-pill" data-audience="Partner">Partner</button>
+          <button type="button" class="gift-pill" data-audience="Family & Home">Family &amp; Home</button>
+          <button type="button" class="gift-pill" data-audience="Tech & Audio">Tech &amp; Audio</button>
+          <button type="button" class="gift-pill" data-audience="Gaming & LEGO">Gaming &amp; LEGO</button>
+          <button type="button" class="gift-pill" data-audience="Style & Travel">Style &amp; Travel</button>
+        </div>
+        <span class="gift-subbar-sep" aria-hidden="true"></span>
+        <div class="gift-pill-group" id="gift-budget-group" role="group" aria-label="Gift budget">
+          <button type="button" class="gift-pill is-active" data-budget="all">Any $</button>
+          <button type="button" class="gift-pill" data-budget="under_50">Under $50</button>
+          <button type="button" class="gift-pill" data-budget="50_150">$50-$150</button>
+          <button type="button" class="gift-pill" data-budget="over_150">$150+</button>
+        </div>
+      </div>
+
+      <div id="inline-banner" class="inline-banner hidden" role="status" aria-live="polite"></div>
 
       <div id="cards-grid" class="cards-grid"></div>
       <div id="deals-list" class="deals-list hidden"></div>
 
       <div id="empty-state" class="empty-state hidden">
         <p id="empty-title" class="empty-title">No deals match these filters.</p>
-        <button type="button" id="empty-reset-btn" class="solid-btn">Reset filters</button>
+        <div id="empty-actions" class="empty-actions">
+          <button type="button" id="empty-reset-btn" class="solid-btn">Reset filters</button>
+        </div>
       </div>
+
+      <section id="saved-archived" class="saved-archived hidden" aria-label="Ended saved deals"></section>
     </section>
 
     <section id="health-panel" class="health-pane hidden" aria-label="Scraper health">
@@ -182,6 +223,8 @@
 
       <div id="health-reports" class="health-section hidden" aria-label="Reported scraper issues"></div>
 
+      <div id="health-muted-brands" class="health-section hidden" aria-label="Muted brands"></div>
+
       <div id="health-summary" class="health-summary"></div>
 
       <div class="health-section">
@@ -190,7 +233,9 @@
           <div class="health-filter-row">
             <select id="health-status-filter" class="pop-select" aria-label="Filter by source status">
               <option value="all">All statuses</option>
-              <option value="error">Errors only</option>
+              <option value="cloudtop_error">Cloudtop errors only</option>
+              <option value="mac_offline">Mac offline only</option>
+              <option value="error">All errors</option>
               <option value="warn">Warnings only</option>
               <option value="healthy">Healthy only</option>
               <option value="disabled">Disabled only</option>
@@ -268,6 +313,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
