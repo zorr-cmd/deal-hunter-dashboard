@@ -4,6 +4,7 @@ const STORAGE_SAVED = "dh_saved_v1";
 const STORAGE_SAVED_META = "dh_saved_meta_v1";
 const STORAGE_HIDDEN = "dh_hidden_v1";
 const STORAGE_VISITED = "dh_visited_v1";
+const STORAGE_SEEN = "dh_seen_v1";
 const STORAGE_FILTERS = "dh_filters_v1";
 const STORAGE_VOTES = "dh_votes_v1";
 const STORAGE_REPORTS = "dh_reports_v1";
@@ -15,6 +16,9 @@ const STORAGE_SHARED_UPDATED_AT = "dh_shared_updated_at_v1";
 const DEFAULT_SHARED_BUCKET = "dh_fb_1a90479c7650f5a4b10c65d2";
 const MAX_SAVED_META_ENTRIES = 120;
 const MAX_WATCHLIST_ENTRIES = 100;
+const MAX_SEEN_ENTRIES = 2500;
+const SEEN_DWELL_MS = 900;
+const SEEN_SYNC_DEBOUNCE_MS = 2500;
 
 const VOTE_REASONS_DOWN = ["Not my style", "Bad price", "Wrong size", "Not a real deal", "Mute brand"];
 const VOTE_REASONS_UP = ["Great price", "Love brand", "More like this"];
@@ -154,6 +158,9 @@ const state = {
   savedMeta: loadSavedMeta(),
   hidden: new Set(loadJson(STORAGE_HIDDEN, [])),
   visited: new Set(loadJson(STORAGE_VISITED, [])),
+  seen: new Set(trimSeenArray(loadJson(STORAGE_SEEN, []))),
+  unseenPassThroughIds: new Set(),
+  lastUnseenViewKey: "",
   votes: loadSavedVotes(),
   reports: loadSavedReports(),
   watchlist: loadSavedWatchlist(),
@@ -202,6 +209,61 @@ function loadJson(key, fallback) {
   } catch {
     return fallback;
   }
+}
+
+function trimSeenArray(arr) {
+  if (!Array.isArray(arr)) return [];
+  const out = [];
+  const dedupe = new Set();
+  for (let i = 0; i < arr.length; i += 1) {
+    const v = typeof arr[i] === "string" ? arr[i].trim() : "";
+    if (!v || v.length > 64) continue;
+    if (dedupe.has(v)) {
+      dedupe.delete(v);
+    }
+    dedupe.add(v);
+  }
+  for (const v of dedupe) out.push(v);
+  return out.length > MAX_SEEN_ENTRIES ? out.slice(out.length - MAX_SEEN_ENTRIES) : out;
+}
+
+function trimSeenSetInPlace(seenSet) {
+  if (!seenSet || seenSet.size <= MAX_SEEN_ENTRIES) return seenSet;
+  let excess = seenSet.size - MAX_SEEN_ENTRIES;
+  for (const k of seenSet) {
+    if (excess <= 0) break;
+    seenSet.delete(k);
+    excess -= 1;
+  }
+  return seenSet;
+}
+
+function shortHash32(str) {
+  const s = String(str || "");
+  let h1 = 0xdeadbeef ^ s.length;
+  let h2 = 0x41c6ce57 ^ s.length;
+  for (let i = 0; i < s.length; i += 1) {
+    const ch = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return `${(h2 >>> 0).toString(36)}${(h1 >>> 0).toString(36)}`.slice(0, 12);
+}
+
+function getDealSeenKey(deal) {
+  if (!deal) return "";
+  const normUrl = normalizeDealUrl(deal.url);
+  if (normUrl) return `u:${shortHash32(normUrl)}`;
+  return typeof deal.id === "string" ? deal.id.trim() : "";
+}
+
+function isDealScrolledSeen(deal) {
+  if (!deal) return false;
+  if (deal.id && state.seen.has(deal.id)) return true;
+  const key = getDealSeenKey(deal);
+  return Boolean(key && state.seen.has(key));
 }
 
 function loadPendingOps() {
@@ -797,10 +859,21 @@ function cloneReports(reportsObj) {
   return out;
 }
 
-function applyPendingOps(savedSet, savedMetaMap, hiddenSet, votesMap, reportsMap, watchlistArr, unmutedSet, ops) {
+function applyPendingOps(savedSet, savedMetaMap, hiddenSet, votesMap, reportsMap, watchlistArr, unmutedSet, seenSet, ops) {
   for (const op of ops) {
     if (!op || !op.id) continue;
-    if (op.field === "saved") {
+    if (op.field === "seen") {
+      if (seenSet && Array.isArray(op.ids)) {
+        for (const sid of op.ids) {
+          if (typeof sid === "string" && sid.trim()) {
+            const clean = sid.trim();
+            if (seenSet.has(clean)) seenSet.delete(clean);
+            seenSet.add(clean);
+          }
+        }
+        trimSeenSetInPlace(seenSet);
+      }
+    } else if (op.field === "saved") {
       if (op.add) {
         savedSet.add(op.id);
         hiddenSet.delete(op.id);
@@ -891,6 +964,7 @@ async function fetchRemoteSharedState(maxRetries = 1) {
           reports: {},
           watchlist: [],
           unmutedBrands: [],
+          seen: [],
           updated_at: 0,
         };
       }
@@ -908,6 +982,7 @@ async function fetchRemoteSharedState(maxRetries = 1) {
           reports: {},
           watchlist: [],
           unmutedBrands: [],
+          seen: [],
           updated_at: 0,
         };
       }
@@ -922,6 +997,7 @@ async function fetchRemoteSharedState(maxRetries = 1) {
           reports: {},
           watchlist: [],
           unmutedBrands: [],
+          seen: [],
           updated_at: 0,
         };
       }
@@ -936,6 +1012,7 @@ async function fetchRemoteSharedState(maxRetries = 1) {
           reports: {},
           watchlist: [],
           unmutedBrands: [],
+          seen: [],
           updated_at: 0,
         };
       }
@@ -953,6 +1030,7 @@ async function fetchRemoteSharedState(maxRetries = 1) {
         unmutedBrands: Array.isArray(data.unmutedBrands)
           ? data.unmutedBrands.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().toLowerCase())
           : [],
+        seen: trimSeenArray(data.seen),
         updated_at: Number(data.updated_at) || 0,
       };
     } catch (err) {
@@ -969,7 +1047,7 @@ async function fetchRemoteSharedState(maxRetries = 1) {
   throw lastErr || new Error("Failed to fetch shared state");
 }
 
-async function pushSharedSnapshot(savedSet, savedMetaMap, hiddenSet, votesMap, reportsMap, watchlistArr, unmutedSet, maxRetries = 2) {
+async function pushSharedSnapshot(savedSet, savedMetaMap, hiddenSet, votesMap, reportsMap, watchlistArr, unmutedSet, seenSet, maxRetries = 2) {
   const ts = Date.now();
   const cappedMeta = normalizeSavedMetaMap(savedMetaMap, savedSet);
   const payload = JSON.stringify({
@@ -980,6 +1058,7 @@ async function pushSharedSnapshot(savedSet, savedMetaMap, hiddenSet, votesMap, r
     reports: reportsMap || {},
     watchlist: normalizeWatchlistArray(watchlistArr),
     unmutedBrands: Array.from(unmutedSet || []),
+    seen: trimSeenArray(Array.from(seenSet || [])),
     updated_at: ts,
   });
   let lastErr = null;
@@ -1020,11 +1099,28 @@ function hasAnyLocalSyncedState() {
     Object.keys(state.votes).length > 0 ||
     Object.keys(state.reports).length > 0 ||
     state.watchlist.length > 0 ||
-    state.unmutedBrands.size > 0
+    state.unmutedBrands.size > 0 ||
+    state.seen.size > 0
   );
 }
 
-function applyMergedSnapshotToState(nextSaved, nextSavedMeta, nextHidden, nextVotes, nextReports, nextWatchlist, nextUnmuted) {
+function mergeSeenSets(remoteSeen, localSeen) {
+  const merged = new Set();
+  for (const k of remoteSeen || []) {
+    if (typeof k === "string" && k.trim()) merged.add(k.trim());
+  }
+  for (const k of localSeen || []) {
+    if (typeof k === "string" && k.trim()) {
+      const clean = k.trim();
+      if (merged.has(clean)) merged.delete(clean);
+      merged.add(clean);
+    }
+  }
+  return trimSeenSetInPlace(merged);
+}
+
+function applyMergedSnapshotToState(nextSaved, nextSavedMeta, nextHidden, nextVotes, nextReports, nextWatchlist, nextUnmuted, nextSeen) {
+  const mergedSeen = mergeSeenSets(nextSeen, state.seen);
   const changed =
     !setsEqual(state.saved, nextSaved) ||
     !savedMetaEqual(state.savedMeta, nextSavedMeta) ||
@@ -1032,7 +1128,8 @@ function applyMergedSnapshotToState(nextSaved, nextSavedMeta, nextHidden, nextVo
     !votesEqual(state.votes, nextVotes) ||
     !reportsEqual(state.reports, nextReports) ||
     !watchlistEqual(state.watchlist, nextWatchlist) ||
-    !setsEqual(state.unmutedBrands, nextUnmuted);
+    !setsEqual(state.unmutedBrands, nextUnmuted) ||
+    !setsEqual(state.seen, mergedSeen);
 
   state.saved = nextSaved;
   state.savedMeta = nextSavedMeta;
@@ -1041,6 +1138,7 @@ function applyMergedSnapshotToState(nextSaved, nextSavedMeta, nextHidden, nextVo
   state.reports = nextReports;
   state.watchlist = nextWatchlist;
   state.unmutedBrands = nextUnmuted;
+  state.seen = mergedSeen;
 
   persistSet(STORAGE_SAVED, state.saved);
   persistSavedMeta();
@@ -1049,6 +1147,7 @@ function applyMergedSnapshotToState(nextSaved, nextSavedMeta, nextHidden, nextVo
   persistReports();
   persistWatchlist();
   persistUnmutedBrands();
+  persistSet(STORAGE_SEEN, state.seen);
   return changed;
 }
 
@@ -1083,6 +1182,7 @@ function pullSharedState(isInitial = false) {
         const remoteReports = remote._empty ? cloneReports(state.reports) : cloneReports(remote.reports);
         const remoteWatchlist = remote._empty ? cloneWatchlist(state.watchlist) : cloneWatchlist(remote.watchlist);
         const remoteUnmuted = remote._empty ? new Set(state.unmutedBrands) : new Set(remote.unmutedBrands);
+        const remoteSeen = remote._empty ? new Set(state.seen) : mergeSeenSets(remote.seen, state.seen);
         const remoteUpdatedAt = Number(remote.updated_at) || 0;
 
         // Backfill missing savedMeta entries from local deals if saved locally or remotely
@@ -1097,8 +1197,8 @@ function pullSharedState(isInitial = false) {
           const opsSnapshot = pendingSyncOps.slice();
           opsSnapshot.forEach((o) => inFlightSyncOps.add(o));
           try {
-            applyPendingOps(remoteSaved, remoteSavedMeta, remoteHidden, remoteVotes, remoteReports, remoteWatchlist, remoteUnmuted, opsSnapshot);
-            await pushSharedSnapshot(remoteSaved, remoteSavedMeta, remoteHidden, remoteVotes, remoteReports, remoteWatchlist, remoteUnmuted);
+            applyPendingOps(remoteSaved, remoteSavedMeta, remoteHidden, remoteVotes, remoteReports, remoteWatchlist, remoteUnmuted, remoteSeen, opsSnapshot);
+            await pushSharedSnapshot(remoteSaved, remoteSavedMeta, remoteHidden, remoteVotes, remoteReports, remoteWatchlist, remoteUnmuted, remoteSeen);
             const flushed = new Set(opsSnapshot);
             pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
             persistPendingSyncOps();
@@ -1112,8 +1212,9 @@ function pullSharedState(isInitial = false) {
           const mergedReports = cloneReports(remoteReports);
           const mergedWatchlist = cloneWatchlist(remoteWatchlist);
           const mergedUnmuted = new Set(remoteUnmuted);
+          const mergedSeen = new Set(remoteSeen);
           if (pendingSyncOps.length > 0) {
-            applyPendingOps(mergedSaved, mergedSavedMeta, mergedHidden, mergedVotes, mergedReports, mergedWatchlist, mergedUnmuted, pendingSyncOps);
+            applyPendingOps(mergedSaved, mergedSavedMeta, mergedHidden, mergedVotes, mergedReports, mergedWatchlist, mergedUnmuted, mergedSeen, pendingSyncOps);
           }
           if (sharedPendingOpsCount > 0) return;
           const changed = applyMergedSnapshotToState(
@@ -1123,7 +1224,8 @@ function pullSharedState(isInitial = false) {
             mergedVotes,
             mergedReports,
             mergedWatchlist,
-            mergedUnmuted
+            mergedUnmuted,
+            mergedSeen
           );
           setSyncState("synced");
           if (changed && (state.deals.length || state.filters.tab === "health")) {
@@ -1142,7 +1244,8 @@ function pullSharedState(isInitial = false) {
           Object.keys(remoteVotes).length === 0 &&
           Object.keys(remoteReports).length === 0 &&
           remoteWatchlist.length === 0 &&
-          remoteUnmuted.size === 0;
+          remoteUnmuted.size === 0 &&
+          (remote.seen || []).length === 0;
 
         if (isInitial && remoteIsEmpty && remoteUpdatedAt === 0 && hasLocalData) {
           await pushSharedSnapshot(
@@ -1152,7 +1255,8 @@ function pullSharedState(isInitial = false) {
             state.votes,
             state.reports,
             state.watchlist,
-            state.unmutedBrands
+            state.unmutedBrands,
+            state.seen
           );
           setSyncState("synced");
           return;
@@ -1174,7 +1278,8 @@ function pullSharedState(isInitial = false) {
           remoteVotes,
           remoteReports,
           remoteWatchlist,
-          remoteUnmuted
+          remoteUnmuted,
+          remoteSeen
         );
         if (changed && (state.deals.length || state.filters.tab === "health")) {
           applyFilters();
@@ -1203,9 +1308,18 @@ function canCoalesceOp(prev, next) {
 }
 
 function mutateSharedState(op) {
+  const isSilentBgOp = op && op.field === "seen";
   const nextOp = { ...op, ts: Date.now() };
-  while (pendingSyncOps.length > 0 && canCoalesceOp(pendingSyncOps[pendingSyncOps.length - 1], nextOp)) {
-    pendingSyncOps.pop();
+  if (isSilentBgOp && pendingSyncOps.length > 0) {
+    const prev = pendingSyncOps[pendingSyncOps.length - 1];
+    if (prev && prev.field === "seen" && !inFlightSyncOps.has(prev)) {
+      nextOp.ids = trimSeenArray([...(prev.ids || []), ...(nextOp.ids || [])]);
+      pendingSyncOps.pop();
+    }
+  } else {
+    while (pendingSyncOps.length > 0 && canCoalesceOp(pendingSyncOps[pendingSyncOps.length - 1], nextOp)) {
+      pendingSyncOps.pop();
+    }
   }
   pendingSyncOps.push(nextOp);
   persistPendingSyncOps();
@@ -1222,13 +1336,13 @@ function mutateSharedState(op) {
         remote = await fetchRemoteSharedState();
       } catch {
         setSyncState("offline");
-        showToast("Offline - saved locally, will sync");
+        if (!isSilentBgOp) showToast("Offline - saved locally, will sync");
         return;
       }
 
       if (!remote || remote._unparseable || (remote._empty && localUpdatedAt > 0)) {
         setSyncState("offline");
-        showToast("Offline - saved locally, will sync");
+        if (!isSilentBgOp) showToast("Offline - saved locally, will sync");
         return;
       }
 
@@ -1243,11 +1357,12 @@ function mutateSharedState(op) {
       const nextReports = remote._empty ? cloneReports(state.reports) : cloneReports(remote.reports);
       const nextWatchlist = remote._empty ? cloneWatchlist(state.watchlist) : cloneWatchlist(remote.watchlist);
       const nextUnmuted = remote._empty ? new Set(state.unmutedBrands) : new Set(remote.unmutedBrands);
+      const nextSeen = remote._empty ? new Set(state.seen) : mergeSeenSets(remote.seen, state.seen);
 
-      applyPendingOps(nextSaved, nextSavedMeta, nextHidden, nextVotes, nextReports, nextWatchlist, nextUnmuted, opsSnapshot);
+      applyPendingOps(nextSaved, nextSavedMeta, nextHidden, nextVotes, nextReports, nextWatchlist, nextUnmuted, nextSeen, opsSnapshot);
 
       try {
-        await pushSharedSnapshot(nextSaved, nextSavedMeta, nextHidden, nextVotes, nextReports, nextWatchlist, nextUnmuted);
+        await pushSharedSnapshot(nextSaved, nextSavedMeta, nextHidden, nextVotes, nextReports, nextWatchlist, nextUnmuted, nextSeen);
         const flushed = new Set(opsSnapshot);
         pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
         persistPendingSyncOps();
@@ -1259,6 +1374,7 @@ function mutateSharedState(op) {
         const mergedReports = cloneReports(nextReports);
         const mergedWatchlist = cloneWatchlist(nextWatchlist);
         const mergedUnmuted = new Set(nextUnmuted);
+        const mergedSeen = new Set(nextSeen);
         if (pendingSyncOps.length > 0) {
           applyPendingOps(
             mergedSaved,
@@ -1268,6 +1384,7 @@ function mutateSharedState(op) {
             mergedReports,
             mergedWatchlist,
             mergedUnmuted,
+            mergedSeen,
             pendingSyncOps
           );
         }
@@ -1279,7 +1396,8 @@ function mutateSharedState(op) {
           mergedVotes,
           mergedReports,
           mergedWatchlist,
-          mergedUnmuted
+          mergedUnmuted,
+          mergedSeen
         );
         setSyncState("synced");
         if (changed) {
@@ -1293,7 +1411,7 @@ function mutateSharedState(op) {
         }
       } catch {
         setSyncState("offline");
-        showToast("Offline - saved locally, will sync");
+        if (!isSilentBgOp) showToast("Offline - saved locally, will sync");
       } finally {
         opsSnapshot.forEach((o) => inFlightSyncOps.delete(o));
       }
@@ -1621,12 +1739,41 @@ function dealsForTab(tab, includeSearchIndex = false) {
 
 function isSeenOrInteracted(deal) {
   return (
+    isDealScrolledSeen(deal) ||
     state.visited.has(deal.id) ||
     state.saved.has(deal.id) ||
     state.hidden.has(deal.id) ||
     Boolean(state.votes[deal.id]) ||
     Boolean(state.reports[deal.id])
   );
+}
+
+function getUnseenViewKey(f = state.filters) {
+  return [
+    f.tab,
+    f.unseenOnly ? "1" : "0",
+    f.savedOnly ? "1" : "0",
+    f.savedFilter || "",
+    f.dropsOnly ? "1" : "0",
+    f.watchlistOnly ? "1" : "0",
+    f.category || "",
+    f.store || "",
+    f.minDiscount || 0,
+    f.maxPrice || 0,
+    f.sort || "",
+    f.rating || "",
+    f.verifiedMsrpOnly ? "1" : "0",
+    f.hasCommunityOnly ? "1" : "0",
+    f.giftableOnly ? "1" : "0",
+    f.giftAudience || "",
+    f.giftBudget || "",
+    (f.search || "").trim().toLowerCase(),
+  ].join("|");
+}
+
+function resetUnseenPassThrough() {
+  state.unseenPassThroughIds.clear();
+  state.lastUnseenViewKey = getUnseenViewKey();
 }
 
 function countActivePopoverFilters() {
@@ -1669,7 +1816,7 @@ function filterDealsList(base, f, parsedQuery, opts = {}) {
     if (f.savedOnly && f.savedFilter === "gifts" && !isRealGiftDeal(d)) return false;
     if (f.watchlistOnly && !getDealWatchlistMatch(d)) return false;
     if (f.dropsOnly && !(d.price_drop_pct != null && d.price_drop_pct > 0)) return false;
-    if (f.unseenOnly && isSeenOrInteracted(d)) return false;
+    if (f.unseenOnly && isSeenOrInteracted(d) && !state.unseenPassThroughIds.has(d.id)) return false;
     if (f.category !== "all" && d.category !== f.category) return false;
     if (f.store !== "all" && d.store !== f.store) return false;
     if (Number(f.minDiscount) > 0 && (d.discount_pct == null || d.discount_pct < Number(f.minDiscount))) return false;
@@ -1764,6 +1911,11 @@ function computeCrossTabMatches(parsedQuery) {
 
 function applyFilters() {
   const f = state.filters;
+  const viewKey = getUnseenViewKey(f);
+  if (viewKey !== state.lastUnseenViewKey) {
+    state.unseenPassThroughIds.clear();
+    state.lastUnseenViewKey = viewKey;
+  }
   const parsedQuery = parseSearchQuery(f.search);
   const includeSearchIndex = f.tab === "all" && parsedQuery.hasCriteria;
   const base = f.savedOnly ? getAllSearchableDeals() : dealsForTab(f.tab, includeSearchIndex);
@@ -2166,6 +2318,7 @@ function renderCurrentView(parsedQuery = null) {
   const healthPanel = document.getElementById("health-panel");
 
   if (state.filters.tab === "health") {
+    detachSeenObserver();
     dealsPanel.classList.add("hidden");
     healthPanel.classList.remove("hidden");
     renderHealthView();
@@ -2397,6 +2550,7 @@ function renderDealsFeed(parsedQuery) {
   inlineReset.classList.toggle("hidden", !hasAnyActiveFilter());
 
   if (count === 0) {
+    detachSeenObserver();
     grid.innerHTML = "";
     listEl.innerHTML = "";
     grid.classList.add("hidden");
@@ -2423,6 +2577,8 @@ function renderDealsFeed(parsedQuery) {
           ? (state.searchIndexTotal || getAllSearchableDeals().length)
           : state.deals.length;
         emptyTitle.textContent = `0 matches across ${totalSearched.toLocaleString()} scraped deals today.`;
+      } else if (state.filters.unseenOnly) {
+        emptyTitle.textContent = "You've seen every deal in this view.";
       } else if (state.filters.tab === "staples" && !hasAnyActiveFilter()) {
         emptyTitle.textContent = "No recurring staple alerts surfaced in today's scan.";
       } else if (state.filters.tab === "trending" && !hasAnyActiveFilter()) {
@@ -2457,6 +2613,7 @@ function renderDealsFeed(parsedQuery) {
   }
 
   renderSavedArchivedSection();
+  attachSeenObserver();
 }
 
 function renderGridView(container) {
@@ -3715,6 +3872,7 @@ function toggleSave(id) {
     state.savedMeta = normalizeSavedMetaMap(state.savedMeta, state.saved);
     showToast("Saved");
   }
+  if (state.filters.unseenOnly) state.unseenPassThroughIds.add(id);
   persistSet(STORAGE_SAVED, state.saved);
   persistSavedMeta();
   persistSet(STORAGE_HIDDEN, state.hidden);
@@ -3810,6 +3968,7 @@ function setDealVote(id, direction, opts = {}) {
     showToast(toastMsg || (direction === "up" ? "Thumbs up saved" : "Thumbs down saved"));
   }
 
+  if (state.filters.unseenOnly) state.unseenPassThroughIds.add(id);
   applyFilters();
   if (state.drawerId === id && deal) {
     refreshDrawerFeedback(deal);
@@ -3934,6 +4093,7 @@ function setDealReport(id, issue, opts = {}) {
   state.reports[id] = entry;
   if (expand && !fromDrawer) state.expandedReportIds.add(id);
   if (fromDrawer) state.drawerReportOpen = true;
+  if (state.filters.unseenOnly) state.unseenPassThroughIds.add(id);
   persistReports();
   mutateSharedState({ field: "report", id, entry });
   showToast(toastMsg || `Reported: ${cleanIssue}`);
@@ -4035,10 +4195,235 @@ function clearDealReport(id) {
 }
 
 function markVisited(id) {
-  if (!id || state.visited.has(id)) return;
+  if (!id) return;
+  const deal = findDealById(id);
+  if (deal) markDealsScrolledSeen([id], { fromCurrentView: true });
+  if (state.visited.has(id)) return;
   state.visited.add(id);
   persistSet(STORAGE_VISITED, state.visited);
   updateHeaderCounts();
+}
+
+// ---------------------------------------------------------------------------
+// Scroll-past & viewport dwell "Seen" tracker (powers "Not seen" filter)
+// ---------------------------------------------------------------------------
+
+let seenObserver = null;
+let seenScrollRaf = null;
+let seenSyncTimer = null;
+let feedObservedScrollStart = 0;
+const seenDwellTimers = new Map();
+const seenViewportEnteredAt = new Map();
+const pendingSeenBatch = new Set();
+
+function findDealById(id) {
+  if (!id) return null;
+  const direct = state.dealById.get(id);
+  if (direct) return direct;
+  if (state.searchIndexLoaded && state.searchIndexDeals.length > 0) {
+    for (let i = 0; i < state.searchIndexDeals.length; i += 1) {
+      if (state.searchIndexDeals[i].id === id) return state.searchIndexDeals[i];
+    }
+  }
+  return null;
+}
+
+function getHeaderBottom() {
+  const header = document.getElementById("site-header");
+  if (!header) return 60;
+  const r = header.getBoundingClientRect();
+  return Math.max(0, r.bottom);
+}
+
+function updateUnseenBadgeOnly() {
+  const isHealth = state.filters.tab === "health";
+  const activeBase = dealsForTab(isHealth ? "picks" : state.filters.tab).filter((d) => !state.hidden.has(d.id));
+  const unseenN = activeBase.filter((d) => !isSeenOrInteracted(d)).length;
+  setCountBadge("unseen-count", unseenN);
+}
+
+function flushSeenSync() {
+  if (seenSyncTimer) {
+    clearTimeout(seenSyncTimer);
+    seenSyncTimer = null;
+  }
+  if (pendingSeenBatch.size === 0) return;
+  const ids = Array.from(pendingSeenBatch);
+  pendingSeenBatch.clear();
+  mutateSharedState({ field: "seen", id: "seen_batch", ids });
+}
+
+function scheduleSeenSync() {
+  if (seenSyncTimer) return;
+  seenSyncTimer = setTimeout(() => {
+    seenSyncTimer = null;
+    flushSeenSync();
+  }, SEEN_SYNC_DEBOUNCE_MS);
+}
+
+function markDealsScrolledSeen(ids, { fromCurrentView = true } = {}) {
+  if (!Array.isArray(ids) || ids.length === 0) return false;
+  let addedAny = false;
+  for (let i = 0; i < ids.length; i += 1) {
+    const id = ids[i];
+    if (!id) continue;
+    const deal = findDealById(id);
+    const key = deal ? getDealSeenKey(deal) : id;
+    if (!key) continue;
+    const alreadySeen = state.seen.has(key) || (deal && state.seen.has(deal.id));
+    if (alreadySeen) continue;
+    state.seen.add(key);
+    pendingSeenBatch.add(key);
+    if (fromCurrentView && state.filters.unseenOnly) {
+      state.unseenPassThroughIds.add(id);
+    }
+    addedAny = true;
+  }
+  if (!addedAny) return false;
+  trimSeenSetInPlace(state.seen);
+  persistSet(STORAGE_SEEN, state.seen);
+  updateUnseenBadgeOnly();
+  scheduleSeenSync();
+  return true;
+}
+
+function clearSeenDwellTimers() {
+  for (const timerId of seenDwellTimers.values()) {
+    clearTimeout(timerId);
+  }
+  seenDwellTimers.clear();
+  seenViewportEnteredAt.clear();
+}
+
+function detachSeenObserver() {
+  if (seenObserver) {
+    seenObserver.disconnect();
+    seenObserver = null;
+  }
+  clearSeenDwellTimers();
+}
+
+function getActiveFeedContainer() {
+  if (state.filters.tab === "health" || state.filters.savedOnly) return null;
+  return state.filters.layout === "list"
+    ? document.getElementById("deals-list")
+    : document.getElementById("cards-grid");
+}
+
+function sweepScrolledPastDeals({ includeVisibleDwelledMs = 0 } = {}) {
+  const container = getActiveFeedContainer();
+  if (!container || container.classList.contains("hidden")) return;
+  const headerBottom = getHeaderBottom();
+  const scrollThreshold = headerBottom + 16;
+  const hasScrolledDown = typeof window !== "undefined" && window.scrollY > feedObservedScrollStart + 20;
+  const now = Date.now();
+  const passedIds = [];
+
+  const nodes = container.querySelectorAll("[data-id]");
+  for (let i = 0; i < nodes.length; i += 1) {
+    const el = nodes[i];
+    const id = el.dataset.id;
+    if (!id) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.height === 0) continue;
+
+    // 1. Card scrolled completely above the sticky header -> scrolled past!
+    if (rect.bottom <= scrollThreshold) {
+      if (hasScrolledDown || seenViewportEnteredAt.has(id)) {
+        passedIds.push(id);
+      }
+      continue;
+    }
+
+    // 2. Optional flush of cards currently visible on screen (e.g. on tab switch/hide)
+    if (includeVisibleDwelledMs > 0 && rect.top < window.innerHeight && rect.bottom > headerBottom) {
+      const enteredAt = seenViewportEnteredAt.get(id);
+      if (enteredAt && now - enteredAt >= includeVisibleDwelledMs) {
+        passedIds.push(id);
+      }
+    }
+
+    // DOM is top-to-bottom; once below viewport we can stop scanning.
+    if (rect.top > window.innerHeight + 40) break;
+  }
+
+  if (passedIds.length > 0) {
+    markDealsScrolledSeen(passedIds, { fromCurrentView: true });
+  }
+}
+
+function attachSeenObserver() {
+  detachSeenObserver();
+  const container = getActiveFeedContainer();
+  if (!container || container.classList.contains("hidden")) return;
+  if (typeof IntersectionObserver === "undefined") return;
+
+  feedObservedScrollStart = typeof window !== "undefined" ? window.scrollY : 0;
+  const nodes = container.querySelectorAll("[data-id]");
+  if (!nodes.length) return;
+
+  seenObserver = new IntersectionObserver(
+    (entries) => {
+      if (document.hidden || state.filters.tab === "health" || state.filters.savedOnly) return;
+      const headerBottom = getHeaderBottom();
+      const scrollThreshold = headerBottom + 16;
+      const scrolledPastBatch = [];
+
+      for (let i = 0; i < entries.length; i += 1) {
+        const entry = entries[i];
+        const id = entry.target && entry.target.dataset ? entry.target.dataset.id : "";
+        if (!id) continue;
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          if (!seenViewportEnteredAt.has(id)) {
+            seenViewportEnteredAt.set(id, Date.now());
+          }
+          const deal = findDealById(id);
+          if (deal && !isDealScrolledSeen(deal) && !seenDwellTimers.has(id)) {
+            const tid = setTimeout(() => {
+              seenDwellTimers.delete(id);
+              if (document.hidden || state.filters.tab === "health" || state.filters.savedOnly) return;
+              markDealsScrolledSeen([id], { fromCurrentView: true });
+            }, SEEN_DWELL_MS);
+            seenDwellTimers.set(id, tid);
+          }
+        } else {
+          const existingTimer = seenDwellTimers.get(id);
+          if (existingTimer) {
+            clearTimeout(existingTimer);
+            seenDwellTimers.delete(id);
+          }
+          if (
+            !entry.isIntersecting &&
+            entry.boundingClientRect &&
+            entry.boundingClientRect.height > 0 &&
+            entry.boundingClientRect.bottom <= scrollThreshold &&
+            (seenViewportEnteredAt.has(id) || window.scrollY > feedObservedScrollStart + 20)
+          ) {
+            scrolledPastBatch.push(id);
+          }
+        }
+      }
+
+      if (scrolledPastBatch.length > 0) {
+        markDealsScrolledSeen(scrolledPastBatch, { fromCurrentView: true });
+      }
+    },
+    { threshold: [0, 0.35] }
+  );
+
+  for (let i = 0; i < nodes.length; i += 1) {
+    seenObserver.observe(nodes[i]);
+  }
+}
+
+function handleFeedScrollForSeen() {
+  if (seenScrollRaf !== null) return;
+  seenScrollRaf = requestAnimationFrame(() => {
+    seenScrollRaf = null;
+    if (document.hidden || state.filters.tab === "health" || state.filters.savedOnly) return;
+    sweepScrolledPastDeals();
+  });
 }
 
 function copyToClipboard(text, successMsg) {
@@ -4226,6 +4611,8 @@ function wireEvents() {
   document.getElementById("tab-control").addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-item[data-tab]");
     if (!btn) return;
+    sweepScrolledPastDeals({ includeVisibleDwelledMs: 350 });
+    resetUnseenPassThrough();
     state.filters.savedOnly = false;
     setTab(btn.dataset.tab);
   });
@@ -4252,10 +4639,15 @@ function wireEvents() {
   });
 
   document.getElementById("unseen-only-btn").addEventListener("click", () => {
+    sweepScrolledPastDeals({ includeVisibleDwelledMs: 350 });
     state.filters.unseenOnly = !state.filters.unseenOnly;
     if (state.filters.tab === "health") state.filters.tab = "picks";
+    resetUnseenPassThrough();
     persistFilters();
     applyFilters();
+    if (state.filters.unseenOnly && typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   });
 
   document.getElementById("saved-btn").addEventListener("click", () => {
@@ -4783,10 +5175,22 @@ function wireEvents() {
     }
   });
 
+  // Track scrolled-past deals for "Not seen" + flush on hide/unload
+  window.addEventListener("scroll", handleFeedScrollForSeen, { passive: true });
+  window.addEventListener("pagehide", () => {
+    sweepScrolledPastDeals({ includeVisibleDwelledMs: 350 });
+    flushSeenSync();
+  });
+
   // Cross-device sync on focus / tab return / reconnect
   window.addEventListener("focus", () => pullSharedState(false));
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") pullSharedState(false);
+    if (document.visibilityState === "hidden") {
+      sweepScrolledPastDeals({ includeVisibleDwelledMs: 350 });
+      flushSeenSync();
+    } else if (document.visibilityState === "visible") {
+      pullSharedState(false);
+    }
   });
   window.addEventListener("online", () => pullSharedState(false));
 
