@@ -18,6 +18,7 @@ const MAX_SAVED_META_ENTRIES = 120;
 const MAX_WATCHLIST_ENTRIES = 100;
 const MAX_SEEN_ENTRIES = 2500;
 const SEEN_DWELL_MS = 900;
+const LAST_DAY_MS = 24 * 60 * 60 * 1000;
 const SEEN_SYNC_DEBOUNCE_MS = 2500;
 
 const VOTE_REASONS_DOWN = ["Not my style", "Bad price", "Wrong size", "Not a real deal", "Mute brand"];
@@ -120,6 +121,7 @@ const SHARED_STATE_URL = resolveSharedStateUrl();
 const DEFAULT_FILTERS = {
   tab: "picks",
   search: "",
+  newOnly24h: false,
   dropsOnly: false,
   unseenOnly: false,
   savedOnly: false,
@@ -666,6 +668,22 @@ function getDealTimestamp(deal) {
   const f = deal.first_seen ? Date.parse(deal.first_seen) || 0 : 0;
   const d = deal.last_price_drop_at ? Date.parse(deal.last_price_drop_at) || 0 : 0;
   return Math.max(p, f, d);
+}
+
+function isDealNewLast24h(deal) {
+  if (!deal) return false;
+  const nowMs = Date.now();
+  const firstSeenMs = deal.first_seen ? Date.parse(deal.first_seen) : NaN;
+  if (Number.isFinite(firstSeenMs) && (nowMs - firstSeenMs) <= LAST_DAY_MS) {
+    return true;
+  }
+  if (deal.is_new === true) {
+    const genMs = state.dealsData?.generated_at ? Date.parse(state.dealsData.generated_at) : NaN;
+    if (!Number.isFinite(genMs) || (nowMs - genMs) <= LAST_DAY_MS) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function isDealRefreshedToday(deal) {
@@ -1751,6 +1769,7 @@ function isSeenOrInteracted(deal) {
 function getUnseenViewKey(f = state.filters) {
   return [
     f.tab,
+    f.newOnly24h ? "1" : "0",
     f.unseenOnly ? "1" : "0",
     f.savedOnly ? "1" : "0",
     f.savedFilter || "",
@@ -1798,6 +1817,7 @@ function hasAnyActiveFilter() {
   const f = state.filters;
   return Boolean(
     f.search.trim() ||
+    f.newOnly24h ||
     f.dropsOnly ||
     f.unseenOnly ||
     f.savedOnly ||
@@ -1815,6 +1835,7 @@ function filterDealsList(base, f, parsedQuery, opts = {}) {
     if (f.savedOnly && !state.saved.has(d.id)) return false;
     if (f.savedOnly && f.savedFilter === "gifts" && !isRealGiftDeal(d)) return false;
     if (f.watchlistOnly && !getDealWatchlistMatch(d)) return false;
+    if (f.newOnly24h && !isDealNewLast24h(d)) return false;
     if (f.dropsOnly && !(d.price_drop_pct != null && d.price_drop_pct > 0)) return false;
     if (f.unseenOnly && isSeenOrInteracted(d) && !state.unseenPassThroughIds.has(d.id)) return false;
     if (f.category !== "all" && d.category !== f.category) return false;
@@ -1982,6 +2003,7 @@ function updateHeaderCounts() {
   }
 
   const activeBase = dealsForTab(isHealth ? "picks" : state.filters.tab).filter((d) => !state.hidden.has(d.id));
+  const new24hN = activeBase.filter(isDealNewLast24h).length;
   const dropsN = activeBase.filter((d) => d.price_drop_pct != null && d.price_drop_pct > 0).length;
   const unseenN = activeBase.filter((d) => !isSeenOrInteracted(d)).length;
   const savedItems = getSavedViewItems();
@@ -1991,6 +2013,7 @@ function updateHeaderCounts() {
   const reportedN = state.deals.filter((d) => Boolean(state.reports[d.id])).length;
   const popFilterN = countActivePopoverFilters();
 
+  setCountBadge("new-24h-count", new24hN);
   setCountBadge("drops-count", dropsN);
   setCountBadge("unseen-count", unseenN);
   setCountBadge("saved-count", savedN);
@@ -2002,6 +2025,8 @@ function updateHeaderCounts() {
 
   const filtersBtn = document.getElementById("filters-btn");
   if (filtersBtn) filtersBtn.classList.toggle("has-active", popFilterN > 0);
+  const new24hBtn = document.getElementById("new-24h-btn");
+  if (new24hBtn) new24hBtn.setAttribute("aria-pressed", String(Boolean(state.filters.newOnly24h)));
   const dropsBtn = document.getElementById("drops-only-btn");
   if (dropsBtn) dropsBtn.setAttribute("aria-pressed", String(Boolean(state.filters.dropsOnly)));
   const unseenBtn = document.getElementById("unseen-only-btn");
@@ -2579,6 +2604,8 @@ function renderDealsFeed(parsedQuery) {
         emptyTitle.textContent = `0 matches across ${totalSearched.toLocaleString()} scraped deals today.`;
       } else if (state.filters.unseenOnly) {
         emptyTitle.textContent = "You've seen every deal in this view.";
+      } else if (state.filters.newOnly24h) {
+        emptyTitle.textContent = "No new finds from the last 24 hours in this view.";
       } else if (state.filters.tab === "staples" && !hasAnyActiveFilter()) {
         emptyTitle.textContent = "No recurring staple alerts surfaced in today's scan.";
       } else if (state.filters.tab === "trending" && !hasAnyActiveFilter()) {
@@ -4631,6 +4658,13 @@ function wireEvents() {
   });
 
   // Quick toggles
+  document.getElementById("new-24h-btn").addEventListener("click", () => {
+    state.filters.newOnly24h = !state.filters.newOnly24h;
+    if (state.filters.tab === "health") state.filters.tab = "picks";
+    persistFilters();
+    applyFilters();
+  });
+
   document.getElementById("drops-only-btn").addEventListener("click", () => {
     state.filters.dropsOnly = !state.filters.dropsOnly;
     if (state.filters.tab === "health") state.filters.tab = "picks";

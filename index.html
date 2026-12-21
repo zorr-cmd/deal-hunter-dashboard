@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header class="header" id="site-header">
@@ -135,6 +135,10 @@
           Health<span id="tab-count-health" class="count-inline"></span>
         </button>
       </div>
+
+      <button type="button" id="new-24h-btn" class="control-btn deal-only-control" aria-pressed="false" title="Show only new finds from the last 24 hours">
+        Last 24h<span id="new-24h-count" class="count-inline hidden"></span>
+      </button>
 
       <button type="button" id="drops-only-btn" class="control-btn deal-only-control" aria-pressed="false" title="Show only deals with a recent price drop">
         Price drops<span id="drops-count" class="count-inline hidden"></span>
@@ -313,6 +317,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
