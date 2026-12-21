@@ -2,15 +2,15 @@
   "generated_at": "2026-12-21T02:05:25.744Z",
   "date_pt": "Dec 20, 2026, 6:05 PM PT",
   "summary": {
-    "total_deals": 2497,
-    "search_index_total": 9049,
+    "total_deals": 2496,
+    "search_index_total": 9048,
     "staple_count": 4,
     "pick_count": 65,
     "trending_count": 81,
     "giftable_count": 13,
     "watchlist_hit_count": 1,
-    "catalog_count": 2357,
-    "new_count": 66,
+    "catalog_count": 2356,
+    "new_count": 65,
     "price_drop_count": 0,
     "sources_healthy": 166,
     "sources_total": 166
@@ -195,7 +195,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:21.871Z",
+      "last_verified_at": "2026-12-21T02:10:33.399Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -240,7 +240,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:21.873Z",
+      "last_verified_at": "2026-12-21T02:10:33.450Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -361,7 +361,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 17:08:31 +0000",
-      "last_verified_at": "2026-12-21T02:04:21.874Z",
+      "last_verified_at": "2026-12-21T02:10:33.452Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -410,7 +410,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:21.875Z",
+      "last_verified_at": "2026-12-21T02:10:33.454Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -553,7 +553,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:23.905Z",
+      "last_verified_at": "2026-12-21T02:10:33.458Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -598,12 +598,12 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 09:24:44 +0000",
-      "last_verified_at": "2026-12-21T02:04:23.910Z",
+      "last_verified_at": "2026-12-21T02:10:33.459Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
       "available_sizes": null,
-      "upvotes": 64,
+      "upvotes": 65,
       "is_gift_card": false,
       "price_history": [
         {
@@ -653,7 +653,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.000Z",
+      "last_verified_at": "2026-12-21T02:10:33.460Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -700,7 +700,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.011Z",
+      "last_verified_at": "2026-12-21T02:10:33.461Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -747,7 +747,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 20:43:02 +0000",
-      "last_verified_at": "2026-12-21T02:04:23.910Z",
+      "last_verified_at": "2026-12-21T02:10:33.462Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -765,7 +765,8 @@
       "observation_count": 1,
       "first_seen": "2026-12-20T20:43:02.000Z",
       "is_observed_low": false,
-      "is_watchlist_hit": false
+      "is_watchlist_hit": false,
+      "asin": "B0CGFCC193"
     },
     {
       "id": "dh_f6bd93bb18ad",
@@ -793,7 +794,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.820Z",
+      "last_verified_at": "2026-12-21T02:10:33.463Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -838,7 +839,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.859Z",
+      "last_verified_at": "2026-12-21T02:10:33.707Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -883,7 +884,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:23.912Z",
+      "last_verified_at": "2026-12-21T02:10:33.711Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -991,7 +992,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.680Z",
+      "last_verified_at": "2026-12-21T02:10:33.890Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -1039,7 +1040,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.722Z",
+      "last_verified_at": "2026-12-21T02:10:33.897Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -1133,7 +1134,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.795Z",
+      "last_verified_at": "2026-12-21T02:10:34.044Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -1180,7 +1181,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.056Z",
+      "last_verified_at": "2026-12-21T02:10:34.054Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -1227,7 +1228,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.697Z",
+      "last_verified_at": "2026-12-21T02:10:34.075Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -1272,7 +1273,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.334Z",
+      "last_verified_at": "2026-12-21T02:10:34.129Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -1425,7 +1426,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:23.909Z",
+      "last_verified_at": "2026-12-21T02:10:34.201Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -1470,7 +1471,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:23.912Z",
+      "last_verified_at": "2026-12-21T02:10:34.214Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -1570,7 +1571,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 18:04:20 +0000",
-      "last_verified_at": "2026-12-21T02:04:24.919Z",
+      "last_verified_at": "2026-12-21T02:10:34.345Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -1616,7 +1617,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.028Z",
+      "last_verified_at": "2026-12-21T02:10:34.367Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -1671,7 +1672,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:23.910Z",
+      "last_verified_at": "2026-12-21T02:10:34.384Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -1716,7 +1717,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.240Z",
+      "last_verified_at": "2026-12-21T02:10:34.450Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -1763,7 +1764,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:23.912Z",
+      "last_verified_at": "2026-12-21T02:10:34.466Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -1808,7 +1809,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 17:54:48 +0000",
-      "last_verified_at": "2026-12-21T02:04:24.081Z",
+      "last_verified_at": "2026-12-21T02:10:34.486Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -1863,12 +1864,12 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 21:07:41 +0000",
-      "last_verified_at": "2026-12-21T02:04:24.136Z",
+      "last_verified_at": "2026-12-21T02:10:34.511Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
       "available_sizes": null,
-      "upvotes": 57,
+      "upvotes": 35,
       "is_gift_card": false,
       "price_history": [
         {
@@ -1897,7 +1898,8 @@
       "gift_audience": null,
       "gift_budget_tier": "none",
       "gift_why": null,
-      "gift_for": null
+      "gift_for": null,
+      "asin": "B0FC6HRNFT"
     },
     {
       "id": "dh_2bbe3e20f36e",
@@ -1925,12 +1927,12 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 20:27:21 +0000",
-      "last_verified_at": "2026-12-21T02:04:24.282Z",
+      "last_verified_at": "2026-12-21T02:10:34.520Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
       "available_sizes": null,
-      "upvotes": 126,
+      "upvotes": 127,
       "is_gift_card": false,
       "price_history": [
         {
@@ -1959,7 +1961,8 @@
       "gift_audience": null,
       "gift_budget_tier": "none",
       "gift_why": null,
-      "gift_for": null
+      "gift_for": null,
+      "asin": "B0FQY8RGQ6"
     },
     {
       "id": "dh_ffab48d58e63",
@@ -1987,7 +1990,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.562Z",
+      "last_verified_at": "2026-12-21T02:10:34.523Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2034,7 +2037,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.880Z",
+      "last_verified_at": "2026-12-21T02:10:34.539Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2093,7 +2096,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 11:53:23 -0500",
-      "last_verified_at": "2026-12-21T02:04:25.066Z",
+      "last_verified_at": "2026-12-21T02:10:34.573Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -2139,7 +2142,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.111Z",
+      "last_verified_at": "2026-12-21T02:10:34.580Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2194,7 +2197,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.237Z",
+      "last_verified_at": "2026-12-21T02:10:34.609Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2241,7 +2244,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.352Z",
+      "last_verified_at": "2026-12-21T02:10:34.753Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2288,7 +2291,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 17:45:06 +0000",
-      "last_verified_at": "2026-12-21T02:04:25.136Z",
+      "last_verified_at": "2026-12-21T02:10:34.802Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -2343,7 +2346,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.167Z",
+      "last_verified_at": "2026-12-21T02:10:34.817Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -2388,7 +2391,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.921Z",
+      "last_verified_at": "2026-12-21T02:10:34.866Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2435,7 +2438,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.359Z",
+      "last_verified_at": "2026-12-21T02:10:34.891Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -2536,7 +2539,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.952Z",
+      "last_verified_at": "2026-12-21T02:10:34.950Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -2581,7 +2584,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.083Z",
+      "last_verified_at": "2026-12-21T02:10:35.079Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -2626,7 +2629,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.406Z",
+      "last_verified_at": "2026-12-21T02:10:35.185Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -2671,7 +2674,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:24.516Z",
+      "last_verified_at": "2026-12-21T02:10:35.229Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -2716,7 +2719,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.640Z",
+      "last_verified_at": "2026-12-21T02:10:35.233Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -2761,7 +2764,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:26.255Z",
+      "last_verified_at": "2026-12-21T02:10:35.264Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2808,7 +2811,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:26.849Z",
+      "last_verified_at": "2026-12-21T02:10:35.355Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2902,7 +2905,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:27.010Z",
+      "last_verified_at": "2026-12-21T02:10:35.392Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -2947,7 +2950,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:27.075Z",
+      "last_verified_at": "2026-12-21T02:10:35.402Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -2994,7 +2997,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.490Z",
+      "last_verified_at": "2026-12-21T02:10:35.406Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -3367,7 +3370,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.448Z",
+      "last_verified_at": "2026-12-21T02:10:35.542Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -3414,7 +3417,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.461Z",
+      "last_verified_at": "2026-12-21T02:10:35.550Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -3506,7 +3509,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:26.194Z",
+      "last_verified_at": "2026-12-21T02:10:35.612Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -3560,7 +3563,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:26.543Z",
+      "last_verified_at": "2026-12-21T02:10:35.628Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -3605,7 +3608,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:26.782Z",
+      "last_verified_at": "2026-12-21T02:10:35.662Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -3659,7 +3662,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:26.877Z",
+      "last_verified_at": "2026-12-21T02:10:35.711Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -3704,7 +3707,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:25.503Z",
+      "last_verified_at": "2026-12-21T02:10:35.724Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
@@ -3751,7 +3754,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 23:38:22 +0000",
-      "last_verified_at": "2026-12-21T02:04:28.055Z",
+      "last_verified_at": "2026-12-21T02:10:35.738Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -3806,7 +3809,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "2026-12-20T11:47:33.000Z",
-      "last_verified_at": "2026-12-21T02:04:28.056Z",
+      "last_verified_at": "2026-12-21T02:10:35.759Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -3861,7 +3864,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.059Z",
+      "last_verified_at": "2026-12-21T02:10:35.767Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -3916,7 +3919,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.057Z",
+      "last_verified_at": "2026-12-21T02:10:35.773Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -3971,7 +3974,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.058Z",
+      "last_verified_at": "2026-12-21T02:10:35.793Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4025,7 +4028,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.060Z",
+      "last_verified_at": "2026-12-21T02:10:35.853Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4086,7 +4089,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.300Z",
+      "last_verified_at": "2026-12-21T02:10:35.891Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4194,7 +4197,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.304Z",
+      "last_verified_at": "2026-12-21T02:10:35.938Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4248,7 +4251,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.060Z",
+      "last_verified_at": "2026-12-21T02:10:35.973Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4302,12 +4305,12 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 15:52:03 +0000",
-      "last_verified_at": "2026-12-21T02:04:28.403Z",
+      "last_verified_at": "2026-12-21T02:10:36.149Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
       "available_sizes": null,
-      "upvotes": 76,
+      "upvotes": 77,
       "is_trending": true,
       "trending_score": 8,
       "trending_reason": "+76 upvotes on Slickdeals for a steep discount on a 1,924-piece 18+ licensed LEGO display set.",
@@ -4357,7 +4360,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 06:57:59 +0000",
-      "last_verified_at": "2026-12-21T02:04:29.561Z",
+      "last_verified_at": "2026-12-21T02:10:36.167Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -4412,12 +4415,12 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 17:03:27 +0000",
-      "last_verified_at": "2026-12-21T02:04:28.562Z",
+      "last_verified_at": "2026-12-21T02:10:36.212Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
       "available_sizes": null,
-      "upvotes": 53,
+      "upvotes": 54,
       "is_trending": true,
       "trending_score": 8,
       "trending_reason": "At 40% off its $109.99 retail price with +53 upvotes on Slickdeals, this beats Black Friday and Cyber Monday lows.",
@@ -4467,7 +4470,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "2026-12-20T12:22:38.000Z",
-      "last_verified_at": "2026-12-21T02:04:28.591Z",
+      "last_verified_at": "2026-12-21T02:10:36.238Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -4522,7 +4525,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.885Z",
+      "last_verified_at": "2026-12-21T02:10:36.320Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4576,7 +4579,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.645Z",
+      "last_verified_at": "2026-12-21T02:10:36.435Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4630,7 +4633,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.324Z",
+      "last_verified_at": "2026-12-21T02:10:36.451Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4691,7 +4694,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.662Z",
+      "last_verified_at": "2026-12-21T02:10:36.515Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4745,7 +4748,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Mon, 21 Dec 2026 00:15:58 +0000",
-      "last_verified_at": "2026-12-21T02:04:29.067Z",
+      "last_verified_at": "2026-12-21T02:10:36.528Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -4800,7 +4803,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.381Z",
+      "last_verified_at": "2026-12-21T02:10:36.626Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4854,7 +4857,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.636Z",
+      "last_verified_at": "2026-12-21T02:10:36.696Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4908,7 +4911,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.097Z",
+      "last_verified_at": "2026-12-21T02:10:36.716Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -4962,7 +4965,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.630Z",
+      "last_verified_at": "2026-12-21T02:10:36.721Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5016,7 +5019,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.685Z",
+      "last_verified_at": "2026-12-21T02:10:36.741Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5070,7 +5073,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.246Z",
+      "last_verified_at": "2026-12-21T02:10:36.781Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5124,7 +5127,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.834Z",
+      "last_verified_at": "2026-12-21T02:10:36.797Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5178,7 +5181,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.854Z",
+      "last_verified_at": "2026-12-21T02:10:36.843Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5232,7 +5235,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.169Z",
+      "last_verified_at": "2026-12-21T02:10:36.900Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5286,7 +5289,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.216Z",
+      "last_verified_at": "2026-12-21T02:10:36.936Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5340,7 +5343,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.109Z",
+      "last_verified_at": "2026-12-21T02:10:36.938Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5394,7 +5397,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.958Z",
+      "last_verified_at": "2026-12-21T02:10:36.952Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5502,7 +5505,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.090Z",
+      "last_verified_at": "2026-12-21T02:10:37.042Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5556,7 +5559,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.244Z",
+      "last_verified_at": "2026-12-21T02:10:37.080Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5610,7 +5613,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.875Z",
+      "last_verified_at": "2026-12-21T02:10:37.085Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5719,7 +5722,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:28.551Z",
+      "last_verified_at": "2026-12-21T02:10:37.190Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -5773,8 +5776,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": "unverified_waf",
+      "last_verified_at": "2026-12-21T02:10:37.323Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -6047,7 +6050,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:29.330Z",
+      "last_verified_at": "2026-12-21T02:10:37.512Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -6101,7 +6104,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "2026-12-20T05:12:09.000Z",
-      "last_verified_at": "2026-12-21T02:04:29.625Z",
+      "last_verified_at": "2026-12-21T02:10:37.544Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -6156,7 +6159,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.273Z",
+      "last_verified_at": "2026-12-21T02:10:37.562Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -6210,7 +6213,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 23:33:51 +0000",
-      "last_verified_at": "2026-12-21T02:04:31.813Z",
+      "last_verified_at": "2026-12-21T02:10:37.632Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -6237,7 +6240,8 @@
       "observation_count": 1,
       "first_seen": "2026-12-20T23:33:51.000Z",
       "is_observed_low": false,
-      "is_watchlist_hit": false
+      "is_watchlist_hit": false,
+      "asin": "B09M9HQG73"
     },
     {
       "id": "dh_e2067e8cda22",
@@ -6265,7 +6269,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 14:49:17 +0000",
-      "last_verified_at": "2026-12-21T02:04:31.532Z",
+      "last_verified_at": "2026-12-21T02:10:37.765Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -6320,7 +6324,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 19:24:55 +0000",
-      "last_verified_at": "2026-12-21T02:04:32.113Z",
+      "last_verified_at": "2026-12-21T02:10:37.799Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -6347,7 +6351,8 @@
       "observation_count": 1,
       "first_seen": "2026-12-20T19:24:55.000Z",
       "is_observed_low": false,
-      "is_watchlist_hit": false
+      "is_watchlist_hit": false,
+      "asin": "B0G2T44SK9"
     },
     {
       "id": "dh_9828bf28fa82",
@@ -6375,12 +6380,12 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 22:35:31 +0000",
-      "last_verified_at": "2026-12-21T02:04:32.235Z",
+      "last_verified_at": "2026-12-21T02:10:38.036Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
       "available_sizes": null,
-      "upvotes": 36,
+      "upvotes": 37,
       "is_trending": true,
       "trending_score": 7,
       "trending_reason": "Solid $20 budget price after promo code on Adidas running shoes normally around $60, drawing +36 upvotes on Slickdeals.",
@@ -6430,12 +6435,12 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Mon, 21 Dec 2026 00:39:54 +0000",
-      "last_verified_at": "2026-12-21T02:04:30.877Z",
+      "last_verified_at": "2026-12-21T02:10:38.063Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
       "available_sizes": null,
-      "upvotes": 24,
+      "upvotes": 26,
       "is_trending": true,
       "trending_score": 7,
       "trending_reason": "Solid everyday sneaker markdown at $25.18 on Amazon with +24 upvotes on Slickdeals and decent size stock.",
@@ -6457,7 +6462,8 @@
       "observation_count": 1,
       "first_seen": "2026-12-21T00:39:54.000Z",
       "is_observed_low": false,
-      "is_watchlist_hit": false
+      "is_watchlist_hit": false,
+      "asin": "B0FY4FVCY8"
     },
     {
       "id": "dh_8a31dd5c813d",
@@ -6485,7 +6491,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Mon, 21 Dec 2026 00:05:22 +0000",
-      "last_verified_at": "2026-12-21T02:04:31.445Z",
+      "last_verified_at": "2026-12-21T02:10:38.141Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -6544,12 +6550,12 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Mon, 21 Dec 2026 01:27:25 +0000",
-      "last_verified_at": "2026-12-21T02:04:32.256Z",
+      "last_verified_at": "2026-12-21T02:10:38.290Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
       "available_sizes": null,
-      "upvotes": 19,
+      "upvotes": 20,
       "is_trending": true,
       "trending_score": 7,
       "trending_reason": "Strong $420 price on an unlocked 256GB Galaxy S25+ (+19 upvotes on Slickdeals), though Good refurbished condition keeps it out of giftable picks.",
@@ -6599,7 +6605,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:31.404Z",
+      "last_verified_at": "2026-12-21T02:10:38.321Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -6707,7 +6713,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:31.258Z",
+      "last_verified_at": "2026-12-21T02:10:38.512Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -6870,7 +6876,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.490Z",
+      "last_verified_at": "2026-12-21T02:10:38.548Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -6924,7 +6930,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.745Z",
+      "last_verified_at": "2026-12-21T02:10:38.564Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -6978,7 +6984,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:32.668Z",
+      "last_verified_at": "2026-12-21T02:10:38.573Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -7032,7 +7038,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Mon, 21 Dec 2026 00:18:41 +0000",
-      "last_verified_at": "2026-12-21T02:04:30.784Z",
+      "last_verified_at": "2026-12-21T02:10:38.642Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -7142,7 +7148,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.680Z",
+      "last_verified_at": "2026-12-21T02:10:38.675Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -7196,7 +7202,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.856Z",
+      "last_verified_at": "2026-12-21T02:10:38.701Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -7304,7 +7310,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.634Z",
+      "last_verified_at": "2026-12-21T02:10:38.731Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -7358,7 +7364,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:32.658Z",
+      "last_verified_at": "2026-12-21T02:10:38.780Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -7416,7 +7422,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.524Z",
+      "last_verified_at": "2026-12-21T02:10:38.782Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -7470,7 +7476,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": "Sun, 20 Dec 2026 12:20:56 -0500",
-      "last_verified_at": "2026-12-21T02:04:30.560Z",
+      "last_verified_at": "2026-12-21T02:10:38.830Z",
       "liveness_status": "verified_live",
       "llm_legit_verified": true,
       "community": null,
@@ -7525,7 +7531,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:30.775Z",
+      "last_verified_at": "2026-12-21T02:10:38.904Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -7579,7 +7585,7 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:32.386Z",
+      "last_verified_at": "2026-12-21T02:10:39.016Z",
       "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
@@ -8183,8 +8189,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.637Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -8508,8 +8514,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.205Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -8553,8 +8559,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.664Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -8739,8 +8745,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.250Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -8831,8 +8837,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.736Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -9041,8 +9047,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.659Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -9409,8 +9415,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.751Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -9458,8 +9464,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.696Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -9548,8 +9554,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.592Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -9689,11 +9695,11 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.726Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
-      "upvotes": null,
+      "upvotes": 14,
       "is_gift_card": false,
       "price_history": [
         {
@@ -9967,8 +9973,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.520Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -10016,8 +10022,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.776Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -10110,8 +10116,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.986Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -10200,8 +10206,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:49.935Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "L"
@@ -10519,8 +10525,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.038Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -10658,8 +10664,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.005Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -10707,8 +10713,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.041Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -10797,8 +10803,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.009Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -10842,8 +10848,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.104Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -11706,8 +11712,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.151Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -11755,8 +11761,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.182Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -11980,8 +11986,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.389Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -12725,7 +12731,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -13068,8 +13074,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.255Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -13628,8 +13634,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.401Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -13723,7 +13729,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -13922,8 +13928,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:49.736Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -14286,11 +14292,11 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.826Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
-      "upvotes": null,
+      "upvotes": 16,
       "is_gift_card": false,
       "price_history": [
         {
@@ -14836,8 +14842,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.621Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -15570,7 +15576,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -15637,7 +15643,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -15704,7 +15710,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -15759,7 +15765,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -15814,7 +15820,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -15869,7 +15875,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -15924,7 +15930,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -16576,8 +16582,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.092Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -17749,8 +17755,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.986Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -17802,8 +17808,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.409Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -17905,7 +17911,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -18688,8 +18694,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.779Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -19361,7 +19367,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -19420,7 +19426,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -19487,7 +19493,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -20659,8 +20665,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.921Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -20705,7 +20711,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -20760,7 +20766,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -20815,7 +20821,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -20870,7 +20876,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -20925,7 +20931,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -20980,7 +20986,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -21035,7 +21041,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -21090,7 +21096,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -22111,8 +22117,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.073Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -22162,8 +22168,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.128Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -23007,7 +23013,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -23074,7 +23080,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -23133,7 +23139,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -23192,7 +23198,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -23520,8 +23526,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.471Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -24471,8 +24477,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.131Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -24523,7 +24529,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -24586,7 +24592,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -25069,8 +25075,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.676Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -25260,7 +25266,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -25315,7 +25321,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -25370,7 +25376,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -25425,7 +25431,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -25480,7 +25486,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -25539,7 +25545,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -25598,7 +25604,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -25838,8 +25844,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:47.552Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -25887,8 +25893,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:47.589Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -26038,8 +26044,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.998Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -27374,7 +27380,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -27611,7 +27617,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -28105,7 +28111,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -28160,7 +28166,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -30237,8 +30243,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:44.664Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -30635,8 +30641,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.003Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -31158,8 +31164,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.537Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "XL/XXL",
@@ -31784,8 +31790,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.721Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -32513,8 +32519,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.737Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -32707,8 +32713,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.755Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -33977,7 +33983,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -35652,8 +35658,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.816Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -36384,8 +36390,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.777Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "XS",
@@ -36904,8 +36910,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.802Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -38172,8 +38178,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.825Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -38750,8 +38756,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:48.219Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -38801,8 +38807,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.831Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "8",
@@ -39003,8 +39009,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.848Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "8.5"
@@ -39400,8 +39406,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.555Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -40627,8 +40633,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.021Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -40674,8 +40680,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.090Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -40909,8 +40915,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.073Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -41013,8 +41019,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:43.033Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -41106,7 +41112,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -41550,8 +41556,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.917Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -41699,8 +41705,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:47.987Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -41750,8 +41756,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.133Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -41801,8 +41807,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.146Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -42090,7 +42096,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -42149,7 +42155,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -43051,8 +43057,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:47.591Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -43097,7 +43103,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -44318,8 +44324,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.834Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -44892,8 +44898,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:48.866Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -44943,8 +44949,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.165Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -44994,8 +45000,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.118Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -45547,8 +45553,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.191Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -46945,8 +46951,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:51.934Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -47474,8 +47480,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.167Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -47840,8 +47846,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.135Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -48502,8 +48508,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.543Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -48565,8 +48571,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.566Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -48625,7 +48631,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -48684,7 +48690,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -48789,8 +48795,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.183Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -50254,8 +50260,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.108Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -51113,8 +51119,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.338Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -51215,8 +51221,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.195Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "8.5"
@@ -52356,8 +52362,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.275Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M/L"
@@ -53557,8 +53563,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.386Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -54240,8 +54246,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.299Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "8.5",
@@ -54868,8 +54874,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.776Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -56342,8 +56348,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.380Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -56393,8 +56399,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.870Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -57612,8 +57618,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.809Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -58944,8 +58950,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:48.307Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "4 3/8"
@@ -59090,8 +59096,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.467Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -59149,8 +59155,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.491Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -59306,8 +59312,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.968Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -59593,8 +59599,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:47.719Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -61008,8 +61014,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.334Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -61300,8 +61306,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:50.405Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -62119,8 +62125,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.236Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -63833,8 +63839,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:48.028Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "4 1/4"
@@ -63935,8 +63941,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.467Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M/L"
@@ -64936,8 +64942,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.527Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -65952,8 +65958,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.264Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -66312,8 +66318,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.240Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -66889,8 +66895,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.252Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -66934,8 +66940,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.260Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -68369,8 +68375,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.296Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -69564,8 +69570,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.873Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -72180,8 +72186,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.343Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -72225,8 +72231,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.344Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -72794,8 +72800,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.361Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -72936,8 +72942,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.369Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -73261,8 +73267,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.378Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -73688,8 +73694,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.412Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -73929,8 +73935,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.437Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -73974,8 +73980,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.447Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -74064,8 +74070,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.460Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -74154,11 +74160,11 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.945Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
-      "upvotes": null,
+      "upvotes": 15,
       "is_gift_card": false,
       "price_history": [
         {
@@ -74676,7 +74682,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -74723,7 +74729,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "31/32"
@@ -74817,7 +74823,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -74872,7 +74878,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -76524,7 +76530,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -78104,7 +78110,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -79451,8 +79457,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.444Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "4 1/4"
@@ -79821,8 +79827,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:39.247Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -82019,56 +82025,6 @@
       "is_watchlist_hit": false
     },
     {
-      "id": "dh_087ce4ed539f",
-      "kind": "catalog",
-      "title": "LEGO The Fantastic Four H.E.R.B.I.E. (76339)",
-      "url": "https://www.amazon.com/dp/B0G2T3J4M3",
-      "image_url": "https://images.brickset.com/sets/images/76339-1.jpg",
-      "price": 44.99,
-      "list_price": 74.99,
-      "discount_pct": 40,
-      "msrp_verified": true,
-      "unit_price": null,
-      "unit_label": null,
-      "pack_summary": null,
-      "score": null,
-      "grade": null,
-      "match_type": "Great value",
-      "category": "Toys & Collectibles",
-      "source": "Brickset LEGO",
-      "store": "Amazon",
-      "brand": "LEGO",
-      "reason": null,
-      "coupon_code": null,
-      "is_new": true,
-      "price_drop_pct": null,
-      "price_drop_from": null,
-      "posted_at": null,
-      "last_verified_at": "2026-12-21T02:04:47.691Z",
-      "liveness_status": "verified_live",
-      "llm_legit_verified": true,
-      "community": null,
-      "available_sizes": null,
-      "upvotes": null,
-      "is_gift_card": false,
-      "price_history": [
-        {
-          "date": "2026-12-20",
-          "price": 44.99
-        },
-        {
-          "date": "2026-12-21",
-          "price": 44.99
-        }
-      ],
-      "observed_low": 44.99,
-      "observed_high": 44.99,
-      "observation_count": 2,
-      "first_seen": "2026-12-18T17:00:43.929Z",
-      "is_observed_low": false,
-      "is_watchlist_hit": false
-    },
-    {
       "id": "dh_c4063ea8d783",
       "kind": "catalog",
       "title": "Montagne Parfums Afternoon Dive Inspired by Louis Vuitton Afternoon Swim",
@@ -82729,8 +82685,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.178Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -82780,8 +82736,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.262Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -82877,7 +82833,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "30/30"
@@ -83814,8 +83770,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.184Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "4 1/4",
@@ -85729,7 +85685,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -86008,8 +85964,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.913Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -87282,8 +87238,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.538Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -87375,8 +87331,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:43.078Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -88331,8 +88287,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:46.850Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "4 1/4",
@@ -91565,7 +91521,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -91672,7 +91628,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -92004,8 +91960,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:46.543Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -92284,8 +92240,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.529Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -92339,8 +92295,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.428Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -92398,8 +92354,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.430Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -92457,8 +92413,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.452Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -92516,8 +92472,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:48.889Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -92610,8 +92566,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.531Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -92802,8 +92758,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.550Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "30",
@@ -93048,8 +93004,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.867Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -93150,8 +93106,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.871Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -93205,8 +93161,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.568Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -93320,8 +93276,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.688Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -93379,8 +93335,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.740Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -93438,8 +93394,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:41.755Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -94669,8 +94625,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:47.511Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -94899,7 +94855,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -94943,8 +94899,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.386Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -96688,8 +96644,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:49.722Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -96739,8 +96695,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.341Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -96790,8 +96746,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.370Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -97386,8 +97342,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:45.237Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -97512,8 +97468,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.377Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -97888,8 +97844,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:44.971Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -98776,8 +98732,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.385Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -98827,8 +98783,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.394Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -98878,8 +98834,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.396Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -98929,8 +98885,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.431Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -98980,8 +98936,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.484Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -99031,8 +98987,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.531Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -99082,8 +99038,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.564Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -99543,8 +99499,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.566Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -100365,7 +100321,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -100420,7 +100376,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -100475,7 +100431,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -101404,8 +101360,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:49.791Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -101455,8 +101411,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.582Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -101506,8 +101462,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.599Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -101557,8 +101513,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.601Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -102026,8 +101982,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.681Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -102699,7 +102655,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -102752,7 +102708,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -103240,7 +103196,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -103295,7 +103251,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -104952,7 +104908,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -105007,7 +104963,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -105062,7 +105018,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -105580,7 +105536,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -105639,7 +105595,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "M"
@@ -105698,7 +105654,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": [
         "ONE SIZE"
@@ -106194,8 +106150,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.027Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -106253,8 +106209,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.641Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -107797,8 +107753,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.071Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -108105,8 +108061,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.465Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -108160,8 +108116,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:42.077Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -111028,8 +110984,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:40.950Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -111548,8 +111504,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.922Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -111832,8 +111788,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.936Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "25.5",
@@ -111885,8 +111841,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.942Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "7",
@@ -112080,8 +112036,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.960Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "7.5"
@@ -112227,8 +112183,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:52.966Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -112415,8 +112371,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.009Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "146 CM"
@@ -112466,8 +112422,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.018Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "149 CM",
@@ -112574,8 +112530,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.043Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "25.5",
@@ -113898,8 +113854,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:49.915Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -114264,7 +114220,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -115032,8 +114988,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.061Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "M"
@@ -116595,7 +116551,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -118181,7 +118137,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -119128,8 +119084,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.063Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "11"
@@ -119318,8 +119274,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:53.065Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": [
         "163 CM",
@@ -119507,7 +119463,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -121207,8 +121163,8 @@
       "price_drop_pct": null,
       "price_drop_from": null,
       "posted_at": null,
-      "last_verified_at": null,
-      "liveness_status": null,
+      "last_verified_at": "2026-12-21T02:10:44.566Z",
+      "liveness_status": "verified_live",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -121298,7 +121254,7 @@
       "price_drop_from": null,
       "posted_at": null,
       "last_verified_at": null,
-      "liveness_status": null,
+      "liveness_status": "unverified_waf",
       "community": null,
       "available_sizes": null,
       "upvotes": null,
@@ -121316,5 +121272,6 @@
       "is_observed_low": false,
       "is_watchlist_hit": false
     }
-  ]
+  ],
+  "last_liveness_sweep_at": "2026-12-21T02:10:33.374Z"
 }
