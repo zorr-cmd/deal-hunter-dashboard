@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-30T07:13:43.223Z",
-  "date_pt": "Dec 29, 2026, 11:13 PM PT",
+  "generated_at": "2026-12-30T07:14:36.194Z",
+  "date_pt": "Dec 29, 2026, 11:14 PM PT",
   "summary": {
     "sources_total": 166,
-    "sources_healthy": 132,
-    "sources_warn": 2,
+    "sources_healthy": 134,
+    "sources_warn": 0,
     "sources_error": 32,
     "sources_disabled": 0,
     "last_duration_sec": 1027,
@@ -2665,172 +2665,6 @@
           "date": "2026-12-30",
           "deals": 0,
           "status": "error"
-        }
-      ]
-    },
-    {
-      "name": "Areaware Sale",
-      "status": "warn",
-      "current_deals": 0,
-      "median_7d": 3,
-      "delta_pct": -100,
-      "last_ms": 334,
-      "silent_days": 1,
-      "error_type": null,
-      "last_error": "0 new deals despite 21 cached entries - scraper likely broken (selectors changed, anti-bot block, or returning...",
-      "series_14d": [
-        {
-          "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-17",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-18",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-20",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-21",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-22",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-23",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-24",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-30",
-          "deals": 0,
-          "status": "warn"
-        }
-      ]
-    },
-    {
-      "name": "Monos Sale",
-      "status": "warn",
-      "current_deals": 0,
-      "median_7d": 3,
-      "delta_pct": -100,
-      "last_ms": 616,
-      "silent_days": 1,
-      "error_type": null,
-      "last_error": "0 new deals despite 51 cached entries - scraper likely broken (selectors changed, anti-bot block, or returning...",
-      "series_14d": [
-        {
-          "date": "2026-12-10",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-11",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-12",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-14",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-15",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-16",
-          "deals": null,
-          "status": "missing"
-        },
-        {
-          "date": "2026-12-17",
-          "deals": 2,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-18",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-20",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-21",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-22",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-23",
-          "deals": 3,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-24",
-          "deals": 1,
-          "status": "healthy"
-        },
-        {
-          "date": "2026-12-30",
-          "deals": 0,
-          "status": "warn"
         }
       ]
     },
@@ -13621,6 +13455,172 @@
           "date": "2026-12-30",
           "deals": 1,
           "status": "healthy"
+        }
+      ]
+    },
+    {
+      "name": "Areaware Sale",
+      "status": "healthy",
+      "current_deals": 0,
+      "median_7d": 3,
+      "delta_pct": -100,
+      "last_ms": 334,
+      "silent_days": 1,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-17",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-18",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-20",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-21",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-22",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-23",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-24",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-30",
+          "deals": 0,
+          "status": "warn"
+        }
+      ]
+    },
+    {
+      "name": "Monos Sale",
+      "status": "healthy",
+      "current_deals": 0,
+      "median_7d": 3,
+      "delta_pct": -100,
+      "last_ms": 616,
+      "silent_days": 1,
+      "error_type": null,
+      "last_error": null,
+      "series_14d": [
+        {
+          "date": "2026-12-10",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-11",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-12",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-14",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-15",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-16",
+          "deals": null,
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-17",
+          "deals": 2,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-18",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-20",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-21",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-22",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-23",
+          "deals": 3,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-24",
+          "deals": 1,
+          "status": "healthy"
+        },
+        {
+          "date": "2026-12-30",
+          "deals": 0,
+          "status": "warn"
         }
       ]
     },
