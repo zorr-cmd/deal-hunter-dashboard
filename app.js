@@ -2449,7 +2449,7 @@ function buildMetaLineHtml(deal) {
     parts.push(`${deal.community.count} comment${deal.community.count === 1 ? "" : "s"}`);
   }
 
-  return parts.join(" &middot; ");
+  return `<span class="card-meta-inner">${parts.map((p) => `<span class="meta-seg">${p}</span>`).join("")}</span>`;
 }
 
 function renderInlineBanner(parsedQuery, currentCount) {
